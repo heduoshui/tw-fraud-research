@@ -1,0 +1,1521 @@
+### z/la->ajlywc(Ljava/lang/String;)Ljava/lang/String;  [insns=0x5711a units=6 gap=6 bad=0]
+0000: const-string v0, 'null cannot be cast to non-null type kotlin.String'
+0002: invoke-static {v1,v0}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+0005: return-object v1
+
+### z/la->ces(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V  [insns=0x57126 units=13 gap=13 bad=0]
+0000: sget-object v0, z/la->aitdjevuve:Ljava/util/concurrent/ConcurrentHashMap;
+0002: invoke-virtual {v0,v3}, java/util/concurrent/ConcurrentHashMap->containsKey(Ljava/lang/Object;)Z
+0005: move-result v0
+0006: if-eqz v0, ->0009
+0008: return-void 
+0009: invoke-direct {v1,v2,v3,v4,v5}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+000c: return-void 
+
+### z/la->btzcnjle()V  [insns=0x57140 units=61 gap=61 bad=0]
+0000: sget-object v0, z/la->afiwz:Lorg/json/JSONObject;
+0002: if-eqz v0, ->003c
+0004: const-string v1, 'languages'
+0006: invoke-virtual {v0,v1}, org/json/JSONObject->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
+0009: move-result-object v0
+000a: if-eqz v0, ->003c
+000c: invoke-virtual {v0}, org/json/JSONObject->keys()Ljava/util/Iterator;
+000f: move-result-object v1
+0010: const-string v2, 'keys(...)'
+0012: invoke-static {v1,v2}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0015: invoke-static {v1}, kotlin/sequences/SequencesKt->asSequence(Ljava/util/Iterator;)Lkotlin/sequences/Sequence;
+0018: move-result-object v1
+0019: new-instance v2, Lz/ka;
+001b: const/4 v3, #2
+001c: invoke-direct {v2,v3}, z/ka-><init>(I)V
+001f: invoke-static {v1,v2}, kotlin/sequences/SequencesKt->map(Lkotlin/sequences/Sequence;Lkotlin/jvm/functions/Function1;)Lkotlin/sequences/Sequence;
+0022: move-result-object v1
+0023: invoke-static {v1}, kotlin/sequences/SequencesKt->toSet(Lkotlin/sequences/Sequence;)Ljava/util/Set;
+0026: move-result-object v1
+0027: sget-object v2, z/ma->aatfw:Lz/ma;
+0029: const/4 v4, #0
+002a: invoke-static {v2,v1,v4,v3,v4}, z/ma->acgpossk(Lz/ma;Ljava/util/Set;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+002d: move-result-object v1
+002e: invoke-virtual {v0,v1}, org/json/JSONObject->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
+0031: move-result-object v1
+0032: if-nez v1, ->003a
+0034: const-string v1, 'en'
+0036: invoke-virtual {v0,v1}, org/json/JSONObject->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
+0039: move-result-object v1
+003a: sput-object v1, z/la->afsjusblk:Lorg/json/JSONObject;
+003c: return-void 
+
+### z/la->bypu()V  [insns=0x571ba units=136 gap=136 bad=0]
+0000: sget-object v0, android/os/Build->MANUFACTURER:Ljava/lang/String;
+0002: const-string v1, 'MANUFACTURER'
+0004: invoke-static {v0,v1}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0007: sget-object v1, java/util/Locale->ROOT:Ljava/util/Locale;
+0009: invoke-virtual {v0,v1}, java/lang/String->toUpperCase(Ljava/util/Locale;)Ljava/lang/String;
+000c: move-result-object v0
+000d: const-string v1, 'toUpperCase(...)'
+000f: invoke-static {v0,v1}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0012: sget-object v1, z/la->aitdjevuve:Ljava/util/concurrent/ConcurrentHashMap;
+0014: invoke-virtual {v1}, java/util/concurrent/ConcurrentHashMap->isEmpty()Z
+0017: move-result v2
+0018: const-string v3, '[RuntimeCache] 品牌='
+001a: const-string v4, 'LabelLookup'
+001c: if-eqz v2, ->0035
+001e: sget-object v1, z/Hb->aatfw:Lz/Hb;
+0020: new-instance v2, Ljava/lang/StringBuilder;
+0022: invoke-direct {v2,v3}, java/lang/StringBuilder-><init>(Ljava/lang/String;)V
+0025: invoke-virtual {v2,v0}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0028: const-string v0, ' 缓存为空'
+002a: invoke-virtual {v2,v0}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+002d: invoke-virtual {v2}, java/lang/StringBuilder->toString()Ljava/lang/String;
+0030: move-result-object v0
+0031: invoke-virtual {v1,v4,v0}, z/Hb->adwzbugqk(Ljava/lang/String;Ljava/lang/String;)I
+0034: return-void 
+0035: sget-object v2, z/Hb->aatfw:Lz/Hb;
+0037: invoke-virtual {v1}, java/util/concurrent/ConcurrentHashMap->size()I
+003a: move-result v5
+003b: new-instance v6, Ljava/lang/StringBuilder;
+003d: invoke-direct {v6,v3}, java/lang/StringBuilder-><init>(Ljava/lang/String;)V
+0040: invoke-virtual {v6,v0}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0043: const-string v0, ' 共'
+0045: invoke-virtual {v6,v0}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0048: invoke-virtual {v6,v5}, java/lang/StringBuilder->append(I)Ljava/lang/StringBuilder;
+004b: const-string v0, '个词语'
+004d: invoke-virtual {v6,v0}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0050: invoke-virtual {v6}, java/lang/StringBuilder->toString()Ljava/lang/String;
+0053: move-result-object v0
+0054: invoke-virtual {v2,v4,v0}, z/Hb->adwzbugqk(Ljava/lang/String;Ljava/lang/String;)I
+0057: invoke-interface {v1}, java/util/Map->entrySet()Ljava/util/Set;
+005a: move-result-object v0
+005b: invoke-interface {v0}, java/util/Set->iterator()Ljava/util/Iterator;
+005e: move-result-object v0
+005f: invoke-interface {v0}, java/util/Iterator->hasNext()Z
+0062: move-result v1
+0063: if-eqz v1, ->0087
+0065: invoke-interface {v0}, java/util/Iterator->next()Ljava/lang/Object;
+0068: move-result-object v1
+0069: check-cast v1, Ljava/util/Map$Entry;
+006b: invoke-interface {v1}, java/util/Map$Entry->getKey()Ljava/lang/Object;
+006e: move-result-object v2
+006f: check-cast v2, Ljava/lang/String;
+0071: invoke-interface {v1}, java/util/Map$Entry->getValue()Ljava/lang/Object;
+0074: move-result-object v1
+0075: check-cast v1, Ljava/lang/String;
+0077: sget-object v3, z/Hb->aatfw:Lz/Hb;
+0079: const-string v5, ' = "'
+007b: const-string v6, '"'
+007d: const-string v7, '[RuntimeCache]   '
+007f: invoke-static {v7,v2,v5,v1,v6}, z/rdhgeljl->afsjusblk(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+0082: move-result-object v1
+0083: invoke-virtual {v3,v4,v1}, z/Hb->adwzbugqk(Ljava/lang/String;Ljava/lang/String;)I
+0086: goto ->005f
+0087: return-void 
+
+### z/la->atann(Landroid/content/pm/PackageManager;Ljava/lang/String;)V  [insns=0x572ca units=116 gap=116 bad=0]
+0000: const-string v0, 'emui_version_title'
+0002: const-string v1, 'OS_VERSION_INFO_TEXT'
+0004: invoke-direct {v3,v4,v1,v5,v0}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0007: const-string v0, 'magicui_version_title'
+0009: invoke-direct {v3,v4,v1,v5,v0}, z/la->ces(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+000c: const-string v0, 'harmony_version_title'
+000e: invoke-direct {v3,v4,v1,v5,v0}, z/la->ces(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0011: const-string v0, 'DEV_MODE_ENABLED_TEXT'
+0013: const-string v1, 'show_dev_on_Toast'
+0015: invoke-direct {v3,v4,v0,v5,v1}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0018: const-string v0, 'com.hihonor.systemmanager'
+001a: const-string v1, 'com.huawei.systemmanager'
+001c: filled-new-array {v0,v1}, [Ljava/lang/String;
+001f: move-result-object v0
+0020: invoke-direct {v3,v4,v0}, z/la->ahdpsbxig(Landroid/content/pm/PackageManager;[Ljava/lang/String;)Ljava/lang/String;
+0023: move-result-object v0
+0024: if-eqz v0, ->0056
+0026: const-string v1, 'startup_management_title'
+0028: const-string v2, 'HUAWEI_APP_LAUNCH_KEYWORDS'
+002a: invoke-direct {v3,v4,v2,v0,v1}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+002d: const-string v1, 'startup_manager_title'
+002f: invoke-direct {v3,v4,v2,v0,v1}, z/la->ces(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0032: const-string v1, 'app_control_auto_launch'
+0034: const-string v2, 'HUAWEI_AUTOSTART_KEYWORDS'
+0036: invoke-direct {v3,v4,v2,v0,v1}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0039: const-string v1, 'auto_launch'
+003b: invoke-direct {v3,v4,v2,v0,v1}, z/la->ces(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+003e: const-string v1, 'app_control_background_launch'
+0040: const-string v2, 'HUAWEI_BACKGROUND_ACTIVITY_KEYWORDS'
+0042: invoke-direct {v3,v4,v2,v0,v1}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0045: const-string v1, 'background_activity'
+0047: invoke-direct {v3,v4,v2,v0,v1}, z/la->ces(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+004a: const-string v1, 'app_control_secondary_launch'
+004c: const-string v2, 'HUAWEI_ASSOCIATED_STARTUP_KEYWORDS'
+004e: invoke-direct {v3,v4,v2,v0,v1}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0051: const-string v1, 'associated_start'
+0053: invoke-direct {v3,v4,v2,v0,v1}, z/la->ces(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0056: const-string v0, 'apps_and_services_title'
+0058: const-string v1, 'HUAWEI_APPS_AND_SERVICES_KEYWORDS'
+005a: invoke-direct {v3,v4,v1,v5,v0}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+005d: const-string v0, 'category_apps'
+005f: invoke-direct {v3,v4,v1,v5,v0}, z/la->ces(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0062: const-string v0, 'applications_settings'
+0064: const-string v1, 'HUAWEI_APPS_KEYWORDS'
+0066: invoke-direct {v3,v4,v1,v5,v0}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0069: const-string v0, 'applications_settings_title'
+006b: invoke-direct {v3,v4,v1,v5,v0}, z/la->ces(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+006e: const-string v0, 'app_name_label'
+0070: invoke-direct {v3,v4,v1,v5,v0}, z/la->ces(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0073: return-void 
+
+### z/la->ayfrdqeyh(Landroid/content/pm/PackageManager;Ljava/lang/String;)V  [insns=0x573b2 units=69 gap=69 bad=0]
+0000: const-string v0, 'one_ui_version_title'
+0002: const-string v1, 'OS_VERSION_INFO_TEXT'
+0004: invoke-direct {v2,v3,v1,v4,v0}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0007: const-string v0, 'firmware_version'
+0009: invoke-direct {v2,v3,v1,v4,v0}, z/la->ces(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+000c: const-string v4, 'com.samsung.android.lool'
+000e: const-string v0, 'com.samsung.android.sm'
+0010: filled-new-array {v4,v0}, [Ljava/lang/String;
+0013: move-result-object v4
+0014: invoke-direct {v2,v3,v4}, z/la->ahdpsbxig(Landroid/content/pm/PackageManager;[Ljava/lang/String;)Ljava/lang/String;
+0017: move-result-object v4
+0018: if-eqz v4, ->002f
+001a: const-string v0, 'SAMSUNG_BATTERY_KEYWORDS'
+001c: const-string v1, 'title_battery'
+001e: invoke-direct {v2,v3,v0,v4,v1}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0021: const-string v0, 'SAMSUNG_BACKGROUND_USAGE_KEYWORDS'
+0023: const-string v1, 'battery_settings_background_usage_limits_title'
+0025: invoke-direct {v2,v3,v0,v4,v1}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0028: const-string v0, 'SAMSUNG_UNRESTRICTED_KEYWORDS'
+002a: const-string v1, 'battery_settings_never_sleeping_apps_title'
+002c: invoke-direct {v2,v3,v0,v4,v1}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+002f: const-string v4, 'com.sec.android.app.launcher'
+0031: const-string v0, 'com.samsung.android.launcher'
+0033: filled-new-array {v4,v0}, [Ljava/lang/String;
+0036: move-result-object v4
+0037: invoke-direct {v2,v3,v4}, z/la->ahdpsbxig(Landroid/content/pm/PackageManager;[Ljava/lang/String;)Ljava/lang/String;
+003a: move-result-object v4
+003b: if-eqz v4, ->0044
+003d: const-string v0, 'SAMSUNG_RECENTS_LOCK_KEYWORDS'
+003f: const-string v1, 'recent_task_option_task_lock'
+0041: invoke-direct {v2,v3,v0,v4,v1}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0044: return-void 
+
+### z/la->bcllp(Landroid/content/pm/PackageManager;Ljava/lang/String;)V  [insns=0x5743c units=94 gap=94 bad=0]
+0000: const-string v0, 'ABOUT_PHONE_TEXT'
+0002: const-string v1, 'about_phone'
+0004: invoke-direct {v3,v4,v0,v5,v1}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0007: const-string v0, 'device_miui_version'
+0009: const-string v1, 'MIUI_VERSION_TEXT'
+000b: invoke-direct {v3,v4,v1,v5,v0}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+000e: const-string v0, 'device_miui_version_parameters'
+0010: invoke-direct {v3,v4,v1,v5,v0}, z/la->ces(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0013: const-string v0, 'miui_internal_storage_version'
+0015: invoke-direct {v3,v4,v1,v5,v0}, z/la->ces(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0018: const-string v0, 'miui_version'
+001a: invoke-direct {v3,v4,v1,v5,v0}, z/la->ces(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+001d: const-string v5, 'com.miui.securitycenter'
+001f: filled-new-array {v5}, [Ljava/lang/String;
+0022: move-result-object v5
+0023: invoke-direct {v3,v4,v5}, z/la->ahdpsbxig(Landroid/content/pm/PackageManager;[Ljava/lang/String;)Ljava/lang/String;
+0026: move-result-object v5
+0027: if-eqz v5, ->003e
+0029: const-string v0, 'XIAOMI_AUTOSTART_KEYWORDS'
+002b: const-string v1, 'activity_title_auto_start_manager'
+002d: invoke-direct {v3,v4,v0,v5,v1}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0030: const-string v0, 'XIAOMI_BATTERY_SAVER_KEYWORDS'
+0032: const-string v1, 'power_center_title'
+0034: invoke-direct {v3,v4,v0,v5,v1}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0037: const-string v0, 'XIAOMI_BATTERY_STRATEGY_KEYWORDS'
+0039: const-string v1, 'app_manager_details_electric_title_new'
+003b: invoke-direct {v3,v4,v0,v5,v1}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+003e: const-string v0, 'com.miui.powerkeeper'
+0040: filled-new-array {v0}, [Ljava/lang/String;
+0043: move-result-object v0
+0044: invoke-direct {v3,v4,v0}, z/la->ahdpsbxig(Landroid/content/pm/PackageManager;[Ljava/lang/String;)Ljava/lang/String;
+0047: move-result-object v0
+0048: const-string v1, 'NO_RESTRICTIONS_KEYWORDS'
+004a: if-eqz v0, ->0051
+004c: const-string v2, 'config_no_restrict_title'
+004e: invoke-direct {v3,v4,v1,v0,v2}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0051: if-eqz v5, ->005d
+0053: const-string v0, 'app_powerkeeper_no_restrict'
+0055: invoke-direct {v3,v4,v1,v5,v0}, z/la->ces(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0058: const-string v0, 'app_manager_powerkeeper_no_restrict'
+005a: invoke-direct {v3,v4,v1,v5,v0}, z/la->ces(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+005d: return-void 
+
+### z/la->bej()Z  [insns=0x574f8 units=7 gap=7 bad=0]
+0000: sget-object v0, z/ma->aatfw:Lz/ma;
+0002: invoke-virtual {v0}, z/ma->ahf()Z
+0005: move-result v0
+0006: return v0
+
+### z/la->aqgh(Landroid/content/Context;)V  [insns=0x57506 units=65 gap=74 bad=0]
+0000: const-string v0, 'LabelLookup'
+0002: const-string v1, 'context'
+0004: invoke-static {v4,v1}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0007: sget-boolean v1, z/la->ahf:Z
+0009: if-eqz v1, ->000c
+000b: return-void 
+000c: const-string v1, 'locateValues.json'
+000e: invoke-direct {v3,v4,v1}, z/la->ccde(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+0011: move-result-object v4
+0012: if-nez v4, ->001e
+0014: sget-object v4, z/Hb->aatfw:Lz/Hb;
+0016: const-string v1, '配置文件不存在: locateValues.json'
+0018: invoke-virtual {v4,v0,v1}, z/Hb->afsjusblk(Ljava/lang/String;Ljava/lang/String;)I
+001b: return-void 
+001c: move-exception v4
+001d: goto ->0035
+001e: new-instance v1, Lorg/json/JSONObject;
+0020: invoke-direct {v1,v4}, org/json/JSONObject-><init>(Ljava/lang/String;)V
+0023: sput-object v1, z/la->afiwz:Lorg/json/JSONObject;
+0025: invoke-direct {v3}, z/la->btzcnjle()V
+0028: invoke-direct {v3}, z/la->bolzggiu()V
+002b: invoke-direct {v3}, z/la->bqyxran()V
+002e: invoke-direct {v3}, z/la->bjbfx()V
+0031: const/4 v4, #1
+0032: sput-boolean v4, z/la->ahf:Z
+0034: return-void 
+0035: sget-object v1, z/Hb->aatfw:Lz/Hb;
+0037: invoke-virtual {v4}, java/lang/Throwable->getMessage()Ljava/lang/String;
+003a: move-result-object v4
+003b: const-string v2, '配置加载异常: '
+003d: invoke-static {v2,v4,v1,v0}, z/rdhgeljl->awabjxeyau(Ljava/lang/String;Ljava/lang/String;Lz/Hb;Ljava/lang/String;)V
+0040: return-void 
+
+### z/la->agdkcbl(Ljava/lang/String;Ljava/lang/String;)V  [insns=0x5759a units=27 gap=27 bad=0]
+0000: sget-object v0, z/la->aitdjevuve:Ljava/util/concurrent/ConcurrentHashMap;
+0002: invoke-virtual {v0,v4}, java/util/concurrent/ConcurrentHashMap->get(Ljava/lang/Object;)Ljava/lang/Object;
+0005: move-result-object v1
+0006: check-cast v1, Ljava/lang/String;
+0008: if-eqz v1, ->0017
+000a: invoke-interface {v1}, java/lang/CharSequence->length()I
+000d: move-result v2
+000e: if-nez v2, ->0011
+0010: goto ->0017
+0011: const-string v2, '|||'
+0013: invoke-static {v1,v2,v5}, z/jj->aitdjevuve(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+0016: move-result-object v5
+0017: invoke-interface {v0,v4,v5}, java/util/Map->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+001a: return-void 
+
+### z/la->ajquo(Ljava/lang/String;)Ljava/lang/String;  [insns=0x575d0 units=6 gap=6 bad=0]
+0000: const-string v0, 'null cannot be cast to non-null type kotlin.String'
+0002: invoke-static {v1,v0}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+0005: return-object v1
+
+### z/la->ccxzei(Landroid/content/pm/PackageManager;Ljava/lang/String;I)Ljava/lang/String;  [insns=0x575dc units=39 gap=48 bad=0]
+0000: const/4 v0, #0
+0001: invoke-virtual {v2,v3}, android/content/pm/PackageManager->getResourcesForApplication(Ljava/lang/String;)Landroid/content/res/Resources;
+0004: move-result-object v2
+0005: const-string v3, 'getResourcesForApplication(...)'
+0007: invoke-static {v2,v3}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+000a: invoke-virtual {v2,v4}, android/content/res/Resources->getString(I)Ljava/lang/String;
+000d: move-result-object v2
+000e: const-string v3, 'getString(...)'
+0010: invoke-static {v2,v3}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0013: invoke-static {v2}, kotlin/text/StringsKt->isBlank(Ljava/lang/CharSequence;)Z
+0016: move-result v3
+0017: if-nez v3, ->0026
+0019: invoke-virtual {v2}, java/lang/String->length()I
+001c: move-result v3
+001d: const/16 v4, #50
+001f: if-ge v3, v4, ->0026
+0021: invoke-virtual {v1,v2}, z/la->ccffgn(Ljava/lang/String;)Ljava/lang/String;
+0024: move-result-object v2
+0025: return-object v2
+0026: return-object v0
+
+### z/la->bjszptugg(Ljava/lang/String;)Ljava/lang/String;  [insns=0x5763c units=6 gap=6 bad=0]
+0000: const-string v0, 'null cannot be cast to non-null type kotlin.String'
+0002: invoke-static {v1,v0}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+0005: return-object v1
+
+### z/la->apnge(Ljava/lang/String;)Ljava/util/List;  [insns=0x57648 units=227 gap=227 bad=0]
+0000: const-string v0, 'key'
+0002: invoke-static {v13,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: invoke-virtual {v12,v13}, z/la->aitdjevuve(Ljava/lang/String;)Ljava/util/List;
+0008: move-result-object v13
+0009: invoke-interface {v13}, java/util/List->size()I
+000c: move-result v0
+000d: const/16 v1, #15
+000f: if-gt v0, v1, ->0013
+0011: goto/16 ->00e2
+0013: sget-object v0, z/ma->aatfw:Lz/ma;
+0015: invoke-virtual {v0}, z/ma->aqgh()Lz/ma$aatfw;
+0018: move-result-object v0
+0019: invoke-virtual {v0}, z/ma$aatfw->ahdpsbxig()Ljava/lang/String;
+001c: move-result-object v0
+001d: sget-object v1, z/la->afiwz:Lorg/json/JSONObject;
+001f: const-string v2, 'languages'
+0021: const/4 v3, #0
+0022: if-eqz v1, ->002f
+0024: invoke-virtual {v1,v2}, org/json/JSONObject->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
+0027: move-result-object v1
+0028: if-eqz v1, ->002f
+002a: invoke-virtual {v1,v0}, org/json/JSONObject->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
+002d: move-result-object v0
+002e: goto ->0030
+002f: move-object v0, v3
+0030: sget-object v1, z/la->afiwz:Lorg/json/JSONObject;
+0032: if-eqz v1, ->0040
+0034: invoke-virtual {v1,v2}, org/json/JSONObject->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
+0037: move-result-object v1
+0038: if-eqz v1, ->0040
+003a: const-string v2, 'en'
+003c: invoke-virtual {v1,v2}, org/json/JSONObject->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
+003f: move-result-object v3
+0040: new-instance v1, Ljava/util/ArrayList;
+0042: invoke-direct {v1}, java/util/ArrayList-><init>()V
+0045: invoke-interface {v13}, java/lang/Iterable->iterator()Ljava/util/Iterator;
+0048: move-result-object v2
+0049: invoke-interface {v2}, java/util/Iterator->hasNext()Z
+004c: move-result v4
+004d: if-eqz v4, ->00da
+004f: invoke-interface {v2}, java/util/Iterator->next()Ljava/lang/Object;
+0052: move-result-object v4
+0053: move-object v5, v4
+0054: check-cast v5, Ljava/lang/String;
+0056: sget-object v6, java/util/Locale->ROOT:Ljava/util/Locale;
+0058: invoke-virtual {v5,v6}, java/lang/String->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+005b: move-result-object v5
+005c: const-string v6, 'toLowerCase(...)'
+005e: invoke-static {v5,v6}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0061: const/4 v7, #1
+0062: const-string v8, 'null cannot be cast to non-null type kotlin.String'
+0064: if-eqz v0, ->009d
+0066: invoke-virtual {v0}, org/json/JSONObject->keys()Ljava/util/Iterator;
+0069: move-result-object v9
+006a: if-eqz v9, ->009d
+006c: invoke-static {v9}, kotlin/sequences/SequencesKt->asSequence(Ljava/util/Iterator;)Lkotlin/sequences/Sequence;
+006f: move-result-object v9
+0070: if-eqz v9, ->009d
+0072: invoke-interface {v9}, kotlin/sequences/Sequence->iterator()Ljava/util/Iterator;
+0075: move-result-object v9
+0076: invoke-interface {v9}, java/util/Iterator->hasNext()Z
+0079: move-result v10
+007a: if-eqz v10, ->009d
+007c: invoke-interface {v9}, java/util/Iterator->next()Ljava/lang/Object;
+007f: move-result-object v10
+0080: check-cast v10, Ljava/lang/String;
+0082: invoke-static {v10,v8}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+0085: invoke-virtual {v0,v10}, org/json/JSONObject->optString(Ljava/lang/String;)Ljava/lang/String;
+0088: move-result-object v10
+0089: if-eqz v10, ->0076
+008b: sget-object v11, java/util/Locale->ROOT:Ljava/util/Locale;
+008d: invoke-virtual {v10,v11}, java/lang/String->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+0090: move-result-object v10
+0091: invoke-static {v10,v6}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0094: if-eqz v10, ->0076
+0096: invoke-static {v10,v5}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+0099: move-result v10
+009a: if-ne v10, v7, ->0076
+009c: goto ->00d5
+009d: if-eqz v3, ->0049
+009f: invoke-virtual {v3}, org/json/JSONObject->keys()Ljava/util/Iterator;
+00a2: move-result-object v9
+00a3: if-eqz v9, ->0049
+00a5: invoke-static {v9}, kotlin/sequences/SequencesKt->asSequence(Ljava/util/Iterator;)Lkotlin/sequences/Sequence;
+00a8: move-result-object v9
+00a9: if-eqz v9, ->0049
+00ab: invoke-interface {v9}, kotlin/sequences/Sequence->iterator()Ljava/util/Iterator;
+00ae: move-result-object v9
+00af: invoke-interface {v9}, java/util/Iterator->hasNext()Z
+00b2: move-result v10
+00b3: if-eqz v10, ->0049
+00b5: invoke-interface {v9}, java/util/Iterator->next()Ljava/lang/Object;
+00b8: move-result-object v10
+00b9: check-cast v10, Ljava/lang/String;
+00bb: invoke-static {v10,v8}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+00be: invoke-virtual {v3,v10}, org/json/JSONObject->optString(Ljava/lang/String;)Ljava/lang/String;
+00c1: move-result-object v10
+00c2: if-eqz v10, ->00af
+00c4: sget-object v11, java/util/Locale->ROOT:Ljava/util/Locale;
+00c6: invoke-virtual {v10,v11}, java/lang/String->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+00c9: move-result-object v10
+00ca: invoke-static {v10,v6}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+00cd: if-eqz v10, ->00af
+00cf: invoke-static {v10,v5}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+00d2: move-result v10
+00d3: if-ne v10, v7, ->00af
+00d5: invoke-virtual {v1,v4}, java/util/ArrayList->add(Ljava/lang/Object;)Z
+00d8: goto/16 ->0049
+00da: invoke-virtual {v1}, java/util/ArrayList->size()I
+00dd: move-result v0
+00de: const/4 v2, #2
+00df: if-lt v0, v2, ->00e2
+00e1: return-object v1
+00e2: return-object v13
+
+### z/la->bqyxran()V  [insns=0x5780e units=113 gap=113 bad=0]
+0000: invoke-direct {v8}, z/la->ajtwyktop()Ljava/lang/String;
+0003: move-result-object v0
+0004: sget-object v1, z/la->afiwz:Lorg/json/JSONObject;
+0006: if-eqz v1, ->0070
+0008: const-string v2, 'brandOverrides'
+000a: invoke-virtual {v1,v2}, org/json/JSONObject->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
+000d: move-result-object v1
+000e: if-eqz v1, ->0070
+0010: invoke-virtual {v1,v0}, org/json/JSONObject->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
+0013: move-result-object v0
+0014: const/4 v2, #2
+0015: const-string v3, 'keys(...)'
+0017: const/4 v4, #0
+0018: if-eqz v0, ->003f
+001a: invoke-virtual {v0}, org/json/JSONObject->keys()Ljava/util/Iterator;
+001d: move-result-object v5
+001e: invoke-static {v5,v3}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0021: invoke-static {v5}, kotlin/sequences/SequencesKt->asSequence(Ljava/util/Iterator;)Lkotlin/sequences/Sequence;
+0024: move-result-object v5
+0025: new-instance v6, Lz/ka;
+0027: const/4 v7, #0
+0028: invoke-direct {v6,v7}, z/ka-><init>(I)V
+002b: invoke-static {v5,v6}, kotlin/sequences/SequencesKt->map(Lkotlin/sequences/Sequence;Lkotlin/jvm/functions/Function1;)Lkotlin/sequences/Sequence;
+002e: move-result-object v5
+002f: invoke-static {v5}, kotlin/sequences/SequencesKt->toSet(Lkotlin/sequences/Sequence;)Ljava/util/Set;
+0032: move-result-object v5
+0033: sget-object v6, z/ma->aatfw:Lz/ma;
+0035: invoke-static {v6,v5,v4,v2,v4}, z/ma->acgpossk(Lz/ma;Ljava/util/Set;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+0038: move-result-object v5
+0039: invoke-virtual {v0,v5}, org/json/JSONObject->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
+003c: move-result-object v0
+003d: sput-object v0, z/la->agdkcbl:Lorg/json/JSONObject;
+003f: sget-object v0, z/la->agdkcbl:Lorg/json/JSONObject;
+0041: if-nez v0, ->0070
+0043: const-string v0, 'other'
+0045: invoke-virtual {v1,v0}, org/json/JSONObject->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
+0048: move-result-object v0
+0049: if-eqz v0, ->0070
+004b: invoke-virtual {v0}, org/json/JSONObject->keys()Ljava/util/Iterator;
+004e: move-result-object v1
+004f: invoke-static {v1,v3}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0052: invoke-static {v1}, kotlin/sequences/SequencesKt->asSequence(Ljava/util/Iterator;)Lkotlin/sequences/Sequence;
+0055: move-result-object v1
+0056: new-instance v3, Lz/ka;
+0058: const/4 v5, #1
+0059: invoke-direct {v3,v5}, z/ka-><init>(I)V
+005c: invoke-static {v1,v3}, kotlin/sequences/SequencesKt->map(Lkotlin/sequences/Sequence;Lkotlin/jvm/functions/Function1;)Lkotlin/sequences/Sequence;
+005f: move-result-object v1
+0060: invoke-static {v1}, kotlin/sequences/SequencesKt->toSet(Lkotlin/sequences/Sequence;)Ljava/util/Set;
+0063: move-result-object v1
+0064: sget-object v3, z/ma->aatfw:Lz/ma;
+0066: invoke-static {v3,v1,v4,v2,v4}, z/ma->acgpossk(Lz/ma;Ljava/util/Set;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+0069: move-result-object v1
+006a: invoke-virtual {v0,v1}, org/json/JSONObject->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
+006d: move-result-object v0
+006e: sput-object v0, z/la->agdkcbl:Lorg/json/JSONObject;
+0070: return-void 
+
+### z/la->bjbfx()V  [insns=0x578f0 units=55 gap=55 bad=0]
+0000: sget-object v0, z/la->afiwz:Lorg/json/JSONObject;
+0002: if-eqz v0, ->0036
+0004: const-string v1, 'allMatches'
+0006: invoke-virtual {v0,v1}, org/json/JSONObject->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
+0009: move-result-object v0
+000a: if-eqz v0, ->0036
+000c: invoke-virtual {v0}, org/json/JSONObject->keys()Ljava/util/Iterator;
+000f: move-result-object v1
+0010: const-string v2, 'keys(...)'
+0012: invoke-static {v1,v2}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0015: invoke-static {v1}, kotlin/sequences/SequencesKt->asSequence(Ljava/util/Iterator;)Lkotlin/sequences/Sequence;
+0018: move-result-object v1
+0019: new-instance v2, Lz/oxc;
+001b: const/16 v3, #26
+001d: invoke-direct {v2,v3}, z/oxc-><init>(I)V
+0020: invoke-static {v1,v2}, kotlin/sequences/SequencesKt->map(Lkotlin/sequences/Sequence;Lkotlin/jvm/functions/Function1;)Lkotlin/sequences/Sequence;
+0023: move-result-object v1
+0024: invoke-static {v1}, kotlin/sequences/SequencesKt->toSet(Lkotlin/sequences/Sequence;)Ljava/util/Set;
+0027: move-result-object v1
+0028: sget-object v2, z/ma->aatfw:Lz/ma;
+002a: const/4 v3, #2
+002b: const/4 v4, #0
+002c: invoke-static {v2,v1,v4,v3,v4}, z/ma->acgpossk(Lz/ma;Ljava/util/Set;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+002f: move-result-object v1
+0030: invoke-virtual {v0,v1}, org/json/JSONObject->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
+0033: move-result-object v0
+0034: sput-object v0, z/la->ahdpsbxig:Lorg/json/JSONObject;
+0036: return-void 
+
+### z/la->ccudb(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V  [insns=0x5795e units=40 gap=49 bad=0]
+0000: invoke-virtual {v2,v4}, android/content/pm/PackageManager->getResourcesForApplication(Ljava/lang/String;)Landroid/content/res/Resources;
+0003: move-result-object v2
+0004: const-string v0, 'getResourcesForApplication(...)'
+0006: invoke-static {v2,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0009: const-string v0, 'string'
+000b: invoke-virtual {v2,v5,v0,v4}, android/content/res/Resources->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+000e: move-result v4
+000f: if-eqz v4, ->0027
+0011: invoke-virtual {v2,v4}, android/content/res/Resources->getString(I)Ljava/lang/String;
+0014: move-result-object v2
+0015: const-string v4, 'getString(...)'
+0017: invoke-static {v2,v4}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+001a: invoke-static {v2}, kotlin/text/StringsKt->isBlank(Ljava/lang/CharSequence;)Z
+001d: move-result v4
+001e: if-nez v4, ->0027
+0020: invoke-virtual {v1,v2}, z/la->ccffgn(Ljava/lang/String;)Ljava/lang/String;
+0023: move-result-object v2
+0024: invoke-direct {v1,v3,v2}, z/la->agdkcbl(Ljava/lang/String;Ljava/lang/String;)V
+0027: return-void 
+
+### z/la->ajtwyktop()Ljava/lang/String;  [insns=0x579c0 units=97 gap=97 bad=0]
+0000: sget-object v0, z/ma->aatfw:Lz/ma;
+0002: invoke-virtual {v0}, z/ma->ajquo()Z
+0005: move-result v1
+0006: if-eqz v1, ->000b
+0008: const-string v0, 'samsung'
+000a: return-object v0
+000b: invoke-virtual {v0}, z/ma->aitdjevuve()Z
+000e: move-result v1
+000f: if-eqz v1, ->0014
+0011: const-string v0, 'poco'
+0013: return-object v0
+0014: invoke-virtual {v0}, z/ma->anhzavru()Z
+0017: move-result v1
+0018: if-eqz v1, ->001d
+001a: const-string v0, 'xiaomi'
+001c: return-object v0
+001d: invoke-virtual {v0}, z/ma->ahf()Z
+0020: move-result v1
+0021: if-eqz v1, ->0026
+0023: const-string v0, 'oppo'
+0025: return-object v0
+0026: invoke-virtual {v0}, z/ma->aklt()Z
+0029: move-result v1
+002a: if-eqz v1, ->002f
+002c: const-string v0, 'vivo'
+002e: return-object v0
+002f: invoke-virtual {v0}, z/ma->afiwz()Z
+0032: move-result v1
+0033: if-eqz v1, ->0038
+0035: const-string v0, 'honor'
+0037: return-object v0
+0038: invoke-virtual {v0}, z/ma->afsjusblk()Z
+003b: move-result v1
+003c: if-eqz v1, ->0041
+003e: const-string v0, 'huawei'
+0040: return-object v0
+0041: invoke-virtual {v0}, z/ma->agdkcbl()Z
+0044: move-result v1
+0045: if-eqz v1, ->004a
+0047: const-string v0, 'motorola'
+0049: return-object v0
+004a: invoke-virtual {v0}, z/ma->ap()Z
+004d: move-result v1
+004e: if-eqz v1, ->0053
+0050: const-string v0, 'zte'
+0052: return-object v0
+0053: invoke-virtual {v0}, z/ma->ajtwyktop()Z
+0056: move-result v1
+0057: if-eqz v1, ->005c
+0059: const-string v0, 'transsion'
+005b: return-object v0
+005c: invoke-virtual {v0}, z/ma->adwzbugqk()Ljava/lang/String;
+005f: move-result-object v0
+0060: return-object v0
+
+### z/la->bolzggiu()V  [insns=0x57a82 units=35 gap=35 bad=0]
+0000: invoke-direct {v3}, z/la->ajtwyktop()Ljava/lang/String;
+0003: move-result-object v0
+0004: sget-object v1, z/la->afiwz:Lorg/json/JSONObject;
+0006: if-eqz v1, ->0022
+0008: const-string v2, 'brands'
+000a: invoke-virtual {v1,v2}, org/json/JSONObject->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
+000d: move-result-object v1
+000e: if-eqz v1, ->0022
+0010: invoke-virtual {v1,v0}, org/json/JSONObject->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
+0013: move-result-object v0
+0014: if-nez v0, ->0020
+0016: sget-object v0, z/ma->aatfw:Lz/ma;
+0018: invoke-virtual {v0}, z/ma->adwzbugqk()Ljava/lang/String;
+001b: move-result-object v0
+001c: invoke-virtual {v1,v0}, org/json/JSONObject->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
+001f: move-result-object v0
+0020: sput-object v0, z/la->afx:Lorg/json/JSONObject;
+0022: return-void 
+
+### z/la->ajdxikfuw(Ljava/lang/String;)Ljava/lang/String;  [insns=0x57ac8 units=6 gap=6 bad=0]
+0000: const-string v0, 'null cannot be cast to non-null type kotlin.String'
+0002: invoke-static {v1,v0}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+0005: return-object v1
+
+### z/la->bfbyn()Z  [insns=0x57ad4 units=7 gap=7 bad=0]
+0000: sget-object v0, z/ma->aatfw:Lz/ma;
+0002: invoke-virtual {v0}, z/ma->ajquo()Z
+0005: move-result v0
+0006: return v0
+
+### z/la->ahdpsbxig(Landroid/content/pm/PackageManager;[Ljava/lang/String;)Ljava/lang/String;  [insns=0x57ae2 units=15 gap=24 bad=0]
+0000: array-length v0, v5
+0001: const/4 v1, #0
+0002: if-ge v1, v0, ->000d
+0004: aget-object v2, v5, v1
+0006: invoke-virtual {v4,v2}, android/content/pm/PackageManager->getResourcesForApplication(Ljava/lang/String;)Landroid/content/res/Resources;
+0009: return-object v2
+000a: add-int/lit8 v1, v1, #1
+000c: goto ->0002
+000d: const/4 v4, #0
+000e: return-object v4
+
+### z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V  [insns=0x57b12 units=42 gap=51 bad=0]
+0000: invoke-virtual {v2,v4}, android/content/pm/PackageManager->getResourcesForApplication(Ljava/lang/String;)Landroid/content/res/Resources;
+0003: move-result-object v2
+0004: const-string v0, 'getResourcesForApplication(...)'
+0006: invoke-static {v2,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0009: const-string v0, 'string'
+000b: invoke-virtual {v2,v5,v0,v4}, android/content/res/Resources->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+000e: move-result v4
+000f: if-eqz v4, ->0029
+0011: invoke-virtual {v2,v4}, android/content/res/Resources->getString(I)Ljava/lang/String;
+0014: move-result-object v2
+0015: const-string v4, 'getString(...)'
+0017: invoke-static {v2,v4}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+001a: invoke-static {v2}, kotlin/text/StringsKt->isBlank(Ljava/lang/CharSequence;)Z
+001d: move-result v4
+001e: if-nez v4, ->0029
+0020: sget-object v4, z/la->aitdjevuve:Ljava/util/concurrent/ConcurrentHashMap;
+0022: invoke-virtual {v1,v2}, z/la->ccffgn(Ljava/lang/String;)Ljava/lang/String;
+0025: move-result-object v2
+0026: invoke-interface {v4,v3,v2}, java/util/Map->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+0029: return-void 
+
+### z/la->ahf()Ljava/util/List;  [insns=0x57b78 units=67 gap=67 bad=0]
+0000: const-string v0, 'OK_BUTTON_TEXTS'
+0002: invoke-virtual {v13,v0}, z/la->aitdjevuve(Ljava/lang/String;)Ljava/util/List;
+0005: move-result-object v0
+0006: const-string v1, 'ALLOW_BUTTON_TEXTS'
+0008: invoke-virtual {v13,v1}, z/la->aitdjevuve(Ljava/lang/String;)Ljava/util/List;
+000b: move-result-object v1
+000c: invoke-static {v0,v1}, kotlin/collections/CollectionsKt->apnge(Ljava/util/List;Ljava/util/List;)Ljava/util/List;
+000f: move-result-object v0
+0010: const-string v1, 'ENABLE_BUTTON_TEXTS'
+0012: invoke-virtual {v13,v1}, z/la->aitdjevuve(Ljava/lang/String;)Ljava/util/List;
+0015: move-result-object v1
+0016: invoke-static {v0,v1}, kotlin/collections/CollectionsKt->apnge(Ljava/util/List;Ljava/util/List;)Ljava/util/List;
+0019: move-result-object v0
+001a: const-string v11, '始终'
+001c: const-string v12, '允许所有'
+001e: const-string v1, '确定'
+0020: const-string v2, '确认'
+0022: const-string v3, 'OK'
+0024: const-string v4, 'Allow'
+0026: const-string v5, '允许'
+0028: const-string v6, '同意'
+002a: const-string v7, '接受'
+002c: const-string v8, '始终允许'
+002e: const-string v9, '仅在使用中允许'
+0030: const-string v10, '仅在使用该应用时允许'
+0032: filled-new-array/range {v1..v12}, [Ljava/lang/String;
+0035: move-result-object v1
+0036: invoke-static {v1}, kotlin/collections/CollectionsKt->listOf([Ljava/lang/Object;)Ljava/util/List;
+0039: move-result-object v1
+003a: invoke-static {v0,v1}, kotlin/collections/CollectionsKt->apnge(Ljava/util/List;Ljava/util/List;)Ljava/util/List;
+003d: move-result-object v0
+003e: invoke-static {v0}, kotlin/collections/CollectionsKt->afx(Ljava/util/List;)Ljava/util/List;
+0041: move-result-object v0
+0042: return-object v0
+
+### z/la->aklt(Ljava/lang/String;)Ljava/util/List;  [insns=0x57bfe units=63 gap=63 bad=0]
+0000: const-string v0, 'key'
+0002: invoke-static {v4,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: sget-object v0, z/la->aitdjevuve:Ljava/util/concurrent/ConcurrentHashMap;
+0007: invoke-virtual {v0,v4}, java/util/concurrent/ConcurrentHashMap->get(Ljava/lang/Object;)Ljava/lang/Object;
+000a: move-result-object v0
+000b: check-cast v0, Ljava/lang/String;
+000d: if-eqz v0, ->003a
+000f: const-string v4, '|||'
+0011: filled-new-array {v4}, [Ljava/lang/String;
+0014: move-result-object v4
+0015: invoke-static {v0,v4}, kotlin/text/StringsKt->bcllp(Ljava/lang/String;[Ljava/lang/String;)Ljava/util/List;
+0018: move-result-object v4
+0019: new-instance v0, Ljava/util/ArrayList;
+001b: invoke-direct {v0}, java/util/ArrayList-><init>()V
+001e: invoke-interface {v4}, java/lang/Iterable->iterator()Ljava/util/Iterator;
+0021: move-result-object v4
+0022: invoke-interface {v4}, java/util/Iterator->hasNext()Z
+0025: move-result v1
+0026: if-eqz v1, ->0039
+0028: invoke-interface {v4}, java/util/Iterator->next()Ljava/lang/Object;
+002b: move-result-object v1
+002c: move-object v2, v1
+002d: check-cast v2, Ljava/lang/String;
+002f: invoke-static {v2}, kotlin/text/StringsKt->isBlank(Ljava/lang/CharSequence;)Z
+0032: move-result v2
+0033: if-nez v2, ->0022
+0035: invoke-virtual {v0,v1}, java/util/ArrayList->add(Ljava/lang/Object;)Z
+0038: goto ->0022
+0039: return-object v0
+003a: invoke-virtual {v3,v4}, z/la->aitdjevuve(Ljava/lang/String;)Ljava/util/List;
+003d: move-result-object v4
+003e: return-object v4
+
+### z/la->ccffgn(Ljava/lang/String;)Ljava/lang/String;  [insns=0x57c7c units=21 gap=21 bad=0]
+0000: const-string v0, 's'
+0002: invoke-static {v3,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: invoke-interface {v3}, java/lang/CharSequence->length()I
+0008: move-result v0
+0009: if-nez v0, ->000c
+000b: return-object v3
+000c: sget-object v0, z/la->adwzbugqk:Lkotlin/text/Regex;
+000e: const-string v1, ''
+0010: invoke-virtual {v0,v3,v1}, kotlin/text/Regex->replace(Ljava/lang/CharSequence;Ljava/lang/String;)Ljava/lang/String;
+0013: move-result-object v3
+0014: return-object v3
+
+### z/la->ccde(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;  [insns=0x57ca6 units=64 gap=91 bad=0]
+0000: new-instance v0, Ljava/io/File;
+0002: invoke-virtual {v3}, android/content/Context->getFilesDir()Ljava/io/File;
+0005: move-result-object v1
+0006: invoke-direct {v0,v1,v4}, java/io/File-><init>(Ljava/io/File;Ljava/lang/String;)V
+0009: invoke-virtual {v0}, java/io/File->exists()Z
+000c: move-result v1
+000d: if-eqz v1, ->0014
+000f: invoke-static {v0}, kotlin/io/FilesKt->abwuff(Ljava/io/File;)Ljava/lang/String;
+0012: move-result-object v3
+0013: return-object v3
+0014: const/4 v0, #0
+0015: invoke-virtual {v3}, android/content/Context->getAssets()Landroid/content/res/AssetManager;
+0018: move-result-object v3
+0019: invoke-virtual {v3,v4}, android/content/res/AssetManager->open(Ljava/lang/String;)Ljava/io/InputStream;
+001c: move-result-object v3
+001d: const-string v4, 'open(...)'
+001f: invoke-static {v3,v4}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0022: sget-object v4, kotlin/text/Charsets->UTF_8:Ljava/nio/charset/Charset;
+0024: new-instance v1, Ljava/io/InputStreamReader;
+0026: invoke-direct {v1,v3,v4}, java/io/InputStreamReader-><init>(Ljava/io/InputStream;Ljava/nio/charset/Charset;)V
+0029: new-instance v3, Ljava/io/BufferedReader;
+002b: const/16 v4, #8192
+002d: invoke-direct {v3,v1,v4}, java/io/BufferedReader-><init>(Ljava/io/Reader;I)V
+0030: invoke-static {v3}, kotlin/io/TextStreamsKt->readText(Ljava/io/Reader;)Ljava/lang/String;
+0033: move-result-object v4
+0034: invoke-static {v3,v0}, kotlin/io/CloseableKt->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+0037: return-object v4
+0038: move-exception v4
+0039: throw v4
+003a: move-exception v1
+003b: invoke-static {v3,v4}, kotlin/io/CloseableKt->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+003e: throw v1
+003f: return-object v0
+
+### z/la->anhzavru(Ljava/lang/String;)Ljava/lang/String;  [insns=0x57d5c units=131 gap=131 bad=0]
+0000: const-string v0, 'key'
+0002: invoke-static {v4,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: sget-object v0, z/la->agdkcbl:Lorg/json/JSONObject;
+0007: const/4 v1, #0
+0008: if-eqz v0, ->0021
+000a: invoke-virtual {v0,v4}, org/json/JSONObject->optString(Ljava/lang/String;)Ljava/lang/String;
+000d: move-result-object v0
+000e: if-eqz v0, ->0021
+0010: invoke-interface {v0}, java/lang/CharSequence->length()I
+0013: move-result v2
+0014: if-lez v2, ->0017
+0016: goto ->0018
+0017: move-object v0, v1
+0018: if-eqz v0, ->0021
+001a: sget-object v4, z/la->aatfw:Lz/la;
+001c: invoke-virtual {v4,v0}, z/la->ccffgn(Ljava/lang/String;)Ljava/lang/String;
+001f: move-result-object v4
+0020: return-object v4
+0021: sget-object v0, z/la->afsjusblk:Lorg/json/JSONObject;
+0023: if-eqz v0, ->003c
+0025: invoke-virtual {v0,v4}, org/json/JSONObject->optString(Ljava/lang/String;)Ljava/lang/String;
+0028: move-result-object v0
+0029: if-eqz v0, ->003c
+002b: invoke-interface {v0}, java/lang/CharSequence->length()I
+002e: move-result v2
+002f: if-lez v2, ->0032
+0031: goto ->0033
+0032: move-object v0, v1
+0033: if-eqz v0, ->003c
+0035: sget-object v4, z/la->aatfw:Lz/la;
+0037: invoke-virtual {v4,v0}, z/la->ccffgn(Ljava/lang/String;)Ljava/lang/String;
+003a: move-result-object v4
+003b: return-object v4
+003c: sget-object v0, z/la->afx:Lorg/json/JSONObject;
+003e: if-eqz v0, ->0057
+0040: invoke-virtual {v0,v4}, org/json/JSONObject->optString(Ljava/lang/String;)Ljava/lang/String;
+0043: move-result-object v0
+0044: if-eqz v0, ->0057
+0046: invoke-interface {v0}, java/lang/CharSequence->length()I
+0049: move-result v2
+004a: if-lez v2, ->004d
+004c: goto ->004e
+004d: move-object v0, v1
+004e: if-eqz v0, ->0057
+0050: sget-object v4, z/la->aatfw:Lz/la;
+0052: invoke-virtual {v4,v0}, z/la->ccffgn(Ljava/lang/String;)Ljava/lang/String;
+0055: move-result-object v4
+0056: return-object v4
+0057: sget-object v0, z/la->afiwz:Lorg/json/JSONObject;
+0059: if-eqz v0, ->0082
+005b: const-string v2, 'languages'
+005d: invoke-virtual {v0,v2}, org/json/JSONObject->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
+0060: move-result-object v0
+0061: if-eqz v0, ->0082
+0063: const-string v2, 'en'
+0065: invoke-virtual {v0,v2}, org/json/JSONObject->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
+0068: move-result-object v0
+0069: if-eqz v0, ->0082
+006b: invoke-virtual {v0,v4}, org/json/JSONObject->optString(Ljava/lang/String;)Ljava/lang/String;
+006e: move-result-object v4
+006f: if-eqz v4, ->0082
+0071: invoke-interface {v4}, java/lang/CharSequence->length()I
+0074: move-result v0
+0075: if-lez v0, ->0078
+0077: goto ->0079
+0078: move-object v4, v1
+0079: if-eqz v4, ->0082
+007b: sget-object v0, z/la->aatfw:Lz/la;
+007d: invoke-virtual {v0,v4}, z/la->ccffgn(Ljava/lang/String;)Ljava/lang/String;
+0080: move-result-object v4
+0081: return-object v4
+0082: return-object v1
+
+### z/la->bidzel()Z  [insns=0x57e62 units=7 gap=7 bad=0]
+0000: sget-object v0, z/ma->aatfw:Lz/ma;
+0002: invoke-virtual {v0}, z/ma->anhzavru()Z
+0005: move-result v0
+0006: return v0
+
+### z/la->avhryddcoh(Landroid/content/pm/PackageManager;Ljava/lang/String;)V  [insns=0x57e70 units=102 gap=102 bad=0]
+0000: const-string v0, 'ABOUT_PHONE_TEXT'
+0002: const-string v1, 'about_device'
+0004: invoke-direct {v2,v3,v0,v4,v1}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0007: const-string v0, 'OS_VERSION_INFO_TEXT'
+0009: const-string v1, 'device_version_info'
+000b: invoke-direct {v2,v3,v0,v4,v1}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+000e: const-string v0, 'DISABLE_PERMISSION_MONITOR_TEXT'
+0010: const-string v1, 'safecenter_prohibit_monitor_title'
+0012: invoke-direct {v2,v3,v0,v4,v1}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0015: const-string v0, 'OPPO_BATTERY_ENTRY'
+0017: const-string v1, 'power_management'
+0019: invoke-direct {v2,v3,v0,v4,v1}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+001c: const-string v4, 'com.oplus.battery'
+001e: const-string v0, 'com.coloros.oppoguardelf'
+0020: filled-new-array {v4,v0}, [Ljava/lang/String;
+0023: move-result-object v4
+0024: invoke-direct {v2,v3,v4}, z/la->ahdpsbxig(Landroid/content/pm/PackageManager;[Ljava/lang/String;)Ljava/lang/String;
+0027: move-result-object v4
+0028: if-eqz v4, ->0049
+002a: const-string v0, 'AUTO_START_KEYWORDS'
+002c: const-string v1, 'initiative_start_title'
+002e: invoke-direct {v2,v3,v0,v4,v1}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0031: const-string v0, 'BACKGROUND_KEYWORDS'
+0033: const-string v1, 'background_act_title'
+0035: invoke-direct {v2,v3,v0,v4,v1}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0038: const-string v0, 'battery_ui_optimization_more_settings_new'
+003a: const-string v1, 'OPPO_ADVANCED_SETTINGS_KEYWORDS'
+003c: invoke-direct {v2,v3,v1,v4,v0}, z/la->ccudb(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+003f: const-string v0, 'battery_ui_optimization_more_settings'
+0041: invoke-direct {v2,v3,v1,v4,v0}, z/la->ccudb(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0044: const-string v0, 'expand_button_title'
+0046: invoke-direct {v2,v3,v1,v4,v0}, z/la->ccudb(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0049: const-string v4, 'com.android.launcher'
+004b: const-string v0, 'com.android.launcher3'
+004d: const-string v1, 'com.oppo.launcher'
+004f: filled-new-array {v1,v4,v0}, [Ljava/lang/String;
+0052: move-result-object v4
+0053: invoke-direct {v2,v3,v4}, z/la->ahdpsbxig(Landroid/content/pm/PackageManager;[Ljava/lang/String;)Ljava/lang/String;
+0056: move-result-object v4
+0057: if-eqz v4, ->0065
+0059: const-string v0, 'oplus_shortcut_lock_app'
+005b: const-string v1, 'OPPO_RECENTS_LOCK_KEYWORDS'
+005d: invoke-direct {v2,v3,v1,v4,v0}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0060: const-string v0, 'color_shortcut_lock_app'
+0062: invoke-direct {v2,v3,v1,v4,v0}, z/la->ccudb(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0065: return-void 
+
+### z/la->bd()Z  [insns=0x57f3c units=7 gap=7 bad=0]
+0000: sget-object v0, z/ma->aatfw:Lz/ma;
+0002: invoke-virtual {v0}, z/ma->afsjusblk()Z
+0005: move-result v0
+0006: return v0
+
+### z/la->ap()Ljava/util/List;  [insns=0x57f4a units=113 gap=113 bad=0]
+0000: move-object/from16 v0, v31
+0002: const-string v1, 'OK_BUTTON_TEXTS'
+0004: invoke-virtual {v0,v1}, z/la->aitdjevuve(Ljava/lang/String;)Ljava/util/List;
+0007: move-result-object v1
+0008: const-string v2, 'ALLOW_BUTTON_TEXTS'
+000a: invoke-virtual {v0,v2}, z/la->aitdjevuve(Ljava/lang/String;)Ljava/util/List;
+000d: move-result-object v2
+000e: invoke-static {v1,v2}, kotlin/collections/CollectionsKt->apnge(Ljava/util/List;Ljava/util/List;)Ljava/util/List;
+0011: move-result-object v1
+0012: const-string v2, 'ENABLE_BUTTON_TEXTS'
+0014: invoke-virtual {v0,v2}, z/la->aitdjevuve(Ljava/lang/String;)Ljava/util/List;
+0017: move-result-object v2
+0018: invoke-static {v1,v2}, kotlin/collections/CollectionsKt->apnge(Ljava/util/List;Ljava/util/List;)Ljava/util/List;
+001b: move-result-object v1
+001c: const-string v2, 'UNLOCK_KEYWORDS'
+001e: invoke-virtual {v0,v2}, z/la->aitdjevuve(Ljava/lang/String;)Ljava/util/List;
+0021: move-result-object v2
+0022: invoke-static {v1,v2}, kotlin/collections/CollectionsKt->apnge(Ljava/util/List;Ljava/util/List;)Ljava/util/List;
+0025: move-result-object v1
+0026: const-string v29, 'GO'
+0028: const-string v30, 'go'
+002a: const-string v2, '确认解锁'
+002c: const-string v3, '登录'
+002e: const-string v4, '解锁'
+0030: const-string v5, 'login'
+0032: const-string v6, 'unlock'
+0034: const-string v7, '→'
+0036: const-string v8, '✓'
+0038: const-string v9, '√'
+003a: const-string v10, '⏎'
+003c: const-string v11, '↵'
+003e: const-string v12, 'Go'
+0040: const-string v13, 'Next'
+0042: const-string v14, '继续'
+0044: const-string v15, '下一步'
+0046: const-string v16, 'Continue'
+0048: const-string v17, '确定'
+004a: const-string v18, '确认'
+004c: const-string v19, 'OK'
+004e: const-string v20, 'ok'
+0050: const-string v21, 'Ok'
+0052: const-string v22, '完成'
+0054: const-string v23, 'Enter'
+0056: const-string v24, 'enter'
+0058: const-string v25, 'ENTER'
+005a: const-string v26, 'Done'
+005c: const-string v27, 'done'
+005e: const-string v28, 'DONE'
+0060: filled-new-array/range {v2..v30}, [Ljava/lang/String;
+0063: move-result-object v2
+0064: invoke-static {v2}, kotlin/collections/CollectionsKt->listOf([Ljava/lang/Object;)Ljava/util/List;
+0067: move-result-object v2
+0068: invoke-static {v1,v2}, kotlin/collections/CollectionsKt->apnge(Ljava/util/List;Ljava/util/List;)Ljava/util/List;
+006b: move-result-object v1
+006c: invoke-static {v1}, kotlin/collections/CollectionsKt->afx(Ljava/util/List;)Ljava/util/List;
+006f: move-result-object v1
+0070: return-object v1
+
+### z/la->bsocljmojg(Ljava/lang/String;)Ljava/lang/String;  [insns=0x5802c units=6 gap=6 bad=0]
+0000: const-string v0, 'null cannot be cast to non-null type kotlin.String'
+0002: invoke-static {v1,v0}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+0005: return-object v1
+
+### z/la->bfg()Z  [insns=0x58038 units=7 gap=7 bad=0]
+0000: sget-object v0, z/ma->aatfw:Lz/ma;
+0002: invoke-virtual {v0}, z/ma->aklt()Z
+0005: move-result v0
+0006: return v0
+
+### z/la->ay(Landroid/content/Context;)V  [insns=0x58046 units=233 gap=233 bad=0]
+0000: const-string v0, 'context'
+0002: invoke-static {v4,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: sget-boolean v0, z/la->ajdxikfuw:Z
+0007: if-eqz v0, ->000a
+0009: return-void 
+000a: invoke-virtual {v4}, android/content/Context->getPackageManager()Landroid/content/pm/PackageManager;
+000d: move-result-object v4
+000e: invoke-static {v4}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;)V
+0011: const-string v0, 'BATTERY_KEYWORDS'
+0013: const-string v1, 'power_usage_summary_title'
+0015: const-string v2, 'com.android.settings'
+0017: invoke-direct {v3,v4,v0,v2,v1}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+001a: const-string v0, 'ABOUT_PHONE_TEXT'
+001c: const-string v1, 'about_settings'
+001e: invoke-direct {v3,v4,v0,v2,v1}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0021: const-string v0, 'BUILD_VERSION_TEXT'
+0023: const-string v1, 'build_number'
+0025: invoke-direct {v3,v4,v0,v2,v1}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0028: const-string v0, 'DEVELOPER_OPTIONS_TEXT'
+002a: const-string v1, 'development_settings_title'
+002c: invoke-direct {v3,v4,v0,v2,v1}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+002f: const-string v0, 'USB_DEBUGGING_TEXT'
+0031: const-string v1, 'enable_adb'
+0033: invoke-direct {v3,v4,v0,v2,v1}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0036: const-string v0, 'WIRELESS_DEBUGGING_TEXT'
+0038: const-string v1, 'enable_adb_wireless'
+003a: invoke-direct {v3,v4,v0,v2,v1}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+003d: const-string v0, 'PAIR_DEVICE_USE_PAIR_CODE_TEXT'
+003f: const-string v1, 'adb_pair_method_code_title'
+0041: invoke-direct {v3,v4,v0,v2,v1}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0044: const-string v0, 'DEV_MODE_ENABLED_TEXT'
+0046: const-string v1, 'show_dev_on'
+0048: invoke-direct {v3,v4,v0,v2,v1}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+004b: const-string v0, 'PAIRED_DEVICES_TEXT'
+004d: const-string v1, 'adb_paired_devices_title'
+004f: invoke-direct {v3,v4,v0,v2,v1}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0052: const-string v0, 'DEVICE_NAME_TEXT'
+0054: const-string v1, 'bluetooth_device_name'
+0056: invoke-direct {v3,v4,v0,v2,v1}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0059: const-string v0, 'USB_INSTALL_TEXT'
+005b: const-string v1, 'usb_install_app'
+005d: invoke-direct {v3,v4,v0,v2,v1}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0060: const-string v0, 'USB_ADB_INPUT_TEXT'
+0062: const-string v1, 'usb_adb_input'
+0064: invoke-direct {v3,v4,v0,v2,v1}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0067: const-string v0, 'SECURITY_OPENING_TEXT'
+0069: const-string v1, 'security_advanced_settings'
+006b: invoke-direct {v3,v4,v0,v2,v1}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+006e: const-string v0, 'REVOKE_USB_DEBUG_TEXT'
+0070: const-string v1, 'clear_adb_keys'
+0072: invoke-direct {v3,v4,v0,v2,v1}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0075: const-string v0, 'developer_options_main_switch_title'
+0077: const-string v1, 'ALLOW_DEV_SETTINGS_TEXT'
+0079: invoke-direct {v3,v4,v1,v2,v0}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+007c: const-string v0, 'development_settings_enable'
+007e: invoke-direct {v3,v4,v1,v2,v0}, z/la->ces(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0081: const-string v0, 'manage_device_admin'
+0083: const-string v1, 'DEVICE_ADMIN_KEYWORDS'
+0085: invoke-direct {v3,v4,v1,v2,v0}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0088: const-string v0, 'device_admin_add_title'
+008a: invoke-direct {v3,v4,v1,v2,v0}, z/la->ccudb(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+008d: const-string v0, 'DEVICE_ADMIN_DIALOG_KEYWORDS'
+008f: const-string v1, 'add_device_admin_msg'
+0091: invoke-direct {v3,v4,v0,v2,v1}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0094: const-string v0, 'DEVICE_ADMIN_ACTIVATE_TEXT'
+0096: const-string v1, 'add_device_admin'
+0098: invoke-direct {v3,v4,v0,v2,v1}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+009b: invoke-direct {v3,v4}, z/la->awabjxeyau(Landroid/content/pm/PackageManager;)V
+009e: sget-object v0, z/I0->aatfw:Lz/I0;
+00a0: invoke-virtual {v0}, z/I0->ayvgesiiaw()Z
+00a3: move-result v1
+00a4: if-eqz v1, ->00aa
+00a6: invoke-direct {v3,v4,v2}, z/la->avhryddcoh(Landroid/content/pm/PackageManager;Ljava/lang/String;)V
+00a9: goto ->00e2
+00aa: invoke-virtual {v0}, z/I0->bfg()Z
+00ad: move-result v1
+00ae: if-nez v1, ->00df
+00b0: invoke-virtual {v0}, z/I0->bidzel()Z
+00b3: move-result v1
+00b4: if-eqz v1, ->00b7
+00b6: goto ->00df
+00b7: invoke-virtual {v0}, z/I0->bjbfx()Z
+00ba: move-result v1
+00bb: if-eqz v1, ->00c1
+00bd: invoke-direct {v3,v4,v2}, z/la->bcllp(Landroid/content/pm/PackageManager;Ljava/lang/String;)V
+00c0: goto ->00e2
+00c1: invoke-virtual {v0}, z/I0->anhzavru()Z
+00c4: move-result v1
+00c5: if-eqz v1, ->00cb
+00c7: invoke-direct {v3,v4,v2}, z/la->atann(Landroid/content/pm/PackageManager;Ljava/lang/String;)V
+00ca: goto ->00e2
+00cb: invoke-virtual {v0}, z/I0->bej()Z
+00ce: move-result v1
+00cf: if-eqz v1, ->00d5
+00d1: invoke-direct {v3,v4,v2}, z/la->ayfrdqeyh(Landroid/content/pm/PackageManager;Ljava/lang/String;)V
+00d4: goto ->00e2
+00d5: invoke-virtual {v0}, z/I0->bfbyn()Z
+00d8: move-result v0
+00d9: if-eqz v0, ->00e2
+00db: invoke-direct {v3,v4,v2}, z/la->ayvgesiiaw(Landroid/content/pm/PackageManager;Ljava/lang/String;)V
+00de: goto ->00e2
+00df: invoke-direct {v3,v4,v2}, z/la->bbsaicu(Landroid/content/pm/PackageManager;Ljava/lang/String;)V
+00e2: const/4 v4, #1
+00e3: sput-boolean v4, z/la->ajdxikfuw:Z
+00e5: invoke-virtual {v3}, z/la->bypu()V
+00e8: return-void 
+
+### z/la->awabjxeyau(Landroid/content/pm/PackageManager;)V  [insns=0x58218 units=76 gap=76 bad=0]
+0000: const-string v0, 'com.android.vending'
+0002: filled-new-array {v0}, [Ljava/lang/String;
+0005: move-result-object v1
+0006: invoke-direct {v7,v8,v1}, z/la->ahdpsbxig(Landroid/content/pm/PackageManager;[Ljava/lang/String;)Ljava/lang/String;
+0009: move-result-object v1
+000a: if-nez v1, ->000d
+000c: return-void 
+000d: const v1, #2132023077
+0010: const v2, #2132022831
+0013: const v3, #2132021735
+0016: const v4, #2132020424
+0019: const v5, #2132017456
+001c: filled-new-array {v3,v4,v5,v1,v2}, [I
+001f: move-result-object v1
+0020: const v2, #2132021733
+0023: filled-new-array {v2}, [I
+0026: move-result-object v2
+0027: const/4 v3, #0
+0028: move v4, v3
+0029: const/4 v5, #5
+002a: if-ge v4, v5, ->003c
+002c: aget v5, v1, v4
+002e: invoke-direct {v7,v8,v0,v5}, z/la->ccxzei(Landroid/content/pm/PackageManager;Ljava/lang/String;I)Ljava/lang/String;
+0031: move-result-object v5
+0032: if-eqz v5, ->0039
+0034: const-string v6, 'PLAY_PROTECT_TURN_OFF_TEXTS'
+0036: invoke-direct {v7,v6,v5}, z/la->agdkcbl(Ljava/lang/String;Ljava/lang/String;)V
+0039: add-int/lit8 v4, v4, #1
+003b: goto ->0029
+003c: aget v1, v2, v3
+003e: invoke-direct {v7,v8,v0,v1}, z/la->ccxzei(Landroid/content/pm/PackageManager;Ljava/lang/String;I)Ljava/lang/String;
+0041: move-result-object v8
+0042: if-eqz v8, ->004b
+0044: sget-object v0, z/la->aitdjevuve:Ljava/util/concurrent/ConcurrentHashMap;
+0046: const-string v1, 'PLAY_PROTECT_PAUSE_TEXT'
+0048: invoke-interface {v0,v1,v8}, java/util/Map->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+004b: return-void 
+
+### z/la->aitdjevuve(Ljava/lang/String;)Ljava/util/List;  [insns=0x582b0 units=348 gap=348 bad=0]
+0000: const-string v0, 'key'
+0002: invoke-static {v10,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: sget-object v0, z/la->afiwz:Lorg/json/JSONObject;
+0007: const/4 v1, #0
+0008: const/4 v2, #0
+0009: if-eqz v0, ->0040
+000b: invoke-virtual {v0,v10}, org/json/JSONObject->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+000e: move-result-object v0
+000f: if-eqz v0, ->0040
+0011: new-instance v3, Ljava/util/ArrayList;
+0013: invoke-direct {v3}, java/util/ArrayList-><init>()V
+0016: invoke-virtual {v0}, org/json/JSONArray->length()I
+0019: move-result v4
+001a: move v5, v1
+001b: if-ge v5, v4, ->0039
+001d: invoke-virtual {v0,v5}, org/json/JSONArray->optString(I)Ljava/lang/String;
+0020: move-result-object v6
+0021: if-eqz v6, ->0036
+0023: invoke-virtual {v6}, java/lang/String->length()I
+0026: move-result v7
+0027: if-lez v7, ->002a
+0029: goto ->002b
+002a: move-object v6, v2
+002b: if-eqz v6, ->0036
+002d: sget-object v7, z/la->aatfw:Lz/la;
+002f: invoke-virtual {v7,v6}, z/la->ccffgn(Ljava/lang/String;)Ljava/lang/String;
+0032: move-result-object v6
+0033: invoke-virtual {v3,v6}, java/util/ArrayList->add(Ljava/lang/Object;)Z
+0036: add-int/lit8 v5, v5, #1
+0038: goto ->001b
+0039: invoke-virtual {v3}, java/util/ArrayList->isEmpty()Z
+003c: move-result v0
+003d: if-nez v0, ->0040
+003f: return-object v3
+0040: sget-object v0, z/la->afiwz:Lorg/json/JSONObject;
+0042: if-eqz v0, ->0080
+0044: const-string v3, 'keywords'
+0046: invoke-virtual {v0,v3}, org/json/JSONObject->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
+0049: move-result-object v0
+004a: if-eqz v0, ->0080
+004c: invoke-virtual {v0,v10}, org/json/JSONObject->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+004f: move-result-object v0
+0050: if-eqz v0, ->0080
+0052: new-instance v3, Ljava/util/ArrayList;
+0054: invoke-direct {v3}, java/util/ArrayList-><init>()V
+0057: invoke-virtual {v0}, org/json/JSONArray->length()I
+005a: move-result v4
+005b: if-ge v1, v4, ->0079
+005d: invoke-virtual {v0,v1}, org/json/JSONArray->optString(I)Ljava/lang/String;
+0060: move-result-object v5
+0061: if-eqz v5, ->0076
+0063: invoke-virtual {v5}, java/lang/String->length()I
+0066: move-result v6
+0067: if-lez v6, ->006a
+0069: goto ->006b
+006a: move-object v5, v2
+006b: if-eqz v5, ->0076
+006d: sget-object v6, z/la->aatfw:Lz/la;
+006f: invoke-virtual {v6,v5}, z/la->ccffgn(Ljava/lang/String;)Ljava/lang/String;
+0072: move-result-object v5
+0073: invoke-virtual {v3,v5}, java/util/ArrayList->add(Ljava/lang/Object;)Z
+0076: add-int/lit8 v1, v1, #1
+0078: goto ->005b
+0079: invoke-virtual {v3}, java/util/ArrayList->isEmpty()Z
+007c: move-result v0
+007d: if-nez v0, ->0080
+007f: return-object v3
+0080: new-instance v0, Ljava/util/LinkedHashSet;
+0082: invoke-direct {v0}, java/util/LinkedHashSet-><init>()V
+0085: sget-object v1, z/la->afiwz:Lorg/json/JSONObject;
+0087: const-string v3, 'keys(...)'
+0089: if-eqz v1, ->00d9
+008b: const-string v4, 'languages'
+008d: invoke-virtual {v1,v4}, org/json/JSONObject->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
+0090: move-result-object v1
+0091: if-eqz v1, ->00d9
+0093: invoke-virtual {v1}, org/json/JSONObject->keys()Ljava/util/Iterator;
+0096: move-result-object v4
+0097: invoke-static {v4,v3}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+009a: invoke-static {v4}, kotlin/sequences/SequencesKt->asSequence(Ljava/util/Iterator;)Lkotlin/sequences/Sequence;
+009d: move-result-object v4
+009e: new-instance v5, Lz/oxc;
+00a0: const/16 v6, #27
+00a2: invoke-direct {v5,v6}, z/oxc-><init>(I)V
+00a5: invoke-static {v4,v5}, kotlin/sequences/SequencesKt->map(Lkotlin/sequences/Sequence;Lkotlin/jvm/functions/Function1;)Lkotlin/sequences/Sequence;
+00a8: move-result-object v4
+00a9: invoke-interface {v4}, kotlin/sequences/Sequence->iterator()Ljava/util/Iterator;
+00ac: move-result-object v4
+00ad: invoke-interface {v4}, java/util/Iterator->hasNext()Z
+00b0: move-result v5
+00b1: if-eqz v5, ->00d9
+00b3: invoke-interface {v4}, java/util/Iterator->next()Ljava/lang/Object;
+00b6: move-result-object v5
+00b7: check-cast v5, Ljava/lang/String;
+00b9: invoke-virtual {v1,v5}, org/json/JSONObject->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
+00bc: move-result-object v5
+00bd: if-eqz v5, ->00ad
+00bf: invoke-virtual {v5,v10}, org/json/JSONObject->optString(Ljava/lang/String;)Ljava/lang/String;
+00c2: move-result-object v5
+00c3: if-eqz v5, ->00ad
+00c5: invoke-virtual {v5}, java/lang/String->length()I
+00c8: move-result v6
+00c9: if-lez v6, ->00cc
+00cb: goto ->00cd
+00cc: move-object v5, v2
+00cd: if-eqz v5, ->00ad
+00cf: sget-object v6, z/la->aatfw:Lz/la;
+00d1: invoke-virtual {v6,v5}, z/la->ccffgn(Ljava/lang/String;)Ljava/lang/String;
+00d4: move-result-object v5
+00d5: invoke-interface {v0,v5}, java/util/Set->add(Ljava/lang/Object;)Z
+00d8: goto ->00ad
+00d9: sget-object v1, z/la->afiwz:Lorg/json/JSONObject;
+00db: if-eqz v1, ->0157
+00dd: const-string v4, 'brandOverrides'
+00df: invoke-virtual {v1,v4}, org/json/JSONObject->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
+00e2: move-result-object v1
+00e3: if-eqz v1, ->0157
+00e5: invoke-virtual {v1}, org/json/JSONObject->keys()Ljava/util/Iterator;
+00e8: move-result-object v4
+00e9: invoke-static {v4,v3}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+00ec: invoke-static {v4}, kotlin/sequences/SequencesKt->asSequence(Ljava/util/Iterator;)Lkotlin/sequences/Sequence;
+00ef: move-result-object v4
+00f0: new-instance v5, Lz/oxc;
+00f2: const/16 v6, #28
+00f4: invoke-direct {v5,v6}, z/oxc-><init>(I)V
+00f7: invoke-static {v4,v5}, kotlin/sequences/SequencesKt->map(Lkotlin/sequences/Sequence;Lkotlin/jvm/functions/Function1;)Lkotlin/sequences/Sequence;
+00fa: move-result-object v4
+00fb: invoke-interface {v4}, kotlin/sequences/Sequence->iterator()Ljava/util/Iterator;
+00fe: move-result-object v4
+00ff: invoke-interface {v4}, java/util/Iterator->hasNext()Z
+0102: move-result v5
+0103: if-eqz v5, ->0157
+0105: invoke-interface {v4}, java/util/Iterator->next()Ljava/lang/Object;
+0108: move-result-object v5
+0109: check-cast v5, Ljava/lang/String;
+010b: invoke-virtual {v1,v5}, org/json/JSONObject->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
+010e: move-result-object v5
+010f: if-eqz v5, ->00ff
+0111: invoke-virtual {v5}, org/json/JSONObject->keys()Ljava/util/Iterator;
+0114: move-result-object v6
+0115: invoke-static {v6,v3}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0118: invoke-static {v6}, kotlin/sequences/SequencesKt->asSequence(Ljava/util/Iterator;)Lkotlin/sequences/Sequence;
+011b: move-result-object v6
+011c: new-instance v7, Lz/oxc;
+011e: const/16 v8, #29
+0120: invoke-direct {v7,v8}, z/oxc-><init>(I)V
+0123: invoke-static {v6,v7}, kotlin/sequences/SequencesKt->map(Lkotlin/sequences/Sequence;Lkotlin/jvm/functions/Function1;)Lkotlin/sequences/Sequence;
+0126: move-result-object v6
+0127: invoke-interface {v6}, kotlin/sequences/Sequence->iterator()Ljava/util/Iterator;
+012a: move-result-object v6
+012b: invoke-interface {v6}, java/util/Iterator->hasNext()Z
+012e: move-result v7
+012f: if-eqz v7, ->00ff
+0131: invoke-interface {v6}, java/util/Iterator->next()Ljava/lang/Object;
+0134: move-result-object v7
+0135: check-cast v7, Ljava/lang/String;
+0137: invoke-virtual {v5,v7}, org/json/JSONObject->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
+013a: move-result-object v7
+013b: if-eqz v7, ->012b
+013d: invoke-virtual {v7,v10}, org/json/JSONObject->optString(Ljava/lang/String;)Ljava/lang/String;
+0140: move-result-object v7
+0141: if-eqz v7, ->012b
+0143: invoke-virtual {v7}, java/lang/String->length()I
+0146: move-result v8
+0147: if-lez v8, ->014a
+0149: goto ->014b
+014a: move-object v7, v2
+014b: if-eqz v7, ->012b
+014d: sget-object v8, z/la->aatfw:Lz/la;
+014f: invoke-virtual {v8,v7}, z/la->ccffgn(Ljava/lang/String;)Ljava/lang/String;
+0152: move-result-object v7
+0153: invoke-interface {v0,v7}, java/util/Set->add(Ljava/lang/Object;)Z
+0156: goto ->012b
+0157: invoke-static {v0}, kotlin/collections/CollectionsKt->toList(Ljava/lang/Iterable;)Ljava/util/List;
+015a: move-result-object v10
+015b: return-object v10
+
+### z/la->bbsaicu(Landroid/content/pm/PackageManager;Ljava/lang/String;)V  [insns=0x58568 units=327 gap=327 bad=0]
+0000: move-object/from16 v0, v20
+0002: move-object/from16 v1, v21
+0004: move-object/from16 v2, v22
+0006: const-string v3, 'com.vivo.launcher'
+0008: filled-new-array {v3}, [Ljava/lang/String;
+000b: move-result-object v3
+000c: invoke-direct {v0,v1,v3}, z/la->ahdpsbxig(Landroid/content/pm/PackageManager;[Ljava/lang/String;)Ljava/lang/String;
+000f: move-result-object v3
+0010: if-eqz v3, ->0014
+0012: const/4 v3, #1
+0013: goto ->0015
+0014: const/4 v3, #0
+0015: if-eqz v3, ->002a
+0017: const-string v4, 'com.vivo.settings'
+0019: filled-new-array {v4}, [Ljava/lang/String;
+001c: move-result-object v4
+001d: invoke-direct {v0,v1,v4}, z/la->ahdpsbxig(Landroid/content/pm/PackageManager;[Ljava/lang/String;)Ljava/lang/String;
+0020: move-result-object v4
+0021: if-eqz v4, ->002a
+0023: const-string v5, 'ABOUT_PHONE_TEXT'
+0025: const-string v6, 'about_phone'
+0027: invoke-direct {v0,v1,v5,v4,v6}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+002a: const-string v4, 'OS_VERSION_INFO_TEXT'
+002c: const-string v5, 'vivo_software_info_title'
+002e: invoke-direct {v0,v1,v4,v2,v5}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0031: const-string v4, 'vivo_build_number'
+0033: const-string v5, 'BUILD_VERSION_TEXT'
+0035: invoke-direct {v0,v1,v5,v2,v4}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0038: const-string v4, 'vivo_version_lable'
+003a: invoke-direct {v0,v1,v5,v2,v4}, z/la->ces(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+003d: const-string v4, 'com.vivo.permissionmanager'
+003f: filled-new-array {v4}, [Ljava/lang/String;
+0042: move-result-object v4
+0043: invoke-direct {v0,v1,v4}, z/la->ahdpsbxig(Landroid/content/pm/PackageManager;[Ljava/lang/String;)Ljava/lang/String;
+0046: move-result-object v4
+0047: if-eqz v4, ->0063
+0049: const-string v5, 'self_start_title'
+004b: const-string v6, 'VIVO_AUTOSTART_KEYWORDS'
+004d: invoke-direct {v0,v1,v6,v4,v5}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0050: const-string v5, 'speed_up_bg'
+0052: invoke-direct {v0,v1,v6,v4,v5}, z/la->ccudb(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0055: const-string v5, 'VIVO_BACKGROUND_POPUP_KEYWORDS'
+0057: const-string v6, 'bg_activity_manager_title'
+0059: invoke-direct {v0,v1,v5,v4,v6}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+005c: const-string v5, 'VIVO_ASSOCIATED_STARTUP_KEYWORDS'
+005e: const-string v6, 'bringup_title'
+0060: invoke-direct {v0,v1,v5,v4,v6}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0063: const-string v4, 'VIVO_BATTERY_OPTIMIZATION_KEYWORDS'
+0065: const-string v5, 'hp_optimize'
+0067: const-string v6, 'vos_control_opt'
+0069: const-string v7, 'hp_no_limit_describe'
+006b: const-string v8, 'hp_background_control'
+006d: const-string v9, 'com.vivo.abe'
+006f: const-string v10, 'excessive_power_manager'
+0071: const-string v11, 'hp_limit'
+0073: const-string v12, 'allow_run_action'
+0075: const-string v13, 'vos_control_no_opt'
+0077: const-string v14, 'hp_no_optimize'
+0079: const-string v15, 'VIVO_HIGH_BACKGROUND_POWER_KEYWORDS'
+007b: move/from16 v16, v3
+007d: const-string v3, 'VIVO_BACKGROUND_POWER_MANAGEMENT_KEYWORDS'
+007f: move-object/from16 v17, v9
+0081: const-string v9, 'VIVO_RESTRICT_BACKGROUND_KEYWORDS'
+0083: const-string v2, 'VIVO_ALLOW_HIGH_BG_KEYWORDS'
+0085: move-object/from16 v18, v4
+0087: const-string v4, 'VIVO_NO_RESTRICTION_KEYWORDS'
+0089: if-eqz v16, ->00cb
+008b: move-object/from16 v16, v11
+008d: filled-new-array/range {v17..v17}, [Ljava/lang/String;
+0090: move-result-object v11
+0091: invoke-direct {v0,v1,v11}, z/la->ahdpsbxig(Landroid/content/pm/PackageManager;[Ljava/lang/String;)Ljava/lang/String;
+0094: move-result-object v11
+0095: if-eqz v11, ->0121
+0097: invoke-direct {v0,v1,v3,v11,v8}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+009a: invoke-direct {v0,v1,v3,v11,v10}, z/la->ccudb(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+009d: invoke-direct {v0,v1,v15,v11,v10}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+00a0: const-string v3, 'hp_background'
+00a2: invoke-direct {v0,v1,v15,v11,v3}, z/la->ccudb(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+00a5: invoke-direct {v0,v1,v4,v11,v7}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+00a8: invoke-direct {v0,v1,v4,v11,v14}, z/la->ccudb(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+00ab: invoke-direct {v0,v1,v4,v11,v13}, z/la->ccudb(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+00ae: invoke-direct {v0,v1,v4,v11,v12}, z/la->ccudb(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+00b1: invoke-direct {v0,v1,v2,v11,v6}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+00b4: invoke-direct {v0,v1,v2,v11,v13}, z/la->ccudb(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+00b7: invoke-direct {v0,v1,v2,v11,v14}, z/la->ccudb(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+00ba: invoke-direct {v0,v1,v2,v11,v12}, z/la->ccudb(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+00bd: invoke-direct {v0,v1,v9,v11,v5}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+00c0: move-object/from16 v2, v16
+00c2: invoke-direct {v0,v1,v9,v11,v2}, z/la->ccudb(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+00c5: move-object/from16 v3, v18
+00c7: invoke-direct {v0,v1,v3,v11,v2}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+00ca: goto ->0121
+00cb: const-string v16, 'com.iqoo.powersaving'
+00cd: move-object/from16 v19, v11
+00cf: filled-new-array/range {v16..v16}, [Ljava/lang/String;
+00d2: move-result-object v11
+00d3: invoke-direct {v0,v1,v11}, z/la->ahdpsbxig(Landroid/content/pm/PackageManager;[Ljava/lang/String;)Ljava/lang/String;
+00d6: move-result-object v11
+00d7: move-object/from16 v16, v5
+00d9: if-eqz v11, ->00ea
+00db: const-string v5, 'abnormal_used_power_manage_title'
+00dd: invoke-direct {v0,v1,v3,v11,v5}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+00e0: const-string v5, 'background_power_manage'
+00e2: invoke-direct {v0,v1,v3,v11,v5}, z/la->ccudb(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+00e5: const-string v5, 'abnormal_used_power_activity_title'
+00e7: invoke-direct {v0,v1,v15,v11,v5}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+00ea: filled-new-array/range {v17..v17}, [Ljava/lang/String;
+00ed: move-result-object v5
+00ee: invoke-direct {v0,v1,v5}, z/la->ahdpsbxig(Landroid/content/pm/PackageManager;[Ljava/lang/String;)Ljava/lang/String;
+00f1: move-result-object v5
+00f2: if-eqz v5, ->0121
+00f4: invoke-direct {v0,v1,v3,v5,v8}, z/la->ces(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+00f7: invoke-direct {v0,v1,v15,v5,v10}, z/la->ces(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+00fa: invoke-direct {v0,v1,v4,v5,v7}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+00fd: invoke-direct {v0,v1,v4,v5,v14}, z/la->ccudb(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0100: invoke-direct {v0,v1,v4,v5,v13}, z/la->ccudb(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0103: invoke-direct {v0,v1,v4,v5,v12}, z/la->ccudb(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0106: invoke-direct {v0,v1,v2,v5,v6}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0109: invoke-direct {v0,v1,v2,v5,v13}, z/la->ccudb(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+010c: invoke-direct {v0,v1,v2,v5,v14}, z/la->ccudb(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+010f: invoke-direct {v0,v1,v2,v5,v12}, z/la->ccudb(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0112: move-object/from16 v2, v16
+0114: invoke-direct {v0,v1,v9,v5,v2}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0117: move-object/from16 v2, v19
+0119: invoke-direct {v0,v1,v9,v5,v2}, z/la->ccudb(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+011c: move-object/from16 v3, v18
+011e: invoke-direct {v0,v1,v3,v5,v2}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0121: const-string v2, 'app_battery_usage_unrestricted'
+0123: move-object/from16 v3, v22
+0125: invoke-direct {v0,v1,v4,v3,v2}, z/la->ccudb(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0128: const-string v2, 'unrestricted_preference_title'
+012a: invoke-direct {v0,v1,v4,v3,v2}, z/la->ccudb(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+012d: const-string v2, 'battery_tip_unrestricted_title'
+012f: invoke-direct {v0,v1,v4,v3,v2}, z/la->ccudb(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0132: const-string v2, 'manager_battery_usage_allow_background_usage_title'
+0134: invoke-direct {v0,v1,v4,v3,v2}, z/la->ccudb(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0137: const-string v2, 'manager_battery_usage_allow_background_usage_settings_title'
+0139: invoke-direct {v0,v1,v4,v3,v2}, z/la->ccudb(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+013c: const-string v2, 'app_battery_usage_restricted'
+013e: invoke-direct {v0,v1,v9,v3,v2}, z/la->ccudb(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0141: const-string v2, 'restricted_preference_title'
+0143: invoke-direct {v0,v1,v9,v3,v2}, z/la->ccudb(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0146: return-void 
+
+### z/la->bsu(Ljava/lang/String;)Ljava/lang/String;  [insns=0x587f6 units=6 gap=6 bad=0]
+0000: const-string v0, 'null cannot be cast to non-null type kotlin.String'
+0002: invoke-static {v1,v0}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+0005: return-object v1
+
+### z/la->bvkuyawo(Ljava/lang/String;)Ljava/lang/String;  [insns=0x58802 units=6 gap=6 bad=0]
+0000: const-string v0, 'null cannot be cast to non-null type kotlin.String'
+0002: invoke-static {v1,v0}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+0005: return-object v1
+
+### z/la->ayvgesiiaw(Landroid/content/pm/PackageManager;Ljava/lang/String;)V  [insns=0x5880e units=86 gap=86 bad=0]
+0000: const-string v0, 'OS_VERSION_INFO_TEXT'
+0002: const-string v1, 'tran_version_number_title'
+0004: invoke-direct {v2,v3,v0,v4,v1}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0007: const-string v4, 'com.transsion.batterylab'
+0009: filled-new-array {v4}, [Ljava/lang/String;
+000c: move-result-object v4
+000d: invoke-direct {v2,v3,v4}, z/la->ahdpsbxig(Landroid/content/pm/PackageManager;[Ljava/lang/String;)Ljava/lang/String;
+0010: move-result-object v4
+0011: if-eqz v4, ->0021
+0013: const-string v0, 'TRANSSION_BATTERY_OPTIMIZATION_KEYWORDS'
+0015: const-string v1, 'battery_optimization'
+0017: invoke-direct {v2,v3,v0,v4,v1}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+001a: const-string v0, 'NO_RESTRICTIONS_KEYWORDS'
+001c: const-string v1, 'tran_app_saving_no_restrictions_option'
+001e: invoke-direct {v2,v3,v0,v4,v1}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0021: const-string v4, 'com.transsion.phonemaster'
+0023: const-string v0, 'com.transsion.phonemanager'
+0025: filled-new-array {v4,v0}, [Ljava/lang/String;
+0028: move-result-object v4
+0029: invoke-direct {v2,v3,v4}, z/la->ahdpsbxig(Landroid/content/pm/PackageManager;[Ljava/lang/String;)Ljava/lang/String;
+002c: move-result-object v4
+002d: if-eqz v4, ->003b
+002f: const-string v0, 'title_activity_auto_start'
+0031: const-string v1, 'TRANSSION_AUTOSTART_KEYWORDS'
+0033: invoke-direct {v2,v3,v1,v4,v0}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0036: const-string v0, 'auto_start_text'
+0038: invoke-direct {v2,v3,v1,v4,v0}, z/la->ces(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+003b: const-string v4, 'com.transsion.hilauncher'
+003d: const-string v0, 'com.transsion.XOSLauncher'
+003f: filled-new-array {v4,v0}, [Ljava/lang/String;
+0042: move-result-object v4
+0043: invoke-direct {v2,v3,v4}, z/la->ahdpsbxig(Landroid/content/pm/PackageManager;[Ljava/lang/String;)Ljava/lang/String;
+0046: move-result-object v4
+0047: if-eqz v4, ->0055
+0049: const-string v0, 'recent_task_option_lock_app'
+004b: const-string v1, 'TRANSSION_RECENTS_LOCK_KEYWORDS'
+004d: invoke-direct {v2,v3,v1,v4,v0}, z/la->ccuvjvbsoz(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0050: const-string v0, 'lock'
+0052: invoke-direct {v2,v3,v1,v4,v0}, z/la->ccudb(Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0055: return-void 
+

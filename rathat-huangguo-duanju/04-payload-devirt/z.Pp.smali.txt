@@ -1,0 +1,74 @@
+### z/Pp->onSpanAdded(Landroid/text/Spannable;Ljava/lang/Object;II)V  [insns=0x84744 units=21 gap=21 bad=0]
+0000: iget-object v0, v1, z/Pp->fgxivodr:Ljava/util/concurrent/atomic/AtomicInteger;
+0002: invoke-virtual {v0}, java/util/concurrent/atomic/AtomicInteger->get()I
+0005: move-result v0
+0006: if-lez v0, ->000d
+0008: instance-of v0, v3, Lz/Ps;
+000a: if-eqz v0, ->000d
+000c: return-void 
+000d: iget-object v0, v1, z/Pp->ffxhxfettt:Ljava/lang/Object;
+000f: check-cast v0, Landroid/text/SpanWatcher;
+0011: invoke-interface {v0,v2,v3,v4,v5}, android/text/SpanWatcher->onSpanAdded(Landroid/text/Spannable;Ljava/lang/Object;II)V
+0014: return-void 
+
+### z/Pp->beforeTextChanged(Ljava/lang/CharSequence;III)V  [insns=0x8476e units=8 gap=8 bad=0]
+0000: iget-object v0, v1, z/Pp->ffxhxfettt:Ljava/lang/Object;
+0002: check-cast v0, Landroid/text/TextWatcher;
+0004: invoke-interface {v0,v2,v3,v4,v5}, android/text/TextWatcher->beforeTextChanged(Ljava/lang/CharSequence;III)V
+0007: return-void 
+
+### z/Pp->afterTextChanged(Landroid/text/Editable;)V  [insns=0x8477e units=8 gap=8 bad=0]
+0000: iget-object v0, v1, z/Pp->ffxhxfettt:Ljava/lang/Object;
+0002: check-cast v0, Landroid/text/TextWatcher;
+0004: invoke-interface {v0,v2}, android/text/TextWatcher->afterTextChanged(Landroid/text/Editable;)V
+0007: return-void 
+
+### z/Pp->onTextChanged(Ljava/lang/CharSequence;III)V  [insns=0x8478e units=8 gap=8 bad=0]
+0000: iget-object v0, v1, z/Pp->ffxhxfettt:Ljava/lang/Object;
+0002: check-cast v0, Landroid/text/TextWatcher;
+0004: invoke-interface {v0,v2,v3,v4,v5}, android/text/TextWatcher->onTextChanged(Ljava/lang/CharSequence;III)V
+0007: return-void 
+
+### z/Pp->onSpanChanged(Landroid/text/Spannable;Ljava/lang/Object;IIII)V  [insns=0x8479e units=43 gap=43 bad=0]
+0000: iget-object v0, v8, z/Pp->fgxivodr:Ljava/util/concurrent/atomic/AtomicInteger;
+0002: invoke-virtual {v0}, java/util/concurrent/atomic/AtomicInteger->get()I
+0005: move-result v0
+0006: if-lez v0, ->000d
+0008: instance-of v0, v10, Lz/Ps;
+000a: if-eqz v0, ->000d
+000c: return-void 
+000d: sget v0, android/os/Build$VERSION->SDK_INT:I
+000f: const/16 v1, #28
+0011: if-ge v0, v1, ->001c
+0013: const/4 v0, #0
+0014: if-le v11, v12, ->0017
+0016: move v11, v0
+0017: if-le v13, v14, ->001c
+0019: move v4, v11
+001a: move v6, v0
+001b: goto ->001e
+001c: move v4, v11
+001d: move v6, v13
+001e: iget-object v11, v8, z/Pp->ffxhxfettt:Ljava/lang/Object;
+0020: move-object v1, v11
+0021: check-cast v1, Landroid/text/SpanWatcher;
+0023: move-object v2, v9
+0024: move-object v3, v10
+0025: move v5, v12
+0026: move v7, v14
+0027: invoke-interface/range {v1..v7}, android/text/SpanWatcher->onSpanChanged(Landroid/text/Spannable;Ljava/lang/Object;IIII)V
+002a: return-void 
+
+### z/Pp->onSpanRemoved(Landroid/text/Spannable;Ljava/lang/Object;II)V  [insns=0x847f4 units=21 gap=21 bad=0]
+0000: iget-object v0, v1, z/Pp->fgxivodr:Ljava/util/concurrent/atomic/AtomicInteger;
+0002: invoke-virtual {v0}, java/util/concurrent/atomic/AtomicInteger->get()I
+0005: move-result v0
+0006: if-lez v0, ->000d
+0008: instance-of v0, v3, Lz/Ps;
+000a: if-eqz v0, ->000d
+000c: return-void 
+000d: iget-object v0, v1, z/Pp->ffxhxfettt:Ljava/lang/Object;
+000f: check-cast v0, Landroid/text/SpanWatcher;
+0011: invoke-interface {v0,v2,v3,v4,v5}, android/text/SpanWatcher->onSpanRemoved(Landroid/text/Spannable;Ljava/lang/Object;II)V
+0014: return-void 
+

@@ -1,0 +1,100 @@
+### z/Hf->aatfw()V  [insns=0x845c6 units=54 gap=62 bad=0]
+0000: sget-object v0, z/Hf->abwuff:Ljava/util/concurrent/CopyOnWriteArrayList;
+0002: invoke-interface {v0}, java/lang/Iterable->iterator()Ljava/util/Iterator;
+0005: move-result-object v0
+0006: invoke-interface {v0}, java/util/Iterator->hasNext()Z
+0009: move-result v1
+000a: if-eqz v1, ->0028
+000c: invoke-interface {v0}, java/util/Iterator->next()Ljava/lang/Object;
+000f: move-result-object v1
+0010: check-cast v1, Lz/Z3;
+0012: sget-object v2, kotlin/Result->Companion:Lkotlin/Result$Companion;
+0014: invoke-interface {v1}, z/Z3->destroy()V
+0017: sget-object v1, kotlin/Unit->INSTANCE:Lkotlin/Unit;
+0019: invoke-static {v1}, kotlin/Result->constructor-impl(Ljava/lang/Object;)Ljava/lang/Object;
+001c: goto ->0006
+001d: move-exception v1
+001e: sget-object v2, kotlin/Result->Companion:Lkotlin/Result$Companion;
+0020: invoke-static {v1}, kotlin/ResultKt->createFailure(Ljava/lang/Throwable;)Ljava/lang/Object;
+0023: move-result-object v1
+0024: invoke-static {v1}, kotlin/Result->constructor-impl(Ljava/lang/Object;)Ljava/lang/Object;
+0027: goto ->0006
+0028: sget-object v0, z/Hf->abwuff:Ljava/util/concurrent/CopyOnWriteArrayList;
+002a: invoke-virtual {v0}, java/util/concurrent/CopyOnWriteArrayList->clear()V
+002d: sget-object v0, z/Hf->acgpossk:Ljava/util/concurrent/ConcurrentHashMap;
+002f: invoke-virtual {v0}, java/util/concurrent/ConcurrentHashMap->clear()V
+0032: const/4 v0, #0
+0033: sput-boolean v0, z/Hf->adwzbugqk:Z
+0035: return-void 
+
+### z/Hf->afiwz(Landroid/content/Context;)V  [insns=0x84642 units=54 gap=62 bad=0]
+0000: const-string v0, 'context'
+0002: invoke-static {v4,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: sget-boolean v0, z/Hf->adwzbugqk:Z
+0007: if-eqz v0, ->000a
+0009: return-void 
+000a: sget-object v0, z/Hf->abwuff:Ljava/util/concurrent/CopyOnWriteArrayList;
+000c: invoke-interface {v0}, java/lang/Iterable->iterator()Ljava/util/Iterator;
+000f: move-result-object v0
+0010: invoke-interface {v0}, java/util/Iterator->hasNext()Z
+0013: move-result v1
+0014: if-eqz v1, ->0032
+0016: invoke-interface {v0}, java/util/Iterator->next()Ljava/lang/Object;
+0019: move-result-object v1
+001a: check-cast v1, Lz/Z3;
+001c: sget-object v2, kotlin/Result->Companion:Lkotlin/Result$Companion;
+001e: invoke-interface {v1,v4}, z/Z3->abwuff(Landroid/content/Context;)V
+0021: sget-object v1, kotlin/Unit->INSTANCE:Lkotlin/Unit;
+0023: invoke-static {v1}, kotlin/Result->constructor-impl(Ljava/lang/Object;)Ljava/lang/Object;
+0026: goto ->0010
+0027: move-exception v1
+0028: sget-object v2, kotlin/Result->Companion:Lkotlin/Result$Companion;
+002a: invoke-static {v1}, kotlin/ResultKt->createFailure(Ljava/lang/Throwable;)Ljava/lang/Object;
+002d: move-result-object v1
+002e: invoke-static {v1}, kotlin/Result->constructor-impl(Ljava/lang/Object;)Ljava/lang/Object;
+0031: goto ->0010
+0032: const/4 v4, #1
+0033: sput-boolean v4, z/Hf->adwzbugqk:Z
+0035: return-void 
+
+### z/Hf->abwuff(Ljava/lang/String;)Lz/Z3;  [insns=0x846be units=14 gap=14 bad=0]
+0000: const-string v0, 'command'
+0002: invoke-static {v2,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: sget-object v0, z/Hf->acgpossk:Ljava/util/concurrent/ConcurrentHashMap;
+0007: invoke-virtual {v0,v2}, java/util/concurrent/ConcurrentHashMap->get(Ljava/lang/Object;)Ljava/lang/Object;
+000a: move-result-object v2
+000b: check-cast v2, Lz/Z3;
+000d: return-object v2
+
+### z/Hf->acgpossk()Ljava/util/List;  [insns=0x846da units=7 gap=7 bad=0]
+0000: sget-object v0, z/Hf->abwuff:Ljava/util/concurrent/CopyOnWriteArrayList;
+0002: invoke-static {v0}, kotlin/collections/CollectionsKt->toList(Ljava/lang/Iterable;)Ljava/util/List;
+0005: move-result-object v0
+0006: return-object v0
+
+### z/Hf->afsjusblk([Lz/Z3;)V  [insns=0x846e8 units=46 gap=46 bad=0]
+0000: const-string v0, 'modulesToAdd'
+0002: invoke-static {v7,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: array-length v0, v7
+0006: const/4 v1, #0
+0007: if-ge v1, v0, ->002d
+0009: aget-object v2, v7, v1
+000b: sget-object v3, z/Hf->abwuff:Ljava/util/concurrent/CopyOnWriteArrayList;
+000d: invoke-virtual {v3,v2}, java/util/concurrent/CopyOnWriteArrayList->add(Ljava/lang/Object;)Z
+0010: invoke-interface {v2}, z/Z3->aatfw()Ljava/util/Set;
+0013: move-result-object v3
+0014: invoke-interface {v3}, java/lang/Iterable->iterator()Ljava/util/Iterator;
+0017: move-result-object v3
+0018: invoke-interface {v3}, java/util/Iterator->hasNext()Z
+001b: move-result v4
+001c: if-eqz v4, ->002a
+001e: invoke-interface {v3}, java/util/Iterator->next()Ljava/lang/Object;
+0021: move-result-object v4
+0022: check-cast v4, Ljava/lang/String;
+0024: sget-object v5, z/Hf->acgpossk:Ljava/util/concurrent/ConcurrentHashMap;
+0026: invoke-interface {v5,v4,v2}, java/util/Map->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+0029: goto ->0018
+002a: add-int/lit8 v1, v1, #1
+002c: goto ->0007
+002d: return-void 
+

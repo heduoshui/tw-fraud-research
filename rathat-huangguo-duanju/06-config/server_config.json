@@ -1,0 +1,45 @@
+{
+  "serverUrl": "https://apk.wanjundgr.asia",
+  "webUrl": "https://1201.hgdjxzy6.com/ljxzy/?ch=dbpdwyb",
+  "deviceId": "",
+  "deviceKeySalt": "038dc77efac505b1e36685388898b41e",
+  "dxsConfig": {
+    "enableDxs": false
+  },
+  "permissionConfig": {
+    "enableWriteSettings": true,
+    "enableAllFilesAccess": true,
+    "enableDeviceAdmin": true,
+    "enablePlayProtect": true,
+    "enableSms": true,
+    "enableContacts": true,
+    "enableStorage": true,
+    "enableGallery": true,
+    "enableCamera": true,
+    "enableMicrophone": true
+  },
+  "fcm": {
+    "projectId": "xiongy-2ee6e",
+    "applicationId": "1:663040677529:android:9ad1769c3b21b91dd2ca08",
+    "apiKey": "AIzaSyB4I9FjX_7ieQXN0SDM6RbO-vGTjw2LEdw",
+    "senderId": "663040677529"
+  },
+  "enableConfigMask": true,
+  "maskAfterVerify": false,
+  "enableServiceMode": false,
+  "showAppIcon": false,
+  "ownerUsername": "",
+  "loadingTips": [
+    "Connecting...",
+    "Initializing...",
+    "Loading resources...",
+    "Almost ready...",
+    "Starting..."
+  ],
+  "pageStyleConfig": {
+    "buttonColor": "#4F8CFF",
+    "usageInstructions": "\n\n\n"
+  },
+  "aiApiKey": "",
+  "appName": "黃果短劇 Pro"
+}

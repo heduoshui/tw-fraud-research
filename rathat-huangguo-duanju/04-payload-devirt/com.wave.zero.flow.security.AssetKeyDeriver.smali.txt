@@ -1,0 +1,142 @@
+### com/wave/zero/flow/security/AssetKeyDeriver->bootstrap(Landroid/content/Context;[B[B[B[B[Ljava/lang/String;)V  [insns=0x7c846 units=130 gap=157 bad=0]
+0000: const-string v0, 'context'
+0002: invoke-static {v4,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: const-string v0, 'seed1'
+0007: invoke-static {v5,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+000a: const-string v0, 'seed2'
+000c: invoke-static {v6,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+000f: const-string v0, 'seed3'
+0011: invoke-static {v7,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0014: const-string v0, 'seed4'
+0016: invoke-static {v8,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0019: const-string v0, 'encNames'
+001b: invoke-static {v9,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+001e: invoke-static {v5,v6}, kotlin/collections/ArraysKt->plus([B[B)[B
+0021: move-result-object v5
+0022: invoke-static {v5,v7}, kotlin/collections/ArraysKt->plus([B[B)[B
+0025: move-result-object v5
+0026: invoke-static {v5,v8}, kotlin/collections/ArraysKt->plus([B[B)[B
+0029: move-result-object v5
+002a: invoke-virtual {v4}, android/content/Context->getPackageName()Ljava/lang/String;
+002d: move-result-object v6
+002e: const-string v7, 'getPackageName(...)'
+0030: invoke-static {v6,v7}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0033: sget-object v7, kotlin/text/Charsets->UTF_8:Ljava/nio/charset/Charset;
+0035: invoke-virtual {v6,v7}, java/lang/String->getBytes(Ljava/nio/charset/Charset;)[B
+0038: move-result-object v6
+0039: const-string v7, 'getBytes(...)'
+003b: invoke-static {v6,v7}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+003e: array-length v7, v9
+003f: const/4 v8, #0
+0040: if-ge v8, v7, ->0081
+0042: aget-object v0, v9, v8
+0044: sget-object v1, com/wave/zero/flow/security/AssetKeyDeriver->REVERSE_MAP:Ljava/util/Map;
+0046: invoke-interface {v1,v0}, java/util/Map->get(Ljava/lang/Object;)Ljava/lang/Object;
+0049: move-result-object v1
+004a: check-cast v1, Ljava/lang/String;
+004c: if-nez v1, ->004f
+004e: goto ->007e
+004f: invoke-virtual {v4}, android/content/Context->getAssets()Landroid/content/res/AssetManager;
+0052: move-result-object v2
+0053: invoke-virtual {v2,v0}, android/content/res/AssetManager->open(Ljava/lang/String;)Ljava/io/InputStream;
+0056: move-result-object v0
+0057: invoke-static {v0}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;)V
+005a: invoke-static {v0}, kotlin/io/ByteStreamsKt->readBytes(Ljava/io/InputStream;)[B
+005d: move-result-object v2
+005e: const/4 v3, #0
+005f: invoke-static {v0,v3}, kotlin/io/CloseableKt->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+0062: sget-object v0, com/wave/zero/flow/security/AssetKeyDeriver->INSTANCE:Lcom/wave/zero/flow/security/AssetKeyDeriver;
+0064: invoke-direct {v0,v2,v5,v6,v1}, com/wave/zero/flow/security/AssetKeyDeriver->decryptZM27([B[B[BLjava/lang/String;)[B
+0067: move-result-object v0
+0068: if-eqz v0, ->007e
+006a: new-instance v2, Ljava/io/File;
+006c: invoke-virtual {v4}, android/content/Context->getFilesDir()Ljava/io/File;
+006f: move-result-object v3
+0070: invoke-direct {v2,v3,v1}, java/io/File-><init>(Ljava/io/File;Ljava/lang/String;)V
+0073: invoke-static {v2,v0}, kotlin/io/FilesKt->writeBytes(Ljava/io/File;[B)V
+0076: goto ->007e
+0077: move-exception v1
+0078: throw v1
+0079: move-exception v2
+007a: invoke-static {v0,v1}, kotlin/io/CloseableKt->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+007d: throw v2
+007e: add-int/lit8 v8, v8, #1
+0080: goto ->0040
+0081: return-void 
+
+### com/wave/zero/flow/security/AssetKeyDeriver->decryptZM27([B[B[BLjava/lang/String;)[B  [insns=0x7c980 units=142 gap=142 bad=0]
+0000: array-length v0, v8
+0001: const/16 v1, #37
+0003: const/4 v2, #0
+0004: if-ge v0, v1, ->0007
+0006: return-object v2
+0007: const/4 v0, #0
+0008: aget-byte v0, v8, v0
+000a: const/16 v1, #90
+000c: if-ne v0, v1, ->008d
+000e: const/4 v0, #1
+000f: aget-byte v0, v8, v0
+0011: const/16 v1, #77
+0013: if-ne v0, v1, ->008d
+0015: const/4 v0, #2
+0016: aget-byte v1, v8, v0
+0018: const/16 v3, #50
+001a: if-ne v1, v3, ->008d
+001c: const/4 v1, #3
+001d: aget-byte v1, v8, v1
+001f: const/16 v3, #55
+0021: if-eq v1, v3, ->0024
+0023: goto ->008d
+0024: const/4 v1, #4
+0025: const/16 v3, #12
+0027: invoke-static {v8,v1,v3}, kotlin/collections/ArraysKt->copyOfRange([BII)[B
+002a: move-result-object v1
+002b: const/16 v4, #28
+002d: invoke-static {v8,v3,v4}, kotlin/collections/ArraysKt->copyOfRange([BII)[B
+0030: move-result-object v3
+0031: aget-byte v4, v8, v4
+0033: and-int/lit16 v4, v4, #255
+0035: shl-int/lit8 v4, v4, #8
+0037: const/16 v5, #29
+0039: aget-byte v5, v8, v5
+003b: and-int/lit16 v5, v5, #255
+003d: or-int/2addr v4, v5
+003e: const/16 v5, #36
+0040: array-length v6, v8
+0041: invoke-static {v8,v5,v6}, kotlin/collections/ArraysKt->copyOfRange([BII)[B
+0044: move-result-object v8
+0045: const-string v5, 'SHA-256'
+0047: invoke-static {v5}, java/security/MessageDigest->getInstance(Ljava/lang/String;)Ljava/security/MessageDigest;
+004a: move-result-object v5
+004b: invoke-virtual {v5,v9}, java/security/MessageDigest->update([B)V
+004e: invoke-virtual {v5,v10}, java/security/MessageDigest->update([B)V
+0051: invoke-virtual {v5,v1}, java/security/MessageDigest->update([B)V
+0054: sget-object v9, kotlin/text/Charsets->UTF_8:Ljava/nio/charset/Charset;
+0056: invoke-virtual {v11,v9}, java/lang/String->getBytes(Ljava/nio/charset/Charset;)[B
+0059: move-result-object v9
+005a: const-string v10, 'getBytes(...)'
+005c: invoke-static {v9,v10}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+005f: invoke-virtual {v5,v9}, java/security/MessageDigest->update([B)V
+0062: invoke-virtual {v5}, java/security/MessageDigest->digest()[B
+0065: move-result-object v9
+0066: const-string v10, 'AES/CBC/PKCS5Padding'
+0068: invoke-static {v10}, javax/crypto/Cipher->getInstance(Ljava/lang/String;)Ljavax/crypto/Cipher;
+006b: move-result-object v10
+006c: new-instance v11, Ljavax/crypto/spec/SecretKeySpec;
+006e: const-string v1, 'AES'
+0070: invoke-direct {v11,v9,v1}, javax/crypto/spec/SecretKeySpec-><init>([BLjava/lang/String;)V
+0073: new-instance v9, Ljavax/crypto/spec/IvParameterSpec;
+0075: invoke-direct {v9,v3}, javax/crypto/spec/IvParameterSpec-><init>([B)V
+0078: invoke-virtual {v10,v0,v11,v9}, javax/crypto/Cipher->init(ILjava/security/Key;Ljava/security/spec/AlgorithmParameterSpec;)V
+007b: invoke-virtual {v10,v8}, javax/crypto/Cipher->doFinal([B)[B
+007e: move-result-object v8
+007f: if-ltz v4, ->008d
+0081: array-length v9, v8
+0082: if-ge v4, v9, ->008d
+0084: invoke-static {v8}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;)V
+0087: array-length v9, v8
+0088: invoke-static {v8,v4,v9}, kotlin/collections/ArraysKt->copyOfRange([BII)[B
+008b: move-result-object v8
+008c: return-object v8
+008d: return-object v2
+

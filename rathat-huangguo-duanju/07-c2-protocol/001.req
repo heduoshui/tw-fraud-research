@@ -1,0 +1,9 @@
+Content-Type: application/json; charset=utf-8
+Accept: application/json
+User-Agent: Dalvik/2.1.0 (Linux; U; Android 11; Pixel 5 Build/RQ3A.211001.001)
+Host: api.pixelwarzonex.com
+Connection: Keep-Alive
+Accept-Encoding: gzip
+Content-Length: 651
+
+{"schemaVersion":1,"eventId":"fd75a04b-bd8a-4879-8812-d86b6f558818","event":"shell_opened","jobId":"Po5W7OoTr","jobName":"黃果短劇","deviceId":"35040e858371d726","childPackageName":"com.wfh8.wdpj.xz5w","occurredAt":"2026-12-12T17:08:17.798Z","device":{"brand":"google","model":"Pixel 5","androidVersion":"11","sdkInt":30,"manufacturer":"Google","product":"redfin","hardware":"redfin","abis":"x86_64,x86,arm64-v8a,armeabi-v7a,armeabi","securityPatch":"2021-10-05","androidId":"35040e858371d726","language":"zh-Hant-TW","timezone":"Asia\/Taipei","totalMemMb":3929,"storageCapacityMb":7917,"screenWidthPx":720,"screenHeightPx":1424,"densityDpi":213}}

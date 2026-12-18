@@ -1,0 +1,37 @@
+### z/am->onTransact(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z  [insns=0x80132 units=53 gap=53 bad=0]
+0000: sget-object v0, z/q8->abwuff:Ljava/lang/String;
+0002: const/4 v1, #1
+0003: if-lt v4, v1, ->000d
+0005: const v2, #16777215
+0008: if-gt v4, v2, ->000d
+000a: invoke-virtual {v5,v0}, android/os/Parcel->enforceInterface(Ljava/lang/String;)V
+000d: const v2, #1598968902
+0010: if-eq v4, v2, ->0031
+0012: if-eq v4, v1, ->0019
+0014: invoke-super {v3,v4,v5,v6,v7}, android/os/Binder->onTransact(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z
+0017: move-result v4
+0018: return v4
+0019: invoke-virtual {v5}, android/os/Parcel->readInt()I
+001c: move-result v4
+001d: sget-object v6, android/os/Bundle->CREATOR:Landroid/os/Parcelable$Creator;
+001f: invoke-virtual {v5}, android/os/Parcel->readInt()I
+0022: move-result v7
+0023: if-eqz v7, ->002a
+0025: invoke-interface {v6,v5}, android/os/Parcelable$Creator->createFromParcel(Landroid/os/Parcel;)Ljava/lang/Object;
+0028: move-result-object v5
+0029: goto ->002b
+002a: const/4 v5, #0
+002b: check-cast v5, Landroid/os/Bundle;
+002d: invoke-virtual {v3,v4,v5}, z/am->ajdxikfuw(ILandroid/os/Bundle;)V
+0030: return v1
+0031: invoke-virtual {v6,v0}, android/os/Parcel->writeString(Ljava/lang/String;)V
+0034: return v1
+
+### z/am->ajdxikfuw(ILandroid/os/Bundle;)V  [insns=0x8019c units=6 gap=6 bad=0]
+0000: iget-object v0, v1, z/am->afiwz:Landroid/support/v4/os/ResultReceiver;
+0002: invoke-virtual {v0,v2,v3}, android/support/v4/os/ResultReceiver->aatfw(ILandroid/os/Bundle;)V
+0005: return-void 
+
+### z/am->asBinder()Landroid/os/IBinder;  [insns=0x801a8 units=1 gap=1 bad=0]
+0000: return-object v0
+

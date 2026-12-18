@@ -1,0 +1,14 @@
+### z/puvergsi->run()V  [insns=0x801aa units=28 gap=28 bad=0]
+0000: iget v0, v2, z/puvergsi->ffxhxfettt:I
+0002: packed-switch v0, ->0016
+0005: iget-object v0, v2, z/puvergsi->fgxivodr:Landroid/view/View;
+0007: iget-object v1, v2, z/puvergsi->fpekqu:Landroid/view/ViewTreeObserver$OnDrawListener;
+0009: invoke-static {v0,v1}, z/Vo$aatfw->aatfw(Landroid/view/View;Landroid/view/ViewTreeObserver$OnDrawListener;)V
+000c: return-void 
+000d: iget-object v0, v2, z/puvergsi->fgxivodr:Landroid/view/View;
+000f: iget-object v1, v2, z/puvergsi->fpekqu:Landroid/view/ViewTreeObserver$OnDrawListener;
+0011: invoke-static {v0,v1}, z/pvausieyi$aatfw->aatfw(Landroid/view/View;Landroid/view/ViewTreeObserver$OnDrawListener;)V
+0014: return-void 
+0015: nop 
+0016: .payload type=1 len=6
+

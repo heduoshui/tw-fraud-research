@@ -1,0 +1,12 @@
+### z/fp->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;  [insns=0x7902c units=17 gap=17 bad=0]
+0000: iput-object v2, v1, z/fp->fgxivodr:Ljava/lang/Object;
+0002: iget v2, v1, z/fp->fpistwzdj:I
+0004: const/high16 v0, #0x80000000
+0006: or-int/2addr v2, v0
+0007: iput v2, v1, z/fp->fpistwzdj:I
+0009: iget-object v2, v1, z/fp->fpekqu:Lz/gp;
+000b: const/4 v0, #0
+000c: invoke-virtual {v2,v0,v1}, z/gp->aatfw(Ljava/lang/Object;Lkotlin/coroutines/jvm/internal/ContinuationImpl;)Ljava/lang/Object;
+000f: move-result-object v2
+0010: return-object v2
+

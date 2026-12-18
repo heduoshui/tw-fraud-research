@@ -1,0 +1,6 @@
+### z/E->test(Ljava/lang/Object;)Z  [insns=0x8d364 units=7 gap=7 bad=0]
+0000: iget-object v0, v1, z/E->aatfw:Lz/D;
+0002: invoke-static {v0,v2}, z/F->abwuff(Lz/D;Ljava/lang/Object;)Z
+0005: move-result v2
+0006: return v2
+

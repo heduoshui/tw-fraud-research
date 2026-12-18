@@ -1,0 +1,17 @@
+### z/L0->invoke()Ljava/lang/Object;  [insns=0x5fdea units=32 gap=32 bad=0]
+0000: iget v0, v7, z/L0->ffxhxfettt:I
+0002: iget-object v4, v7, z/L0->frw:Landroid/graphics/Path;
+0004: iget-wide v5, v7, z/L0->ftrwp:J
+0006: iget-object v1, v7, z/L0->fgxivodr:Lkotlin/jvm/internal/Ref$BooleanRef;
+0008: iget-object v2, v7, z/L0->fpekqu:Lz/M0;
+000a: iget-object v3, v7, z/L0->fpistwzdj:Lcom/wave/zero/flow/service/PlatformAssistDaemon;
+000c: packed-switch v0, ->001a
+000f: invoke-static/range {v1..v6}, z/M0->agdkcbl(Lkotlin/jvm/internal/Ref$BooleanRef;Lz/M0;Lcom/wave/zero/flow/service/PlatformAssistDaemon;Landroid/graphics/Path;J)Lkotlin/Unit;
+0012: move-result-object v0
+0013: return-object v0
+0014: invoke-static/range {v1..v6}, z/M0->ahf(Lkotlin/jvm/internal/Ref$BooleanRef;Lz/M0;Lcom/wave/zero/flow/service/PlatformAssistDaemon;Landroid/graphics/Path;J)Lkotlin/Unit;
+0017: move-result-object v0
+0018: return-object v0
+0019: nop 
+001a: .payload type=1 len=6
+

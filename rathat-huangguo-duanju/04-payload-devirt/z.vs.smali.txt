@@ -1,0 +1,664 @@
+### z/vs->abwuff(Ljava/lang/String;Z)V  [insns=0x7a266 units=26 gap=26 bad=0]
+0000: const-string v0, 'target'
+0002: invoke-static {v4,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: if-eqz v5, ->000a
+0007: const-string v5, '成功'
+0009: goto ->000c
+000a: const-string v5, '失败'
+000c: sget-object v0, z/Pb->fgxivodr:Lz/Pb;
+000e: const-string v1, '点击 '
+0010: const-string v2, ' '
+0012: invoke-static {v1,v4,v2,v5}, z/rdhgeljl->afiwz(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+0015: move-result-object v4
+0016: invoke-direct {v3,v0,v4}, z/vs->aqgh(Lz/Pb;Ljava/lang/String;)V
+0019: return-void 
+
+### z/vs->bbsaicu(Ljava/lang/String;)V  [insns=0x7a29a units=17 gap=17 bad=0]
+0000: const-string v0, 'reason'
+0002: invoke-static {v3,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: sget-object v0, z/Pb->fpistwzdj:Lz/Pb;
+0007: const-string v1, '已拦截 '
+0009: invoke-static {v1,v3}, z/rdhgeljl->acgpossk(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+000c: move-result-object v3
+000d: invoke-direct {v2,v0,v3}, z/vs->aqgh(Lz/Pb;Ljava/lang/String;)V
+0010: return-void 
+
+### z/vs->bfg(Ljava/lang/String;)V  [insns=0x7a2bc units=11 gap=11 bad=0]
+0000: const-string v0, 'message'
+0002: invoke-static {v2,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: sget-object v0, z/Pb->futhmnkn:Lz/Pb;
+0007: invoke-direct {v1,v0,v2}, z/vs->aqgh(Lz/Pb;Ljava/lang/String;)V
+000a: return-void 
+
+### z/vs->anhzavru(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;)V  [insns=0x7a2d2 units=32 gap=32 bad=0]
+0000: const-string v0, 'reason'
+0002: invoke-static {v5,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: sget-object v0, z/Pb->fgxivodr:Lz/Pb;
+0007: const-string v1, '适配失败 '
+0009: const-string v2, ' 开始遍历UI'
+000b: invoke-static {v1,v5,v2}, z/rdhgeljl->adwzbugqk(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+000e: move-result-object v5
+000f: invoke-direct {v3,v0,v5}, z/vs->aqgh(Lz/Pb;Ljava/lang/String;)V
+0012: if-eqz v4, ->001a
+0014: sget-object v5, z/vs->aatfw:Lz/vs;
+0016: const/4 v1, #0
+0017: invoke-direct {v5,v4,v1}, z/vs->aklt(Landroid/view/accessibility/AccessibilityNodeInfo;I)V
+001a: const-string v4, 'UI遍历结束'
+001c: invoke-direct {v3,v0,v4}, z/vs->aqgh(Lz/Pb;Ljava/lang/String;)V
+001f: return-void 
+
+### z/vs->ayfrdqeyh(Ljava/lang/String;)V  [insns=0x7a312 units=21 gap=21 bad=0]
+0000: const-string v0, 'permission'
+0002: invoke-static {v3,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: sget-object v0, z/Pb->fpekqu:Lz/Pb;
+0007: invoke-direct {v2,v3}, z/vs->bfbyn(Ljava/lang/String;)Ljava/lang/String;
+000a: move-result-object v3
+000b: const-string v1, '申请 '
+000d: invoke-static {v1,v3}, z/rdhgeljl->acgpossk(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+0010: move-result-object v3
+0011: invoke-direct {v2,v0,v3}, z/vs->aqgh(Lz/Pb;Ljava/lang/String;)V
+0014: return-void 
+
+### z/vs->acgpossk(Ljava/lang/String;)V  [insns=0x7a33c units=17 gap=17 bad=0]
+0000: const-string v0, 'reason'
+0002: invoke-static {v3,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: sget-object v0, z/Pb->fgxivodr:Lz/Pb;
+0007: const-string v1, '适配失败 '
+0009: invoke-static {v1,v3}, z/rdhgeljl->acgpossk(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+000c: move-result-object v3
+000d: invoke-direct {v2,v0,v3}, z/vs->aqgh(Lz/Pb;Ljava/lang/String;)V
+0010: return-void 
+
+### z/vs->afx()V  [insns=0x7a35e units=27 gap=27 bad=0]
+0000: sget-object v0, android/os/Build->BRAND:Ljava/lang/String;
+0002: const-string v1, 'unknown'
+0004: if-nez v0, ->0007
+0006: move-object v0, v1
+0007: sget-object v2, android/os/Build->MODEL:Ljava/lang/String;
+0009: if-nez v2, ->000c
+000b: goto ->000d
+000c: move-object v1, v2
+000d: sget-object v2, z/Pb->fgxivodr:Lz/Pb;
+000f: const-string v3, '开始适配 '
+0011: const-string v4, ' '
+0013: invoke-static {v3,v0,v4,v1}, z/rdhgeljl->afiwz(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+0016: move-result-object v0
+0017: invoke-direct {v5,v2,v0}, z/vs->aqgh(Lz/Pb;Ljava/lang/String;)V
+001a: return-void 
+
+### z/vs->ahf(Ljava/lang/String;)V  [insns=0x7a394 units=26 gap=26 bad=0]
+0000: const-string v0, 'detail'
+0002: invoke-static {v2,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: invoke-interface {v2}, java/lang/CharSequence->length()I
+0008: move-result v0
+0009: if-nez v0, ->000e
+000b: const-string v2, '适配完成'
+000d: goto ->0014
+000e: const-string v0, '适配完成 '
+0010: invoke-static {v0,v2}, z/rdhgeljl->acgpossk(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+0013: move-result-object v2
+0014: sget-object v0, z/Pb->fgxivodr:Lz/Pb;
+0016: invoke-direct {v1,v0,v2}, z/vs->aqgh(Lz/Pb;Ljava/lang/String;)V
+0019: return-void 
+
+### z/vs->ay(II)V  [insns=0x7a3c8 units=14 gap=14 bad=0]
+0000: sget-object v0, z/Pb->fpekqu:Lz/Pb;
+0002: const-string v1, '权限获取 '
+0004: const-string v2, '/'
+0006: invoke-static {v1,v4,v5,v2}, z/jj->ahdpsbxig(Ljava/lang/String;IILjava/lang/String;)Ljava/lang/String;
+0009: move-result-object v4
+000a: invoke-direct {v3,v0,v4}, z/vs->aqgh(Lz/Pb;Ljava/lang/String;)V
+000d: return-void 
+
+### z/vs->afiwz(Ljava/lang/String;Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;)V  [insns=0x7a3e4 units=154 gap=163 bad=0]
+0000: const-string v0, '页面内容(续): '
+0002: const-string v1, '页面内容: '
+0004: const-string v2, '失败步骤: '
+0006: const-string v3, 'reason'
+0008: invoke-static {v11,v3}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+000b: const-string v3, 'step'
+000d: invoke-static {v13,v3}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0010: sget-object v3, z/Pb->fgxivodr:Lz/Pb;
+0012: const-string v4, '适配失败 '
+0014: invoke-static {v4,v11}, z/rdhgeljl->acgpossk(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+0017: move-result-object v11
+0018: invoke-direct {v10,v3,v11}, z/vs->aqgh(Lz/Pb;Ljava/lang/String;)V
+001b: if-nez v12, ->0023
+001d: const-string v11, '页面内容: [无法获取root节点]'
+001f: invoke-direct {v10,v3,v11}, z/vs->aqgh(Lz/Pb;Ljava/lang/String;)V
+0022: return-void 
+0023: new-instance v11, Ljava/util/ArrayList;
+0025: invoke-direct {v11}, java/util/ArrayList-><init>()V
+0028: const/4 v4, #0
+0029: invoke-direct {v10,v12,v11,v4}, z/vs->ajtwyktop(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/util/List;I)V
+002c: const/16 v12, #50
+002e: invoke-static {v11,v12}, kotlin/collections/CollectionsKt->ayfrdqeyh(Ljava/util/List;I)Ljava/util/List;
+0031: move-result-object v4
+0032: const-string v5, ' | '
+0034: const/4 v8, #0
+0035: const/16 v9, #62
+0037: const/4 v6, #0
+0038: const/4 v7, #0
+0039: invoke-static/range {v4..v9}, kotlin/collections/CollectionsKt->ajtwyktop(Ljava/lang/Iterable;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;I)Ljava/lang/String;
+003c: move-result-object v4
+003d: new-instance v5, Ljava/lang/StringBuilder;
+003f: invoke-direct {v5,v2}, java/lang/StringBuilder-><init>(Ljava/lang/String;)V
+0042: invoke-virtual {v5,v13}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0045: invoke-virtual {v5}, java/lang/StringBuilder->toString()Ljava/lang/String;
+0048: move-result-object v13
+0049: invoke-direct {v10,v3,v13}, z/vs->aqgh(Lz/Pb;Ljava/lang/String;)V
+004c: new-instance v13, Ljava/lang/StringBuilder;
+004e: invoke-direct {v13,v1}, java/lang/StringBuilder-><init>(Ljava/lang/String;)V
+0051: invoke-virtual {v13,v4}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0054: invoke-virtual {v13}, java/lang/StringBuilder->toString()Ljava/lang/String;
+0057: move-result-object v13
+0058: invoke-direct {v10,v3,v13}, z/vs->aqgh(Lz/Pb;Ljava/lang/String;)V
+005b: invoke-virtual {v11}, java/util/ArrayList->size()I
+005e: move-result v13
+005f: if-le v13, v12, ->0089
+0061: invoke-static {v11,v12}, kotlin/collections/CollectionsKt->agdkcbl(Ljava/util/List;I)Ljava/util/List;
+0064: move-result-object v11
+0065: const/16 v12, #30
+0067: invoke-static {v11,v12}, kotlin/collections/CollectionsKt->ayfrdqeyh(Ljava/util/List;I)Ljava/util/List;
+006a: move-result-object v4
+006b: const-string v5, ' | '
+006d: const/4 v8, #0
+006e: const/16 v9, #62
+0070: const/4 v6, #0
+0071: const/4 v7, #0
+0072: invoke-static/range {v4..v9}, kotlin/collections/CollectionsKt->ajtwyktop(Ljava/lang/Iterable;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;I)Ljava/lang/String;
+0075: move-result-object v11
+0076: new-instance v12, Ljava/lang/StringBuilder;
+0078: invoke-direct {v12,v0}, java/lang/StringBuilder-><init>(Ljava/lang/String;)V
+007b: invoke-virtual {v12,v11}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+007e: invoke-virtual {v12}, java/lang/StringBuilder->toString()Ljava/lang/String;
+0081: move-result-object v11
+0082: invoke-direct {v10,v3,v11}, z/vs->aqgh(Lz/Pb;Ljava/lang/String;)V
+0085: return-void 
+0086: move-exception v0
+0087: move-object v11, v0
+0088: goto ->008a
+0089: return-void 
+008a: sget-object v12, z/Pb->fgxivodr:Lz/Pb;
+008c: invoke-virtual {v11}, java/lang/Throwable->getMessage()Ljava/lang/String;
+008f: move-result-object v11
+0090: const-string v13, '收集页面内容失败: '
+0092: invoke-static {v13,v11}, z/rdhgeljl->acgpossk(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+0095: move-result-object v11
+0096: invoke-direct {v10,v12,v11}, z/vs->aqgh(Lz/Pb;Ljava/lang/String;)V
+0099: return-void 
+
+### z/vs->aklt(Landroid/view/accessibility/AccessibilityNodeInfo;I)V  [insns=0x7a52a units=170 gap=190 bad=0]
+0000: const-string v0, ' text='
+0002: const-string v1, ' id='
+0004: const-string v2, '--'
+0006: const/4 v3, #5
+0007: invoke-static {v10,v3}, kotlin/ranges/RangesKt->coerceAtMost(II)I
+000a: move-result v3
+000b: invoke-static {v3,v2}, kotlin/text/StringsKt->ay(ILjava/lang/String;)Ljava/lang/String;
+000e: move-result-object v2
+000f: invoke-virtual {v9}, android/view/accessibility/AccessibilityNodeInfo->getClassName()Ljava/lang/CharSequence;
+0012: move-result-object v3
+0013: if-eqz v3, ->0023
+0015: invoke-virtual {v3}, java/lang/Object->toString()Ljava/lang/String;
+0018: move-result-object v3
+0019: if-eqz v3, ->0023
+001b: const-string v4, '.'
+001d: invoke-static {v3,v4}, kotlin/text/StringsKt->btzcnjle(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+0020: move-result-object v3
+0021: if-nez v3, ->0025
+0023: const-string v3, '?'
+0025: invoke-virtual {v9}, android/view/accessibility/AccessibilityNodeInfo->getText()Ljava/lang/CharSequence;
+0028: move-result-object v4
+0029: const-string v5, ''
+002b: if-eqz v4, ->0045
+002d: invoke-virtual {v4}, java/lang/Object->toString()Ljava/lang/String;
+0030: move-result-object v4
+0031: if-eqz v4, ->0045
+0033: const/16 v6, #15
+0035: invoke-static {v4,v6}, kotlin/text/StringsKt->take(Ljava/lang/String;I)Ljava/lang/String;
+0038: move-result-object v4
+0039: if-eqz v4, ->0045
+003b: const-string v6, '\n'
+003d: const-string v7, ' '
+003f: invoke-static {v4,v6,v7}, kotlin/text/StringsKt->ayvgesiiaw(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+0042: move-result-object v4
+0043: if-nez v4, ->0046
+0045: move-object v4, v5
+0046: invoke-virtual {v9}, android/view/accessibility/AccessibilityNodeInfo->getViewIdResourceName()Ljava/lang/String;
+0049: move-result-object v6
+004a: if-eqz v6, ->0056
+004c: const-string v7, '/'
+004e: invoke-static {v6,v7}, kotlin/text/StringsKt->btzcnjle(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+0051: move-result-object v6
+0052: if-nez v6, ->0055
+0054: goto ->0056
+0055: move-object v5, v6
+0056: new-instance v6, Ljava/lang/StringBuilder;
+0058: invoke-direct {v6}, java/lang/StringBuilder-><init>()V
+005b: invoke-virtual {v6,v2}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+005e: invoke-virtual {v6,v3}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0061: invoke-virtual {v5}, java/lang/String->length()I
+0064: move-result v2
+0065: if-lez v2, ->006e
+0067: invoke-virtual {v1,v5}, java/lang/String->concat(Ljava/lang/String;)Ljava/lang/String;
+006a: move-result-object v1
+006b: invoke-virtual {v6,v1}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+006e: invoke-virtual {v4}, java/lang/String->length()I
+0071: move-result v1
+0072: if-lez v1, ->007b
+0074: invoke-virtual {v0,v4}, java/lang/String->concat(Ljava/lang/String;)Ljava/lang/String;
+0077: move-result-object v0
+0078: invoke-virtual {v6,v0}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+007b: invoke-virtual {v6}, java/lang/StringBuilder->toString()Ljava/lang/String;
+007e: move-result-object v0
+007f: const-string v1, 'toString(...)'
+0081: invoke-static {v0,v1}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0084: sget-object v1, z/Pb->fgxivodr:Lz/Pb;
+0086: invoke-direct {v8,v1,v0}, z/vs->aqgh(Lz/Pb;Ljava/lang/String;)V
+0089: invoke-virtual {v9}, android/view/accessibility/AccessibilityNodeInfo->getChildCount()I
+008c: move-result v0
+008d: const/16 v1, #20
+008f: invoke-static {v0,v1}, kotlin/ranges/RangesKt->coerceAtMost(II)I
+0092: move-result v0
+0093: const/4 v1, #0
+0094: if-ge v1, v0, ->00a9
+0096: invoke-virtual {v9,v1}, android/view/accessibility/AccessibilityNodeInfo->getChild(I)Landroid/view/accessibility/AccessibilityNodeInfo;
+0099: move-result-object v2
+009a: if-eqz v2, ->00a6
+009c: sget-object v3, z/vs->aatfw:Lz/vs;
+009e: add-int/lit8 v4, v10, #1
+00a0: invoke-direct {v3,v2,v4}, z/vs->aklt(Landroid/view/accessibility/AccessibilityNodeInfo;I)V
+00a3: invoke-static {v2}, z/qg->acgpossk(Landroid/view/accessibility/AccessibilityNodeInfo;)V
+00a6: add-int/lit8 v1, v1, #1
+00a8: goto ->0094
+00a9: return-void 
+
+### z/vs->ayvgesiiaw(Ljava/lang/String;Z)V  [insns=0x7a6a6 units=28 gap=28 bad=0]
+0000: const-string v0, 'permission'
+0002: invoke-static {v3,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: if-eqz v4, ->000a
+0007: const-string v4, '已授权'
+0009: goto ->000c
+000a: const-string v4, '被拒绝'
+000c: sget-object v0, z/Pb->fpekqu:Lz/Pb;
+000e: invoke-direct {v2,v3}, z/vs->bfbyn(Ljava/lang/String;)Ljava/lang/String;
+0011: move-result-object v3
+0012: const-string v1, ' '
+0014: invoke-static {v3,v1,v4}, z/jj->aitdjevuve(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+0017: move-result-object v3
+0018: invoke-direct {v2,v0,v3}, z/vs->aqgh(Lz/Pb;Ljava/lang/String;)V
+001b: return-void 
+
+### z/vs->ajquo(Ljava/lang/String;Ljava/lang/String;)V  [insns=0x7a6de units=26 gap=26 bad=0]
+0000: const-string v0, 'cmd'
+0002: invoke-static {v3,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: const-string v0, 'result'
+0007: invoke-static {v4,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+000a: sget-object v0, z/Pb->fubqnfu:Lz/Pb;
+000c: invoke-virtual {v2,v3}, z/vs->bej(Ljava/lang/String;)Ljava/lang/String;
+000f: move-result-object v3
+0010: const-string v1, ' 结果: '
+0012: invoke-static {v3,v1,v4}, z/jj->aitdjevuve(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+0015: move-result-object v3
+0016: invoke-direct {v2,v0,v3}, z/vs->aqgh(Lz/Pb;Ljava/lang/String;)V
+0019: return-void 
+
+### z/vs->apnge(Ljava/lang/String;)V  [insns=0x7a712 units=11 gap=11 bad=0]
+0000: const-string v0, 'status'
+0002: invoke-static {v2,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: sget-object v0, z/Pb->ftrwp:Lz/Pb;
+0007: invoke-direct {v1,v0,v2}, z/vs->aqgh(Lz/Pb;Ljava/lang/String;)V
+000a: return-void 
+
+### z/vs->bej(Ljava/lang/String;)Ljava/lang/String;  [insns=0x7a728 units=17 gap=17 bad=0]
+0000: const-string v0, 'cmd'
+0002: invoke-static {v2,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: sget-object v0, z/vs->abwuff:Ljava/util/Map;
+0007: invoke-interface {v0,v2}, java/util/Map->get(Ljava/lang/Object;)Ljava/lang/Object;
+000a: move-result-object v0
+000b: check-cast v0, Ljava/lang/String;
+000d: if-nez v0, ->0010
+000f: return-object v2
+0010: return-object v0
+
+### z/vs->bfbyn(Ljava/lang/String;)Ljava/lang/String;  [insns=0x7a74a units=12 gap=12 bad=0]
+0000: sget-object v0, z/vs->acgpossk:Ljava/util/Map;
+0002: invoke-interface {v0,v2}, java/util/Map->get(Ljava/lang/Object;)Ljava/lang/Object;
+0005: move-result-object v0
+0006: check-cast v0, Ljava/lang/String;
+0008: if-nez v0, ->000b
+000a: return-object v2
+000b: return-object v0
+
+### z/vs->ajlywc(Ljava/lang/String;)V  [insns=0x7a762 units=38 gap=38 bad=0]
+0000: const-string v0, 'cmd'
+0002: invoke-static {v3,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: const-string v0, 'DEVICE_PING'
+0007: invoke-static {v3,v0}, kotlin/jvm/internal/Intrinsics->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+000a: move-result v0
+000b: if-nez v0, ->0025
+000d: const-string v0, 'GET_UI_HIERARCHY'
+000f: invoke-static {v3,v0}, kotlin/jvm/internal/Intrinsics->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+0012: move-result v0
+0013: if-eqz v0, ->0016
+0015: goto ->0025
+0016: sget-object v0, z/Pb->fubqnfu:Lz/Pb;
+0018: invoke-virtual {v2,v3}, z/vs->bej(Ljava/lang/String;)Ljava/lang/String;
+001b: move-result-object v3
+001c: const-string v1, '收到 '
+001e: invoke-static {v1,v3}, z/rdhgeljl->acgpossk(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+0021: move-result-object v3
+0022: invoke-direct {v2,v0,v3}, z/vs->aqgh(Lz/Pb;Ljava/lang/String;)V
+0025: return-void 
+
+### z/vs->aatfw(Ljava/lang/String;IZ)V  [insns=0x7a7ae units=48 gap=48 bad=0]
+0000: const-string v0, 'target'
+0002: invoke-static {v4,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: if-eqz v6, ->000a
+0007: const-string v6, '成功'
+0009: goto ->000c
+000a: const-string v6, '失败'
+000c: sget-object v0, z/Pb->fgxivodr:Lz/Pb;
+000e: new-instance v1, Ljava/lang/StringBuilder;
+0010: const-string v2, '点击 '
+0012: invoke-direct {v1,v2}, java/lang/StringBuilder-><init>(Ljava/lang/String;)V
+0015: invoke-virtual {v1,v4}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0018: const-string v4, ' 第'
+001a: invoke-virtual {v1,v4}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+001d: invoke-virtual {v1,v5}, java/lang/StringBuilder->append(I)Ljava/lang/StringBuilder;
+0020: const-string v4, '次 '
+0022: invoke-virtual {v1,v4}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0025: invoke-virtual {v1,v6}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0028: invoke-virtual {v1}, java/lang/StringBuilder->toString()Ljava/lang/String;
+002b: move-result-object v4
+002c: invoke-direct {v3,v0,v4}, z/vs->aqgh(Lz/Pb;Ljava/lang/String;)V
+002f: return-void 
+
+### z/vs->atann(Ljava/lang/String;)V  [insns=0x7a80e units=26 gap=26 bad=0]
+0000: const-string v0, 'reason'
+0002: invoke-static {v2,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: invoke-interface {v2}, java/lang/CharSequence->length()I
+0008: move-result v0
+0009: if-nez v0, ->000e
+000b: const-string v2, '连接断开'
+000d: goto ->0014
+000e: const-string v0, '连接断开 '
+0010: invoke-static {v0,v2}, z/rdhgeljl->acgpossk(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+0013: move-result-object v2
+0014: sget-object v0, z/Pb->frw:Lz/Pb;
+0016: invoke-direct {v1,v0,v2}, z/vs->aqgh(Lz/Pb;Ljava/lang/String;)V
+0019: return-void 
+
+### z/vs->bjbfx(Ljava/lang/String;Ljava/lang/Throwable;)V  [insns=0x7a842 units=30 gap=30 bad=0]
+0000: const-string v0, 'module'
+0002: invoke-static {v3,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: const-string v0, 'e'
+0007: invoke-static {v4,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+000a: sget-object v0, z/Pb->futhmnkn:Lz/Pb;
+000c: invoke-virtual {v4}, java/lang/Throwable->getMessage()Ljava/lang/String;
+000f: move-result-object v4
+0010: if-nez v4, ->0014
+0012: const-string v4, '未知'
+0014: const-string v1, ' 异常 '
+0016: invoke-static {v3,v1,v4}, z/jj->aitdjevuve(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+0019: move-result-object v3
+001a: invoke-direct {v2,v0,v3}, z/vs->aqgh(Lz/Pb;Ljava/lang/String;)V
+001d: return-void 
+
+### z/vs->agdkcbl(Ljava/lang/String;)V  [insns=0x7a87e units=17 gap=17 bad=0]
+0000: const-string v0, 'flowName'
+0002: invoke-static {v3,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: sget-object v0, z/Pb->fgxivodr:Lz/Pb;
+0007: const-string v1, '开始 '
+0009: invoke-static {v1,v3}, z/rdhgeljl->acgpossk(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+000c: move-result-object v3
+000d: invoke-direct {v2,v0,v3}, z/vs->aqgh(Lz/Pb;Ljava/lang/String;)V
+0010: return-void 
+
+### z/vs->ajdxikfuw(Ljava/lang/String;)V  [insns=0x7a8a0 units=17 gap=17 bad=0]
+0000: const-string v0, 'step'
+0002: invoke-static {v3,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: sget-object v0, z/Pb->fgxivodr:Lz/Pb;
+0007: const-string v1, '超时 '
+0009: invoke-static {v1,v3}, z/rdhgeljl->acgpossk(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+000c: move-result-object v3
+000d: invoke-direct {v2,v0,v3}, z/vs->aqgh(Lz/Pb;Ljava/lang/String;)V
+0010: return-void 
+
+### z/vs->ap(Z)V  [insns=0x7a8c2 units=19 gap=19 bad=0]
+0000: if-eqz v3, ->0005
+0002: const-string v3, '部署成功'
+0004: goto ->0007
+0005: const-string v3, '部署失败'
+0007: sget-object v0, z/Pb->ftrwp:Lz/Pb;
+0009: const-string v1, 'dxs '
+000b: invoke-virtual {v1,v3}, java/lang/String->concat(Ljava/lang/String;)Ljava/lang/String;
+000e: move-result-object v3
+000f: invoke-direct {v2,v0,v3}, z/vs->aqgh(Lz/Pb;Ljava/lang/String;)V
+0012: return-void 
+
+### z/vs->awabjxeyau(Ljava/lang/String;)V  [insns=0x7a8e8 units=11 gap=11 bad=0]
+0000: const-string v0, 'status'
+0002: invoke-static {v2,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: sget-object v0, z/Pb->frw:Lz/Pb;
+0007: invoke-direct {v1,v0,v2}, z/vs->aqgh(Lz/Pb;Ljava/lang/String;)V
+000a: return-void 
+
+### z/vs->bd(Ljava/lang/String;Ljava/lang/String;)V  [insns=0x7a8fe units=24 gap=24 bad=0]
+0000: const-string v0, 'page'
+0002: invoke-static {v4,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: const-string v0, 'action'
+0007: invoke-static {v5,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+000a: sget-object v0, z/Pb->fpistwzdj:Lz/Pb;
+000c: const-string v1, '检测到'
+000e: const-string v2, ' '
+0010: invoke-static {v1,v4,v2,v5}, z/rdhgeljl->afiwz(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+0013: move-result-object v4
+0014: invoke-direct {v3,v0,v4}, z/vs->aqgh(Lz/Pb;Ljava/lang/String;)V
+0017: return-void 
+
+### z/vs->afsjusblk(Ljava/lang/String;Z)V  [insns=0x7a92e units=24 gap=24 bad=0]
+0000: const-string v0, 'target'
+0002: invoke-static {v3,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: if-eqz v4, ->000a
+0007: const-string v4, '找到'
+0009: goto ->000c
+000a: const-string v4, '未找到'
+000c: sget-object v0, z/Pb->fgxivodr:Lz/Pb;
+000e: const-string v1, ' '
+0010: invoke-static {v3,v1,v4}, z/jj->aitdjevuve(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+0013: move-result-object v3
+0014: invoke-direct {v2,v0,v3}, z/vs->aqgh(Lz/Pb;Ljava/lang/String;)V
+0017: return-void 
+
+### z/vs->ajtwyktop(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/util/List;I)V  [insns=0x7a95e units=133 gap=149 bad=0]
+0000: const-string v0, '[desc:'
+0002: const/16 v1, #15
+0004: if-le v8, v1, ->0008
+0006: goto/16 ->0084
+0008: invoke-virtual {v6}, android/view/accessibility/AccessibilityNodeInfo->getText()Ljava/lang/CharSequence;
+000b: move-result-object v1
+000c: const/4 v2, #0
+000d: if-eqz v1, ->001e
+000f: invoke-virtual {v1}, java/lang/Object->toString()Ljava/lang/String;
+0012: move-result-object v1
+0013: if-eqz v1, ->001e
+0015: invoke-static {v1}, kotlin/text/StringsKt->trim(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
+0018: move-result-object v1
+0019: invoke-virtual {v1}, java/lang/Object->toString()Ljava/lang/String;
+001c: move-result-object v1
+001d: goto ->001f
+001e: move-object v1, v2
+001f: invoke-virtual {v6}, android/view/accessibility/AccessibilityNodeInfo->getContentDescription()Ljava/lang/CharSequence;
+0022: move-result-object v3
+0023: if-eqz v3, ->0033
+0025: invoke-virtual {v3}, java/lang/Object->toString()Ljava/lang/String;
+0028: move-result-object v3
+0029: if-eqz v3, ->0033
+002b: invoke-static {v3}, kotlin/text/StringsKt->trim(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
+002e: move-result-object v2
+002f: invoke-virtual {v2}, java/lang/Object->toString()Ljava/lang/String;
+0032: move-result-object v2
+0033: const/16 v3, #200
+0035: if-eqz v1, ->0048
+0037: invoke-interface {v1}, java/lang/CharSequence->length()I
+003a: move-result v4
+003b: if-nez v4, ->003e
+003d: goto ->0048
+003e: invoke-virtual {v1}, java/lang/String->length()I
+0041: move-result v4
+0042: if-ge v4, v3, ->0048
+0044: invoke-interface {v7,v1}, java/util/List->add(Ljava/lang/Object;)Z
+0047: goto ->006b
+0048: if-eqz v2, ->006b
+004a: invoke-interface {v2}, java/lang/CharSequence->length()I
+004d: move-result v1
+004e: if-nez v1, ->0051
+0050: goto ->006b
+0051: invoke-virtual {v2}, java/lang/String->length()I
+0054: move-result v1
+0055: if-ge v1, v3, ->006b
+0057: new-instance v1, Ljava/lang/StringBuilder;
+0059: invoke-direct {v1,v0}, java/lang/StringBuilder-><init>(Ljava/lang/String;)V
+005c: invoke-virtual {v1,v2}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+005f: const-string v0, ']'
+0061: invoke-virtual {v1,v0}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0064: invoke-virtual {v1}, java/lang/StringBuilder->toString()Ljava/lang/String;
+0067: move-result-object v0
+0068: invoke-interface {v7,v0}, java/util/List->add(Ljava/lang/Object;)Z
+006b: invoke-virtual {v6}, android/view/accessibility/AccessibilityNodeInfo->getChildCount()I
+006e: move-result v0
+006f: const/4 v1, #0
+0070: if-ge v1, v0, ->0084
+0072: invoke-virtual {v6,v1}, android/view/accessibility/AccessibilityNodeInfo->getChild(I)Landroid/view/accessibility/AccessibilityNodeInfo;
+0075: move-result-object v2
+0076: if-nez v2, ->0079
+0078: goto ->0081
+0079: add-int/lit8 v3, v8, #1
+007b: invoke-direct {v5,v2,v7,v3}, z/vs->ajtwyktop(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/util/List;I)V
+007e: invoke-static {v2}, z/qg->acgpossk(Landroid/view/accessibility/AccessibilityNodeInfo;)V
+0081: add-int/lit8 v1, v1, #1
+0083: goto ->0070
+0084: return-void 
+
+### z/vs->aqgh(Lz/Pb;Ljava/lang/String;)V  [insns=0x7aa88 units=18 gap=27 bad=0]
+0000: invoke-virtual {v3}, z/Pb->abwuff()Ljava/lang/String;
+0003: move-result-object v3
+0004: const-string v0, '['
+0006: const-string v1, '] '
+0008: invoke-static {v0,v3,v1,v4}, z/rdhgeljl->afiwz(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+000b: move-result-object v3
+000c: sget-object v4, z/Jb->aatfw:Lz/Jb;
+000e: invoke-virtual {v4,v3}, z/Jb->ayfrdqeyh(Ljava/lang/String;)V
+0011: return-void 
+
+### z/vs->adwzbugqk(Ljava/lang/String;Landroid/view/accessibility/AccessibilityNodeInfo;)V  [insns=0x7aabe units=155 gap=164 bad=0]
+0000: const-string v0, '页面内容(续): '
+0002: const-string v1, '页面内容: '
+0004: const-string v2, '当前包名: '
+0006: const-string v3, 'reason'
+0008: invoke-static {v12,v3}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+000b: sget-object v3, z/Pb->fgxivodr:Lz/Pb;
+000d: const-string v4, '适配失败 '
+000f: invoke-static {v4,v12}, z/rdhgeljl->acgpossk(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+0012: move-result-object v12
+0013: invoke-direct {v11,v3,v12}, z/vs->aqgh(Lz/Pb;Ljava/lang/String;)V
+0016: if-nez v13, ->001e
+0018: const-string v12, '页面内容: [无法获取root节点]'
+001a: invoke-direct {v11,v3,v12}, z/vs->aqgh(Lz/Pb;Ljava/lang/String;)V
+001d: return-void 
+001e: invoke-virtual {v13}, android/view/accessibility/AccessibilityNodeInfo->getPackageName()Ljava/lang/CharSequence;
+0021: move-result-object v12
+0022: if-eqz v12, ->002e
+0024: invoke-virtual {v12}, java/lang/Object->toString()Ljava/lang/String;
+0027: move-result-object v12
+0028: if-nez v12, ->0030
+002a: goto ->002e
+002b: move-exception v0
+002c: move-object v12, v0
+002d: goto ->008b
+002e: const-string v12, 'unknown'
+0030: new-instance v4, Ljava/util/ArrayList;
+0032: invoke-direct {v4}, java/util/ArrayList-><init>()V
+0035: const/4 v5, #0
+0036: invoke-direct {v11,v13,v4,v5}, z/vs->ajtwyktop(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/util/List;I)V
+0039: const/16 v13, #50
+003b: invoke-static {v4,v13}, kotlin/collections/CollectionsKt->ayfrdqeyh(Ljava/util/List;I)Ljava/util/List;
+003e: move-result-object v5
+003f: const-string v6, ' | '
+0041: const/4 v9, #0
+0042: const/16 v10, #62
+0044: const/4 v7, #0
+0045: const/4 v8, #0
+0046: invoke-static/range {v5..v10}, kotlin/collections/CollectionsKt->ajtwyktop(Ljava/lang/Iterable;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;I)Ljava/lang/String;
+0049: move-result-object v5
+004a: invoke-virtual {v2,v12}, java/lang/String->concat(Ljava/lang/String;)Ljava/lang/String;
+004d: move-result-object v12
+004e: invoke-direct {v11,v3,v12}, z/vs->aqgh(Lz/Pb;Ljava/lang/String;)V
+0051: new-instance v12, Ljava/lang/StringBuilder;
+0053: invoke-direct {v12,v1}, java/lang/StringBuilder-><init>(Ljava/lang/String;)V
+0056: invoke-virtual {v12,v5}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0059: invoke-virtual {v12}, java/lang/StringBuilder->toString()Ljava/lang/String;
+005c: move-result-object v12
+005d: invoke-direct {v11,v3,v12}, z/vs->aqgh(Lz/Pb;Ljava/lang/String;)V
+0060: invoke-virtual {v4}, java/util/ArrayList->size()I
+0063: move-result v12
+0064: if-le v12, v13, ->008a
+0066: invoke-static {v4,v13}, kotlin/collections/CollectionsKt->agdkcbl(Ljava/util/List;I)Ljava/util/List;
+0069: move-result-object v12
+006a: const/16 v13, #30
+006c: invoke-static {v12,v13}, kotlin/collections/CollectionsKt->ayfrdqeyh(Ljava/util/List;I)Ljava/util/List;
+006f: move-result-object v4
+0070: const-string v5, ' | '
+0072: const/4 v8, #0
+0073: const/16 v9, #62
+0075: const/4 v6, #0
+0076: const/4 v7, #0
+0077: invoke-static/range {v4..v9}, kotlin/collections/CollectionsKt->ajtwyktop(Ljava/lang/Iterable;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;I)Ljava/lang/String;
+007a: move-result-object v12
+007b: new-instance v13, Ljava/lang/StringBuilder;
+007d: invoke-direct {v13,v0}, java/lang/StringBuilder-><init>(Ljava/lang/String;)V
+0080: invoke-virtual {v13,v12}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0083: invoke-virtual {v13}, java/lang/StringBuilder->toString()Ljava/lang/String;
+0086: move-result-object v12
+0087: invoke-direct {v11,v3,v12}, z/vs->aqgh(Lz/Pb;Ljava/lang/String;)V
+008a: return-void 
+008b: sget-object v13, z/Pb->fgxivodr:Lz/Pb;
+008d: invoke-virtual {v12}, java/lang/Throwable->getMessage()Ljava/lang/String;
+0090: move-result-object v12
+0091: const-string v0, '收集页面内容失败: '
+0093: invoke-static {v0,v12}, z/rdhgeljl->acgpossk(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+0096: move-result-object v12
+0097: invoke-direct {v11,v13,v12}, z/vs->aqgh(Lz/Pb;Ljava/lang/String;)V
+009a: return-void 
+
+### z/vs->bidzel(Ljava/lang/String;Ljava/lang/String;)V  [insns=0x7ac06 units=22 gap=22 bad=0]
+0000: const-string v0, 'module'
+0002: invoke-static {v3,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: const-string v0, 'error'
+0007: invoke-static {v4,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+000a: sget-object v0, z/Pb->futhmnkn:Lz/Pb;
+000c: const-string v1, ' 错误 '
+000e: invoke-static {v3,v1,v4}, z/jj->aitdjevuve(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+0011: move-result-object v3
+0012: invoke-direct {v2,v0,v3}, z/vs->aqgh(Lz/Pb;Ljava/lang/String;)V
+0015: return-void 
+
+### z/vs->bcllp(Ljava/lang/String;)V  [insns=0x7ac32 units=17 gap=17 bad=0]
+0000: const-string v0, 'what'
+0002: invoke-static {v3,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: sget-object v0, z/Pb->fpistwzdj:Lz/Pb;
+0007: const-string v1, '已恢复 '
+0009: invoke-static {v1,v3}, z/rdhgeljl->acgpossk(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+000c: move-result-object v3
+000d: invoke-direct {v2,v0,v3}, z/vs->aqgh(Lz/Pb;Ljava/lang/String;)V
+0010: return-void 
+
+### z/vs->ahdpsbxig(Ljava/lang/String;)V  [insns=0x7ac54 units=11 gap=11 bad=0]
+0000: const-string v0, 'step'
+0002: invoke-static {v2,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: sget-object v0, z/Pb->fgxivodr:Lz/Pb;
+0007: invoke-direct {v1,v0,v2}, z/vs->aqgh(Lz/Pb;Ljava/lang/String;)V
+000a: return-void 
+

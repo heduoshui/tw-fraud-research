@@ -1,0 +1,723 @@
+### com/wave/zero/flow/features/screen/ScreenModule->ap()Landroid/media/projection/MediaProjection;  [insns=0x565d0 units=84 gap=118 bad=0]
+0000: monitor-enter v5
+0001: iget-object v0, v5, com/wave/zero/flow/features/screen/ScreenModule->afx:Landroid/media/projection/MediaProjection;
+0003: if-eqz v0, ->0007
+0005: monitor-exit v5
+0006: return-object v0
+0007: iget-object v0, v5, com/wave/zero/flow/features/screen/ScreenModule->acgpossk:Landroid/content/Context;
+0009: const/4 v1, #0
+000a: if-nez v0, ->000e
+000c: monitor-exit v5
+000d: return-object v1
+000e: iget-object v2, v5, com/wave/zero/flow/features/screen/ScreenModule->afsjusblk:Landroid/content/Intent;
+0010: if-nez v2, ->0014
+0012: monitor-exit v5
+0013: return-object v1
+0014: const-string v3, 'media_projection'
+0016: invoke-virtual {v0,v3}, android/content/Context->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+0019: move-result-object v0
+001a: instance-of v3, v0, Landroid/media/projection/MediaProjectionManager;
+001c: if-eqz v3, ->0023
+001e: check-cast v0, Landroid/media/projection/MediaProjectionManager;
+0020: goto ->0024
+0021: move-exception v0
+0022: goto ->0052
+0023: move-object v0, v1
+0024: if-nez v0, ->0028
+0026: monitor-exit v5
+0027: return-object v1
+0028: iget v3, v5, com/wave/zero/flow/features/screen/ScreenModule->afiwz:I
+002a: invoke-virtual {v2}, android/content/Intent->clone()Ljava/lang/Object;
+002d: move-result-object v2
+002e: const-string v4, 'null cannot be cast to non-null type android.content.Intent'
+0030: invoke-static {v2,v4}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+0033: check-cast v2, Landroid/content/Intent;
+0035: invoke-virtual {v0,v3,v2}, android/media/projection/MediaProjectionManager->getMediaProjection(ILandroid/content/Intent;)Landroid/media/projection/MediaProjection;
+0038: move-result-object v1
+0039: iput-object v1, v5, com/wave/zero/flow/features/screen/ScreenModule->afx:Landroid/media/projection/MediaProjection;
+003b: if-eqz v1, ->004e
+003d: new-instance v0, Lcom/wave/zero/flow/features/screen/ScreenModule$acquireProjection$cb$1;
+003f: invoke-direct {v0,v5}, com/wave/zero/flow/features/screen/ScreenModule$acquireProjection$cb$1-><init>(Lcom/wave/zero/flow/features/screen/ScreenModule;)V
+0042: iput-object v0, v5, com/wave/zero/flow/features/screen/ScreenModule->agdkcbl:Landroid/media/projection/MediaProjection$Callback;
+0044: iget-object v1, v5, com/wave/zero/flow/features/screen/ScreenModule->afx:Landroid/media/projection/MediaProjection;
+0046: invoke-static {v1}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;)V
+0049: iget-object v2, v5, com/wave/zero/flow/features/screen/ScreenModule->ajdxikfuw:Landroid/os/Handler;
+004b: invoke-virtual {v1,v0,v2}, android/media/projection/MediaProjection->registerCallback(Landroid/media/projection/MediaProjection$Callback;Landroid/os/Handler;)V
+004e: iget-object v0, v5, com/wave/zero/flow/features/screen/ScreenModule->afx:Landroid/media/projection/MediaProjection;
+0050: monitor-exit v5
+0051: return-object v0
+0052: monitor-exit v5
+0053: throw v0
+
+### com/wave/zero/flow/features/screen/ScreenModule->aqgh(Lorg/json/JSONObject;Lz/Wl;)V  [insns=0x566bc units=38 gap=38 bad=0]
+0000: invoke-direct {v3,v4}, com/wave/zero/flow/features/screen/ScreenModule->apnge(Lorg/json/JSONObject;)V
+0003: new-instance v4, Lorg/json/JSONObject;
+0005: invoke-direct {v4}, org/json/JSONObject-><init>()V
+0008: const-string v0, 'quality'
+000a: iget v1, v3, com/wave/zero/flow/features/screen/ScreenModule->aqgh:I
+000c: invoke-virtual {v4,v0,v1}, org/json/JSONObject->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+000f: const-string v0, 'fps'
+0011: iget v1, v3, com/wave/zero/flow/features/screen/ScreenModule->atann:I
+0013: invoke-virtual {v4,v0,v1}, org/json/JSONObject->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+0016: iget v0, v3, com/wave/zero/flow/features/screen/ScreenModule->avhryddcoh:F
+0018: float-to-double v0, v0
+0019: const-string v2, 'scale'
+001b: invoke-virtual {v4,v2,v0,v1}, org/json/JSONObject->put(Ljava/lang/String;D)Lorg/json/JSONObject;
+001e: sget-object v0, kotlin/Unit->INSTANCE:Lkotlin/Unit;
+0020: const-string v0, 'screen_settings'
+0022: invoke-interface {v5,v0,v4}, z/Wl->adwzbugqk(Ljava/lang/String;Lorg/json/JSONObject;)V
+0025: return-void 
+
+### com/wave/zero/flow/features/screen/ScreenModule->acgpossk(Ljava/lang/String;Lorg/json/JSONObject;Lz/Wl;)V  [insns=0x56708 units=94 gap=94 bad=0]
+0000: const-string v0, 'command'
+0002: invoke-static {v2,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: const-string v0, 'payload'
+0007: invoke-static {v3,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+000a: const-string v0, 'response'
+000c: invoke-static {v4,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+000f: invoke-virtual {v2}, java/lang/String->hashCode()I
+0012: move-result v0
+0013: sparse-switch v0, ->004c
+0016: goto ->0046
+0017: const-string v0, 'SCREEN_CAPTURE'
+0019: invoke-virtual {v2,v0}, java/lang/String->equals(Ljava/lang/Object;)Z
+001c: move-result v2
+001d: if-nez v2, ->0020
+001f: goto ->0046
+0020: invoke-direct {v1,v3,v4}, com/wave/zero/flow/features/screen/ScreenModule->avhryddcoh(Lorg/json/JSONObject;Lz/Wl;)V
+0023: return-void 
+0024: const-string v0, '0xSC'
+0026: invoke-virtual {v2,v0}, java/lang/String->equals(Ljava/lang/Object;)Z
+0029: move-result v2
+002a: if-nez v2, ->002d
+002c: goto ->0046
+002d: invoke-direct {v1,v3,v4}, com/wave/zero/flow/features/screen/ScreenModule->ayvgesiiaw(Lorg/json/JSONObject;Lz/Wl;)V
+0030: return-void 
+0031: const-string v0, 'SCREEN_STREAM_START'
+0033: invoke-virtual {v2,v0}, java/lang/String->equals(Ljava/lang/Object;)Z
+0036: move-result v2
+0037: if-nez v2, ->003a
+0039: goto ->0046
+003a: invoke-direct {v1,v3,v4}, com/wave/zero/flow/features/screen/ScreenModule->bd(Lorg/json/JSONObject;Lz/Wl;)V
+003d: return-void 
+003e: const-string v3, 'SCREEN_STREAM_STOP'
+0040: invoke-virtual {v2,v3}, java/lang/String->equals(Ljava/lang/Object;)Z
+0043: move-result v2
+0044: if-nez v2, ->0047
+0046: return-void 
+0047: invoke-direct {v1,v4}, com/wave/zero/flow/features/screen/ScreenModule->bfbyn(Lz/Wl;)V
+004a: return-void 
+004b: nop 
+004c: .payload type=2 len=18
+
+### com/wave/zero/flow/features/screen/ScreenModule->bfbyn(Lz/Wl;)V  [insns=0x567c4 units=26 gap=26 bad=0]
+0000: invoke-direct {v3}, com/wave/zero/flow/features/screen/ScreenModule->bfg()V
+0003: new-instance v0, Lorg/json/JSONObject;
+0005: invoke-direct {v0}, org/json/JSONObject-><init>()V
+0008: const-string v1, 'success'
+000a: const/4 v2, #1
+000b: invoke-virtual {v0,v1,v2}, org/json/JSONObject->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
+000e: move-result-object v0
+000f: const-string v1, 'put(...)'
+0011: invoke-static {v0,v1}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0014: const-string v1, 'screen_stream_stopped'
+0016: invoke-interface {v4,v1,v0}, z/Wl->adwzbugqk(Ljava/lang/String;Lorg/json/JSONObject;)V
+0019: return-void 
+
+### com/wave/zero/flow/features/screen/ScreenModule->bbsaicu(Lz/Wl;)V  [insns=0x567f8 units=98 gap=98 bad=0]
+0000: invoke-direct {v4}, com/wave/zero/flow/features/screen/ScreenModule->ay()V
+0003: iget v0, v4, com/wave/zero/flow/features/screen/ScreenModule->ajlywc:I
+0005: iget v1, v4, com/wave/zero/flow/features/screen/ScreenModule->ajquo:I
+0007: if-le v0, v1, ->000c
+0009: const-string v0, 'landscape'
+000b: goto ->000e
+000c: const-string v0, 'portrait'
+000e: new-instance v1, Lorg/json/JSONObject;
+0010: invoke-direct {v1}, org/json/JSONObject-><init>()V
+0013: const-string v2, 'width'
+0015: iget v3, v4, com/wave/zero/flow/features/screen/ScreenModule->ajlywc:I
+0017: invoke-virtual {v1,v2,v3}, org/json/JSONObject->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+001a: const-string v2, 'height'
+001c: iget v3, v4, com/wave/zero/flow/features/screen/ScreenModule->ajquo:I
+001e: invoke-virtual {v1,v2,v3}, org/json/JSONObject->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+0021: const-string v2, 'density'
+0023: iget v3, v4, com/wave/zero/flow/features/screen/ScreenModule->ajtwyktop:I
+0025: invoke-virtual {v1,v2,v3}, org/json/JSONObject->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+0028: const-string v2, 'orientation'
+002a: invoke-virtual {v1,v2,v0}, org/json/JSONObject->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+002d: iget-object v0, v4, com/wave/zero/flow/features/screen/ScreenModule->aklt:Ljava/util/concurrent/atomic/AtomicBoolean;
+002f: invoke-virtual {v0}, java/util/concurrent/atomic/AtomicBoolean->get()Z
+0032: move-result v0
+0033: const-string v2, 'streaming'
+0035: invoke-virtual {v1,v2,v0}, org/json/JSONObject->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
+0038: const-string v0, 'quality'
+003a: iget v2, v4, com/wave/zero/flow/features/screen/ScreenModule->aqgh:I
+003c: invoke-virtual {v1,v0,v2}, org/json/JSONObject->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+003f: const-string v0, 'fps'
+0041: iget v2, v4, com/wave/zero/flow/features/screen/ScreenModule->atann:I
+0043: invoke-virtual {v1,v0,v2}, org/json/JSONObject->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+0046: iget v0, v4, com/wave/zero/flow/features/screen/ScreenModule->avhryddcoh:F
+0048: float-to-double v2, v0
+0049: const-string v0, 'scale'
+004b: invoke-virtual {v1,v0,v2,v3}, org/json/JSONObject->put(Ljava/lang/String;D)Lorg/json/JSONObject;
+004e: iget-object v0, v4, com/wave/zero/flow/features/screen/ScreenModule->afsjusblk:Landroid/content/Intent;
+0050: if-eqz v0, ->0054
+0052: const/4 v0, #1
+0053: goto ->0055
+0054: const/4 v0, #0
+0055: const-string v2, 'projectionReady'
+0057: invoke-virtual {v1,v2,v0}, org/json/JSONObject->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
+005a: sget-object v0, kotlin/Unit->INSTANCE:Lkotlin/Unit;
+005c: const-string v0, 'screen_info'
+005e: invoke-interface {v5,v0,v1}, z/Wl->adwzbugqk(Ljava/lang/String;Lorg/json/JSONObject;)V
+0061: return-void 
+
+### com/wave/zero/flow/features/screen/ScreenModule->avhryddcoh(Lorg/json/JSONObject;Lz/Wl;)V  [insns=0x568bc units=52 gap=52 bad=0]
+0000: const-string v0, 'quality'
+0002: iget v1, v13, com/wave/zero/flow/features/screen/ScreenModule->aqgh:I
+0004: invoke-virtual {v14,v0,v1}, org/json/JSONObject->optInt(Ljava/lang/String;I)I
+0007: move-result v0
+0008: const/4 v1, #1
+0009: const/16 v2, #100
+000b: invoke-static {v0,v1,v2}, kotlin/ranges/RangesKt->coerceIn(III)I
+000e: move-result v6
+000f: iget v0, v13, com/wave/zero/flow/features/screen/ScreenModule->avhryddcoh:F
+0011: float-to-double v0, v0
+0012: const-string v2, 'scale'
+0014: invoke-virtual {v14,v2,v0,v1}, org/json/JSONObject->optDouble(Ljava/lang/String;D)D
+0017: move-result-wide v0
+0018: double-to-float v14, v0
+0019: const/high16 v0, #0x3e800000
+001b: const/high16 v1, #0x3f800000
+001d: invoke-static {v14,v0,v1}, kotlin/ranges/RangesKt->coerceIn(FFF)F
+0020: move-result v5
+0021: iget-object v14, v13, com/wave/zero/flow/features/screen/ScreenModule->adwzbugqk:Lkotlinx/coroutines/CoroutineScope;
+0023: new-instance v3, Lcom/wave/zero/flow/features/screen/ScreenModule$acgpossk;
+0025: const/4 v8, #0
+0026: move-object v4, v13
+0027: move-object v7, v15
+0028: invoke-direct/range {v3..v8}, com/wave/zero/flow/features/screen/ScreenModule$acgpossk-><init>(Lcom/wave/zero/flow/features/screen/ScreenModule;FILz/Wl;Lkotlin/coroutines/Continuation;)V
+002b: const/4 v11, #3
+002c: const/4 v12, #0
+002d: const/4 v9, #0
+002e: move-object v7, v14
+002f: move-object v10, v3
+0030: invoke-static/range {v7..v12}, kotlinx/coroutines/BuildersKt->launch$default(Lkotlinx/coroutines/CoroutineScope;Lkotlin/coroutines/CoroutineContext;Lkotlinx/coroutines/CoroutineStart;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lkotlinx/coroutines/Job;
+0033: return-void 
+
+### com/wave/zero/flow/features/screen/ScreenModule->afiwz()Ljava/lang/String;  [insns=0x56924 units=3 gap=3 bad=0]
+0000: iget-object v0, v1, com/wave/zero/flow/features/screen/ScreenModule->aatfw:Ljava/lang/String;
+0002: return-object v0
+
+### com/wave/zero/flow/features/screen/ScreenModule->bej(Lcom/wave/zero/flow/features/screen/ScreenModule;IILandroid/media/ImageReader;)V  [insns=0x5692a units=146 gap=178 bad=0]
+0000: iget-object v0, v6, com/wave/zero/flow/features/screen/ScreenModule->aklt:Ljava/util/concurrent/atomic/AtomicBoolean;
+0002: invoke-virtual {v0}, java/util/concurrent/atomic/AtomicBoolean->get()Z
+0005: move-result v0
+0006: if-nez v0, ->0012
+0008: invoke-virtual {v9}, android/media/ImageReader->acquireLatestImage()Landroid/media/Image;
+000b: move-result-object v6
+000c: if-eqz v6, ->0091
+000e: invoke-virtual {v6}, android/media/Image->close()V
+0011: return-void 
+0012: invoke-static {}, java/lang/System->currentTimeMillis()J
+0015: move-result-wide v0
+0016: iget v2, v6, com/wave/zero/flow/features/screen/ScreenModule->atann:I
+0018: const/4 v3, #1
+0019: const/16 v4, #30
+001b: invoke-static {v2,v3,v4}, kotlin/ranges/RangesKt->coerceIn(III)I
+001e: move-result v2
+001f: int-to-long v2, v2
+0020: const-wide/16 v4, #1000
+0022: div-long/2addr v4, v2
+0023: iget-object v2, v6, com/wave/zero/flow/features/screen/ScreenModule->apnge:Ljava/util/concurrent/atomic/AtomicLong;
+0025: invoke-virtual {v2}, java/util/concurrent/atomic/AtomicLong->get()J
+0028: move-result-wide v2
+0029: sub-long v2, v0, v2
+002b: cmp-long v2, v2, v4
+002d: if-gez v2, ->0039
+002f: invoke-virtual {v9}, android/media/ImageReader->acquireLatestImage()Landroid/media/Image;
+0032: move-result-object v6
+0033: if-eqz v6, ->0091
+0035: invoke-virtual {v6}, android/media/Image->close()V
+0038: return-void 
+0039: const/4 v2, #0
+003a: invoke-virtual {v9}, android/media/ImageReader->acquireLatestImage()Landroid/media/Image;
+003d: move-result-object v9
+003e: if-nez v9, ->0041
+0040: goto ->0091
+0041: iget-object v3, v6, com/wave/zero/flow/features/screen/ScreenModule->apnge:Ljava/util/concurrent/atomic/AtomicLong;
+0043: invoke-virtual {v3,v0,v1}, java/util/concurrent/atomic/AtomicLong->set(J)V
+0046: iget v3, v6, com/wave/zero/flow/features/screen/ScreenModule->aqgh:I
+0048: invoke-direct {v6,v9,v7,v8,v3}, com/wave/zero/flow/features/screen/ScreenModule->awabjxeyau(Landroid/media/Image;III)[B
+004b: move-result-object v7
+004c: invoke-virtual {v9}, android/media/Image->close()V
+004f: if-eqz v7, ->0091
+0051: iget-object v8, v6, com/wave/zero/flow/features/screen/ScreenModule->aklt:Ljava/util/concurrent/atomic/AtomicBoolean;
+0053: invoke-virtual {v8}, java/util/concurrent/atomic/AtomicBoolean->get()Z
+0056: move-result v8
+0057: if-eqz v8, ->0091
+0059: const/4 v8, #2
+005a: invoke-static {v7,v8}, android/util/Base64->encodeToString([BI)Ljava/lang/String;
+005d: move-result-object v8
+005e: iget-object v6, v6, com/wave/zero/flow/features/screen/ScreenModule->ap:Lz/Wl;
+0060: if-eqz v6, ->0091
+0062: const-string v9, 'screenshot'
+0064: new-instance v3, Lorg/json/JSONObject;
+0066: invoke-direct {v3}, org/json/JSONObject-><init>()V
+0069: const-string v4, 'frame'
+006b: invoke-virtual {v3,v4,v8}, org/json/JSONObject->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+006e: const-string v8, 'ts'
+0070: invoke-virtual {v3,v8,v0,v1}, org/json/JSONObject->put(Ljava/lang/String;J)Lorg/json/JSONObject;
+0073: const-string v8, 'size'
+0075: array-length v7, v7
+0076: invoke-virtual {v3,v8,v7}, org/json/JSONObject->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+0079: sget-object v7, kotlin/Unit->INSTANCE:Lkotlin/Unit;
+007b: invoke-interface {v6,v9,v3}, z/Wl->adwzbugqk(Ljava/lang/String;Lorg/json/JSONObject;)V
+007e: return-void 
+007f: move-exception v6
+0080: goto ->0086
+0081: move-exception v6
+0082: move-object v2, v9
+0083: goto ->0086
+0084: move-object v2, v9
+0085: goto ->008c
+0086: if-eqz v2, ->008b
+0088: invoke-virtual {v2}, android/media/Image->close()V
+008b: throw v6
+008c: if-eqz v2, ->0091
+008e: invoke-virtual {v2}, android/media/Image->close()V
+0091: return-void 
+
+### com/wave/zero/flow/features/screen/ScreenModule->apnge(Lorg/json/JSONObject;)V  [insns=0x56a8e units=96 gap=96 bad=0]
+0000: const-string v0, 'params'
+0002: invoke-virtual {v7,v0}, org/json/JSONObject->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
+0005: move-result-object v0
+0006: if-nez v0, ->0009
+0008: goto ->000a
+0009: move-object v7, v0
+000a: const-string v0, 'quality'
+000c: const/4 v1, #-1
+000d: invoke-virtual {v7,v0,v1}, org/json/JSONObject->optInt(Ljava/lang/String;I)I
+0010: move-result v0
+0011: invoke-static {v0}, java/lang/Integer->valueOf(I)Ljava/lang/Integer;
+0014: move-result-object v0
+0015: invoke-virtual {v0}, java/lang/Number->intValue()I
+0018: move-result v2
+0019: const/4 v3, #0
+001a: const/4 v4, #1
+001b: if-gt v4, v2, ->0022
+001d: const/16 v5, #101
+001f: if-ge v2, v5, ->0022
+0021: goto ->0023
+0022: move-object v0, v3
+0023: if-eqz v0, ->002b
+0025: invoke-virtual {v0}, java/lang/Number->intValue()I
+0028: move-result v0
+0029: iput v0, v6, com/wave/zero/flow/features/screen/ScreenModule->aqgh:I
+002b: const-string v0, 'fps'
+002d: invoke-virtual {v7,v0,v1}, org/json/JSONObject->optInt(Ljava/lang/String;I)I
+0030: move-result v0
+0031: invoke-static {v0}, java/lang/Integer->valueOf(I)Ljava/lang/Integer;
+0034: move-result-object v0
+0035: invoke-virtual {v0}, java/lang/Number->intValue()I
+0038: move-result v1
+0039: if-gt v4, v1, ->0040
+003b: const/16 v2, #31
+003d: if-ge v1, v2, ->0040
+003f: move-object v3, v0
+0040: if-eqz v3, ->0048
+0042: invoke-virtual {v3}, java/lang/Number->intValue()I
+0045: move-result v0
+0046: iput v0, v6, com/wave/zero/flow/features/screen/ScreenModule->atann:I
+0048: const-string v0, 'scale'
+004a: const-wide/high16 v1, #0xbff00000
+004c: invoke-virtual {v7,v0,v1,v2}, org/json/JSONObject->optDouble(Ljava/lang/String;D)D
+004f: move-result-wide v0
+0050: const-wide/high16 v2, #0x3fd00000
+0052: cmpg-double v7, v2, v0
+0054: if-gtz v7, ->005f
+0056: const-wide/high16 v2, #0x3ff00000
+0058: cmpg-double v7, v0, v2
+005a: if-gtz v7, ->005f
+005c: double-to-float v7, v0
+005d: iput v7, v6, com/wave/zero/flow/features/screen/ScreenModule->avhryddcoh:F
+005f: return-void 
+
+### com/wave/zero/flow/features/screen/ScreenModule->abwuff(Landroid/content/Context;)V  [insns=0x56b4e units=38 gap=38 bad=0]
+0000: const-string v0, 'context'
+0002: invoke-static {v3,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: invoke-virtual {v3}, android/content/Context->getApplicationContext()Landroid/content/Context;
+0008: move-result-object v3
+0009: iput-object v3, v2, com/wave/zero/flow/features/screen/ScreenModule->acgpossk:Landroid/content/Context;
+000b: invoke-direct {v2}, com/wave/zero/flow/features/screen/ScreenModule->ay()V
+000e: new-instance v3, Landroid/os/HandlerThread;
+0010: const-string v0, 'ScreenModule-Handler'
+0012: invoke-direct {v3,v0}, android/os/HandlerThread-><init>(Ljava/lang/String;)V
+0015: invoke-virtual {v3}, java/lang/Thread->start()V
+0018: new-instance v0, Landroid/os/Handler;
+001a: invoke-virtual {v3}, android/os/HandlerThread->getLooper()Landroid/os/Looper;
+001d: move-result-object v1
+001e: invoke-direct {v0,v1}, android/os/Handler-><init>(Landroid/os/Looper;)V
+0021: iput-object v0, v2, com/wave/zero/flow/features/screen/ScreenModule->ajdxikfuw:Landroid/os/Handler;
+0023: iput-object v3, v2, com/wave/zero/flow/features/screen/ScreenModule->aitdjevuve:Landroid/os/HandlerThread;
+0025: return-void 
+
+### com/wave/zero/flow/features/screen/ScreenModule->adwzbugqk()Z  [insns=0x56b9a units=8 gap=8 bad=0]
+0000: iget-object v0, v1, com/wave/zero/flow/features/screen/ScreenModule->afsjusblk:Landroid/content/Intent;
+0002: if-eqz v0, ->0006
+0004: const/4 v0, #1
+0005: return v0
+0006: const/4 v0, #0
+0007: return v0
+
+### com/wave/zero/flow/features/screen/ScreenModule->awabjxeyau(Landroid/media/Image;III)[B  [insns=0x56baa units=82 gap=82 bad=0]
+0000: invoke-virtual {v4}, android/media/Image->getPlanes()[Landroid/media/Image$Plane;
+0003: move-result-object v4
+0004: const-string v0, 'getPlanes(...)'
+0006: invoke-static {v4,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0009: invoke-static {v4}, kotlin/collections/ArraysKt->firstOrNull([Ljava/lang/Object;)Ljava/lang/Object;
+000c: move-result-object v4
+000d: check-cast v4, Landroid/media/Image$Plane;
+000f: if-nez v4, ->0013
+0011: const/4 v4, #0
+0012: return-object v4
+0013: invoke-virtual {v4}, android/media/Image$Plane->getBuffer()Ljava/nio/ByteBuffer;
+0016: move-result-object v0
+0017: invoke-virtual {v4}, android/media/Image$Plane->getPixelStride()I
+001a: move-result v1
+001b: invoke-virtual {v4}, android/media/Image$Plane->getRowStride()I
+001e: move-result v4
+001f: mul-int v2, v1, v5
+0021: sub-int/2addr v4, v2
+0022: div-int/2addr v4, v1
+0023: add-int/2addr v4, v5
+0024: sget-object v1, android/graphics/Bitmap$Config->ARGB_8888:Landroid/graphics/Bitmap$Config;
+0026: invoke-static {v4,v6,v1}, android/graphics/Bitmap->createBitmap(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;
+0029: move-result-object v1
+002a: const-string v2, 'createBitmap(...)'
+002c: invoke-static {v1,v2}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+002f: invoke-virtual {v1,v0}, android/graphics/Bitmap->copyPixelsFromBuffer(Ljava/nio/Buffer;)V
+0032: if-eq v4, v5, ->0040
+0034: const/4 v4, #0
+0035: invoke-static {v1,v4,v4,v5,v6}, android/graphics/Bitmap->createBitmap(Landroid/graphics/Bitmap;IIII)Landroid/graphics/Bitmap;
+0038: move-result-object v4
+0039: invoke-static {v4,v2}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+003c: invoke-virtual {v1}, android/graphics/Bitmap->recycle()V
+003f: move-object v1, v4
+0040: new-instance v4, Ljava/io/ByteArrayOutputStream;
+0042: invoke-direct {v4}, java/io/ByteArrayOutputStream-><init>()V
+0045: sget-object v5, android/graphics/Bitmap$CompressFormat->JPEG:Landroid/graphics/Bitmap$CompressFormat;
+0047: invoke-virtual {v1,v5,v7,v4}, android/graphics/Bitmap->compress(Landroid/graphics/Bitmap$CompressFormat;ILjava/io/OutputStream;)Z
+004a: invoke-virtual {v1}, android/graphics/Bitmap->recycle()V
+004d: invoke-virtual {v4}, java/io/ByteArrayOutputStream->toByteArray()[B
+0050: move-result-object v4
+0051: return-object v4
+
+### com/wave/zero/flow/features/screen/ScreenModule->ay()V  [insns=0x56c4e units=91 gap=91 bad=0]
+0000: iget-object v0, v5, com/wave/zero/flow/features/screen/ScreenModule->acgpossk:Landroid/content/Context;
+0002: if-nez v0, ->0005
+0004: goto ->0015
+0005: const-string v1, 'window'
+0007: invoke-virtual {v0,v1}, android/content/Context->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+000a: move-result-object v1
+000b: instance-of v2, v1, Landroid/view/WindowManager;
+000d: if-eqz v2, ->0012
+000f: check-cast v1, Landroid/view/WindowManager;
+0011: goto ->0013
+0012: const/4 v1, #0
+0013: if-nez v1, ->0016
+0015: return-void 
+0016: new-instance v2, Landroid/util/DisplayMetrics;
+0018: invoke-direct {v2}, android/util/DisplayMetrics-><init>()V
+001b: sget v3, android/os/Build$VERSION->SDK_INT:I
+001d: const/16 v4, #30
+001f: if-lt v3, v4, ->0047
+0021: invoke-static {v1}, z/chkr->ajlywc(Landroid/view/WindowManager;)Landroid/view/WindowMetrics;
+0024: move-result-object v1
+0025: invoke-static {v1}, z/chkr->agdkcbl(Landroid/view/WindowMetrics;)Landroid/graphics/Rect;
+0028: move-result-object v1
+0029: const-string v2, 'getBounds(...)'
+002b: invoke-static {v1,v2}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+002e: invoke-virtual {v1}, android/graphics/Rect->width()I
+0031: move-result v2
+0032: iput v2, v5, com/wave/zero/flow/features/screen/ScreenModule->ajlywc:I
+0034: invoke-virtual {v1}, android/graphics/Rect->height()I
+0037: move-result v1
+0038: iput v1, v5, com/wave/zero/flow/features/screen/ScreenModule->ajquo:I
+003a: invoke-virtual {v0}, android/content/Context->getResources()Landroid/content/res/Resources;
+003d: move-result-object v0
+003e: invoke-virtual {v0}, android/content/res/Resources->getDisplayMetrics()Landroid/util/DisplayMetrics;
+0041: move-result-object v0
+0042: iget v0, v0, android/util/DisplayMetrics->densityDpi:I
+0044: iput v0, v5, com/wave/zero/flow/features/screen/ScreenModule->ajtwyktop:I
+0046: return-void 
+0047: invoke-interface {v1}, android/view/WindowManager->getDefaultDisplay()Landroid/view/Display;
+004a: move-result-object v0
+004b: invoke-virtual {v0,v2}, android/view/Display->getRealMetrics(Landroid/util/DisplayMetrics;)V
+004e: iget v0, v2, android/util/DisplayMetrics->widthPixels:I
+0050: iput v0, v5, com/wave/zero/flow/features/screen/ScreenModule->ajlywc:I
+0052: iget v0, v2, android/util/DisplayMetrics->heightPixels:I
+0054: iput v0, v5, com/wave/zero/flow/features/screen/ScreenModule->ajquo:I
+0056: iget v0, v2, android/util/DisplayMetrics->densityDpi:I
+0058: iput v0, v5, com/wave/zero/flow/features/screen/ScreenModule->ajtwyktop:I
+005a: return-void 
+
+### com/wave/zero/flow/features/screen/ScreenModule->ayfrdqeyh()V  [insns=0x56d04 units=24 gap=39 bad=0]
+0000: iget-object v0, v2, com/wave/zero/flow/features/screen/ScreenModule->agdkcbl:Landroid/media/projection/MediaProjection$Callback;
+0002: if-eqz v0, ->000b
+0004: iget-object v1, v2, com/wave/zero/flow/features/screen/ScreenModule->afx:Landroid/media/projection/MediaProjection;
+0006: if-eqz v1, ->000b
+0008: invoke-virtual {v1,v0}, android/media/projection/MediaProjection->unregisterCallback(Landroid/media/projection/MediaProjection$Callback;)V
+000b: iget-object v0, v2, com/wave/zero/flow/features/screen/ScreenModule->afx:Landroid/media/projection/MediaProjection;
+000d: if-eqz v0, ->0012
+000f: invoke-virtual {v0}, android/media/projection/MediaProjection->stop()V
+0012: const/4 v0, #0
+0013: iput-object v0, v2, com/wave/zero/flow/features/screen/ScreenModule->afx:Landroid/media/projection/MediaProjection;
+0015: iput-object v0, v2, com/wave/zero/flow/features/screen/ScreenModule->agdkcbl:Landroid/media/projection/MediaProjection$Callback;
+0017: return-void 
+
+### com/wave/zero/flow/features/screen/ScreenModule->bd(Lorg/json/JSONObject;Lz/Wl;)V  [insns=0x56d52 units=185 gap=185 bad=0]
+0000: iget-object v0, v11, com/wave/zero/flow/features/screen/ScreenModule->aklt:Ljava/util/concurrent/atomic/AtomicBoolean;
+0002: invoke-virtual {v0}, java/util/concurrent/atomic/AtomicBoolean->get()Z
+0005: move-result v0
+0006: if-eqz v0, ->000b
+0008: invoke-direct {v11}, com/wave/zero/flow/features/screen/ScreenModule->bfg()V
+000b: invoke-direct {v11,v12}, com/wave/zero/flow/features/screen/ScreenModule->apnge(Lorg/json/JSONObject;)V
+000e: invoke-direct {v11}, com/wave/zero/flow/features/screen/ScreenModule->ap()Landroid/media/projection/MediaProjection;
+0011: move-result-object v1
+0012: if-nez v1, ->0035
+0014: sget-object v12, z/Hb->aatfw:Lz/Hb;
+0016: const-string v0, '截屏投屏'
+0018: const-string v1, '投屏失败: 没有投屏权限'
+001a: invoke-virtual {v12,v0,v1}, z/Hb->afsjusblk(Ljava/lang/String;Ljava/lang/String;)I
+001d: new-instance v12, Lorg/json/JSONObject;
+001f: invoke-direct {v12}, org/json/JSONObject-><init>()V
+0022: const-string v0, 'error'
+0024: const-string v1, 'MediaProjection unavailable — call setMediaProjectionIntent first'
+0026: invoke-virtual {v12,v0,v1}, org/json/JSONObject->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+0029: move-result-object v12
+002a: const-string v0, 'put(...)'
+002c: invoke-static {v12,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+002f: const-string v0, 'screen_error'
+0031: invoke-interface {v13,v0,v12}, z/Wl->adwzbugqk(Ljava/lang/String;Lorg/json/JSONObject;)V
+0034: return-void 
+0035: iget v12, v11, com/wave/zero/flow/features/screen/ScreenModule->ajlywc:I
+0037: int-to-float v12, v12
+0038: iget v0, v11, com/wave/zero/flow/features/screen/ScreenModule->avhryddcoh:F
+003a: mul-float/2addr v12, v0
+003b: float-to-int v12, v12
+003c: rem-int/lit8 v0, v12, #2
+003e: const/4 v10, #1
+003f: if-ne v0, v10, ->0043
+0041: add-int/lit8 v12, v12, #1
+0043: move v3, v12
+0044: iget v12, v11, com/wave/zero/flow/features/screen/ScreenModule->ajquo:I
+0046: int-to-float v12, v12
+0047: iget v0, v11, com/wave/zero/flow/features/screen/ScreenModule->avhryddcoh:F
+0049: mul-float/2addr v12, v0
+004a: float-to-int v12, v12
+004b: rem-int/lit8 v0, v12, #2
+004d: if-ne v0, v10, ->0051
+004f: add-int/lit8 v12, v12, #1
+0051: move v4, v12
+0052: const/4 v12, #4
+0053: invoke-static {v3,v4,v10,v12}, android/media/ImageReader->newInstance(IIII)Landroid/media/ImageReader;
+0056: move-result-object v12
+0057: iput-object v12, v11, com/wave/zero/flow/features/screen/ScreenModule->ahf:Landroid/media/ImageReader;
+0059: iget v5, v11, com/wave/zero/flow/features/screen/ScreenModule->ajtwyktop:I
+005b: invoke-static {v12}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;)V
+005e: invoke-virtual {v12}, android/media/ImageReader->getSurface()Landroid/view/Surface;
+0061: move-result-object v7
+0062: const/4 v8, #0
+0063: iget-object v9, v11, com/wave/zero/flow/features/screen/ScreenModule->ajdxikfuw:Landroid/os/Handler;
+0065: const-string v2, 'ScreenModule-Stream'
+0067: const/16 v6, #16
+0069: invoke-virtual/range {v1..v9}, android/media/projection/MediaProjection->createVirtualDisplay(Ljava/lang/String;IIIILandroid/view/Surface;Landroid/hardware/display/VirtualDisplay$Callback;Landroid/os/Handler;)Landroid/hardware/display/VirtualDisplay;
+006c: move-result-object v12
+006d: iput-object v12, v11, com/wave/zero/flow/features/screen/ScreenModule->ahdpsbxig:Landroid/hardware/display/VirtualDisplay;
+006f: iget-object v12, v11, com/wave/zero/flow/features/screen/ScreenModule->aklt:Ljava/util/concurrent/atomic/AtomicBoolean;
+0071: invoke-virtual {v12,v10}, java/util/concurrent/atomic/AtomicBoolean->set(Z)V
+0074: iput-object v13, v11, com/wave/zero/flow/features/screen/ScreenModule->ap:Lz/Wl;
+0076: iget-object v12, v11, com/wave/zero/flow/features/screen/ScreenModule->apnge:Ljava/util/concurrent/atomic/AtomicLong;
+0078: const-wide/16 v0, #0
+007a: invoke-virtual {v12,v0,v1}, java/util/concurrent/atomic/AtomicLong->set(J)V
+007d: iget-object v12, v11, com/wave/zero/flow/features/screen/ScreenModule->ahf:Landroid/media/ImageReader;
+007f: invoke-static {v12}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;)V
+0082: new-instance v0, Lz/vo;
+0084: invoke-direct {v0,v11,v3,v4}, z/vo-><init>(Lcom/wave/zero/flow/features/screen/ScreenModule;II)V
+0087: iget-object v1, v11, com/wave/zero/flow/features/screen/ScreenModule->ajdxikfuw:Landroid/os/Handler;
+0089: invoke-virtual {v12,v0,v1}, android/media/ImageReader->setOnImageAvailableListener(Landroid/media/ImageReader$OnImageAvailableListener;Landroid/os/Handler;)V
+008c: new-instance v12, Lorg/json/JSONObject;
+008e: invoke-direct {v12}, org/json/JSONObject-><init>()V
+0091: const-string v0, 'width'
+0093: invoke-virtual {v12,v0,v3}, org/json/JSONObject->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+0096: const-string v0, 'height'
+0098: invoke-virtual {v12,v0,v4}, org/json/JSONObject->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+009b: const-string v0, 'fps'
+009d: iget v1, v11, com/wave/zero/flow/features/screen/ScreenModule->atann:I
+009f: invoke-virtual {v12,v0,v1}, org/json/JSONObject->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+00a2: const-string v0, 'quality'
+00a4: iget v1, v11, com/wave/zero/flow/features/screen/ScreenModule->aqgh:I
+00a6: invoke-virtual {v12,v0,v1}, org/json/JSONObject->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+00a9: iget v0, v11, com/wave/zero/flow/features/screen/ScreenModule->avhryddcoh:F
+00ab: float-to-double v0, v0
+00ac: const-string v2, 'scale'
+00ae: invoke-virtual {v12,v2,v0,v1}, org/json/JSONObject->put(Ljava/lang/String;D)Lorg/json/JSONObject;
+00b1: sget-object v0, kotlin/Unit->INSTANCE:Lkotlin/Unit;
+00b3: const-string v0, 'screen_stream_started'
+00b5: invoke-interface {v13,v0,v12}, z/Wl->adwzbugqk(Ljava/lang/String;Lorg/json/JSONObject;)V
+00b8: return-void 
+
+### com/wave/zero/flow/features/screen/ScreenModule->destroy()V  [insns=0x56ec4 units=27 gap=27 bad=0]
+0000: invoke-direct {v3}, com/wave/zero/flow/features/screen/ScreenModule->bfg()V
+0003: invoke-direct {v3}, com/wave/zero/flow/features/screen/ScreenModule->ayfrdqeyh()V
+0006: iget-object v0, v3, com/wave/zero/flow/features/screen/ScreenModule->adwzbugqk:Lkotlinx/coroutines/CoroutineScope;
+0008: const/4 v1, #1
+0009: const/4 v2, #0
+000a: invoke-static {v0,v2,v1,v2}, kotlinx/coroutines/CoroutineScopeKt->cancel$default(Lkotlinx/coroutines/CoroutineScope;Ljava/util/concurrent/CancellationException;ILjava/lang/Object;)V
+000d: iget-object v0, v3, com/wave/zero/flow/features/screen/ScreenModule->aitdjevuve:Landroid/os/HandlerThread;
+000f: if-eqz v0, ->0014
+0011: invoke-virtual {v0}, android/os/HandlerThread->quitSafely()Z
+0014: iput-object v2, v3, com/wave/zero/flow/features/screen/ScreenModule->aitdjevuve:Landroid/os/HandlerThread;
+0016: iput-object v2, v3, com/wave/zero/flow/features/screen/ScreenModule->ajdxikfuw:Landroid/os/Handler;
+0018: iput-object v2, v3, com/wave/zero/flow/features/screen/ScreenModule->acgpossk:Landroid/content/Context;
+001a: return-void 
+
+### com/wave/zero/flow/features/screen/ScreenModule->atann(Landroid/media/ImageReader;IIILkotlin/coroutines/Continuation;)Ljava/lang/Object;  [insns=0x56efa units=72 gap=72 bad=0]
+0000: move-object/from16 v0, v16
+0002: new-instance v8, Lkotlinx/coroutines/CancellableContinuationImpl;
+0004: invoke-static/range {v20..v20}, kotlin/coroutines/intrinsics/IntrinsicsKt->intercepted(Lkotlin/coroutines/Continuation;)Lkotlin/coroutines/Continuation;
+0007: move-result-object v1
+0008: const/4 v2, #1
+0009: invoke-direct {v8,v1,v2}, kotlinx/coroutines/CancellableContinuationImpl-><init>(Lkotlin/coroutines/Continuation;I)V
+000c: invoke-virtual {v8}, kotlinx/coroutines/CancellableContinuationImpl->initCancellability()V
+000f: new-instance v2, Ljava/util/concurrent/atomic/AtomicBoolean;
+0011: const/4 v1, #0
+0012: invoke-direct {v2,v1}, java/util/concurrent/atomic/AtomicBoolean-><init>(Z)V
+0015: invoke-static {v15}, com/wave/zero/flow/features/screen/ScreenModule->ajlywc(Lcom/wave/zero/flow/features/screen/ScreenModule;)Lkotlinx/coroutines/CoroutineScope;
+0018: move-result-object v9
+0019: new-instance v12, Lcom/wave/zero/flow/features/screen/ScreenModule$abwuff;
+001b: const/4 v1, #0
+001c: invoke-direct {v12,v2,v0,v8,v1}, com/wave/zero/flow/features/screen/ScreenModule$abwuff-><init>(Ljava/util/concurrent/atomic/AtomicBoolean;Landroid/media/ImageReader;Lkotlinx/coroutines/CancellableContinuation;Lkotlin/coroutines/Continuation;)V
+001f: const/4 v13, #3
+0020: const/4 v14, #0
+0021: const/4 v10, #0
+0022: const/4 v11, #0
+0023: invoke-static/range {v9..v14}, kotlinx/coroutines/BuildersKt->launch$default(Lkotlinx/coroutines/CoroutineScope;Lkotlin/coroutines/CoroutineContext;Lkotlinx/coroutines/CoroutineStart;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lkotlinx/coroutines/Job;
+0026: move-result-object v3
+0027: new-instance v1, Lcom/wave/zero/flow/features/screen/ScreenModule$awaitSingleFrame$2$1;
+0029: move-object v4, v15
+002a: move/from16 v5, v17
+002c: move/from16 v6, v18
+002e: move/from16 v7, v19
+0030: invoke-direct/range {v1..v8}, com/wave/zero/flow/features/screen/ScreenModule$awaitSingleFrame$2$1-><init>(Ljava/util/concurrent/atomic/AtomicBoolean;Lkotlinx/coroutines/Job;Lcom/wave/zero/flow/features/screen/ScreenModule;IIILkotlinx/coroutines/CancellableContinuation;)V
+0033: invoke-static {v15}, com/wave/zero/flow/features/screen/ScreenModule->ahf(Lcom/wave/zero/flow/features/screen/ScreenModule;)Landroid/os/Handler;
+0036: move-result-object v2
+0037: invoke-virtual {v0,v1,v2}, android/media/ImageReader->setOnImageAvailableListener(Landroid/media/ImageReader$OnImageAvailableListener;Landroid/os/Handler;)V
+003a: invoke-virtual {v8}, kotlinx/coroutines/CancellableContinuationImpl->getResult()Ljava/lang/Object;
+003d: move-result-object v0
+003e: invoke-static {}, kotlin/coroutines/intrinsics/IntrinsicsKt->getCOROUTINE_SUSPENDED()Ljava/lang/Object;
+0041: move-result-object v1
+0042: if-ne v0, v1, ->0047
+0044: invoke-static/range {v20..v20}, kotlin/coroutines/jvm/internal/DebugProbesKt->probeCoroutineSuspended(Lkotlin/coroutines/Continuation;)V
+0047: return-object v0
+
+### com/wave/zero/flow/features/screen/ScreenModule->ayvgesiiaw(Lorg/json/JSONObject;Lz/Wl;)V  [insns=0x56f8a units=142 gap=142 bad=0]
+0000: const-string v0, 'action'
+0002: const-string v1, ''
+0004: invoke-virtual {v4,v0,v1}, org/json/JSONObject->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+0007: move-result-object v0
+0008: if-eqz v0, ->0053
+000a: invoke-virtual {v0}, java/lang/String->hashCode()I
+000d: move-result v1
+000e: sparse-switch v1, ->0078
+0011: goto ->0053
+0012: const-string v4, 'stream_stop'
+0014: invoke-virtual {v0,v4}, java/lang/String->equals(Ljava/lang/Object;)Z
+0017: move-result v4
+0018: if-nez v4, ->001b
+001a: goto ->0053
+001b: invoke-direct {v3,v5}, com/wave/zero/flow/features/screen/ScreenModule->bfbyn(Lz/Wl;)V
+001e: return-void 
+001f: const-string v1, 'set_quality'
+0021: invoke-virtual {v0,v1}, java/lang/String->equals(Ljava/lang/Object;)Z
+0024: move-result v1
+0025: if-nez v1, ->0028
+0027: goto ->0053
+0028: invoke-direct {v3,v4,v5}, com/wave/zero/flow/features/screen/ScreenModule->aqgh(Lorg/json/JSONObject;Lz/Wl;)V
+002b: return-void 
+002c: const-string v1, 'capture'
+002e: invoke-virtual {v0,v1}, java/lang/String->equals(Ljava/lang/Object;)Z
+0031: move-result v1
+0032: if-nez v1, ->0035
+0034: goto ->0053
+0035: invoke-direct {v3,v4,v5}, com/wave/zero/flow/features/screen/ScreenModule->avhryddcoh(Lorg/json/JSONObject;Lz/Wl;)V
+0038: return-void 
+0039: const-string v4, 'info'
+003b: invoke-virtual {v0,v4}, java/lang/String->equals(Ljava/lang/Object;)Z
+003e: move-result v4
+003f: if-nez v4, ->0042
+0041: goto ->0053
+0042: invoke-direct {v3,v5}, com/wave/zero/flow/features/screen/ScreenModule->bbsaicu(Lz/Wl;)V
+0045: return-void 
+0046: const-string v1, 'stream_start'
+0048: invoke-virtual {v0,v1}, java/lang/String->equals(Ljava/lang/Object;)Z
+004b: move-result v1
+004c: if-nez v1, ->004f
+004e: goto ->0053
+004f: invoke-direct {v3,v4,v5}, com/wave/zero/flow/features/screen/ScreenModule->bd(Lorg/json/JSONObject;Lz/Wl;)V
+0052: return-void 
+0053: new-instance v4, Lorg/json/JSONObject;
+0055: invoke-direct {v4}, org/json/JSONObject-><init>()V
+0058: new-instance v1, Ljava/lang/StringBuilder;
+005a: const-string v2, 'Unknown action: '
+005c: invoke-direct {v1,v2}, java/lang/StringBuilder-><init>(Ljava/lang/String;)V
+005f: invoke-virtual {v1,v0}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0062: invoke-virtual {v1}, java/lang/StringBuilder->toString()Ljava/lang/String;
+0065: move-result-object v0
+0066: const-string v1, 'error'
+0068: invoke-virtual {v4,v1,v0}, org/json/JSONObject->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+006b: move-result-object v4
+006c: const-string v0, 'put(...)'
+006e: invoke-static {v4,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0071: const-string v0, 'screen_error'
+0073: invoke-interface {v5,v0,v4}, z/Wl->adwzbugqk(Ljava/lang/String;Lorg/json/JSONObject;)V
+0076: return-void 
+0077: nop 
+0078: .payload type=2 len=22
+
+### com/wave/zero/flow/features/screen/ScreenModule->bcllp(ILandroid/content/Intent;)V  [insns=0x570a6 units=10 gap=10 bad=0]
+0000: const-string v0, 'data'
+0002: invoke-static {v3,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: iput v2, v1, com/wave/zero/flow/features/screen/ScreenModule->afiwz:I
+0007: iput-object v3, v1, com/wave/zero/flow/features/screen/ScreenModule->afsjusblk:Landroid/content/Intent;
+0009: return-void 
+
+### com/wave/zero/flow/features/screen/ScreenModule->bfg()V  [insns=0x570ba units=45 gap=45 bad=0]
+0000: iget-object v0, v3, com/wave/zero/flow/features/screen/ScreenModule->aklt:Ljava/util/concurrent/atomic/AtomicBoolean;
+0002: const/4 v1, #0
+0003: invoke-virtual {v0,v1}, java/util/concurrent/atomic/AtomicBoolean->set(Z)V
+0006: iget-object v0, v3, com/wave/zero/flow/features/screen/ScreenModule->anhzavru:Lkotlinx/coroutines/Job;
+0008: const/4 v1, #0
+0009: if-eqz v0, ->000f
+000b: const/4 v2, #1
+000c: invoke-static {v0,v1,v2,v1}, kotlinx/coroutines/Job$DefaultImpls->cancel$default(Lkotlinx/coroutines/Job;Ljava/util/concurrent/CancellationException;ILjava/lang/Object;)V
+000f: iput-object v1, v3, com/wave/zero/flow/features/screen/ScreenModule->anhzavru:Lkotlinx/coroutines/Job;
+0011: iput-object v1, v3, com/wave/zero/flow/features/screen/ScreenModule->ap:Lz/Wl;
+0013: iget-object v0, v3, com/wave/zero/flow/features/screen/ScreenModule->ahf:Landroid/media/ImageReader;
+0015: if-eqz v0, ->001a
+0017: invoke-virtual {v0,v1,v1}, android/media/ImageReader->setOnImageAvailableListener(Landroid/media/ImageReader$OnImageAvailableListener;Landroid/os/Handler;)V
+001a: iget-object v0, v3, com/wave/zero/flow/features/screen/ScreenModule->ahdpsbxig:Landroid/hardware/display/VirtualDisplay;
+001c: if-eqz v0, ->0021
+001e: invoke-virtual {v0}, android/hardware/display/VirtualDisplay->release()V
+0021: iput-object v1, v3, com/wave/zero/flow/features/screen/ScreenModule->ahdpsbxig:Landroid/hardware/display/VirtualDisplay;
+0023: iget-object v0, v3, com/wave/zero/flow/features/screen/ScreenModule->ahf:Landroid/media/ImageReader;
+0025: if-eqz v0, ->002a
+0027: invoke-virtual {v0}, android/media/ImageReader->close()V
+002a: iput-object v1, v3, com/wave/zero/flow/features/screen/ScreenModule->ahf:Landroid/media/ImageReader;
+002c: return-void 
+
+### com/wave/zero/flow/features/screen/ScreenModule->aatfw()Ljava/util/Set;  [insns=0x57114 units=3 gap=3 bad=0]
+0000: iget-object v0, v1, com/wave/zero/flow/features/screen/ScreenModule->abwuff:Ljava/util/Set;
+0002: return-object v0
+

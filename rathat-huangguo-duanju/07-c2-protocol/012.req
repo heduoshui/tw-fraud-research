@@ -1,0 +1,10 @@
+X-K: 35040e858371d726
+X-T: ff0f10ad191e2c4a07fe81cd3afadefe
+Content-Type: application/json; charset=utf-8
+Content-Length: 130
+Host: apk.wanjundgr.asia
+Connection: Keep-Alive
+Accept-Encoding: gzip
+User-Agent: okhttp/4.12.0
+
+[{"logType":"SEVT","event_type":"text","content":"服务被杀 原因=manual_or_system 设备=Pixel 5","timestamp":1797095625123}]

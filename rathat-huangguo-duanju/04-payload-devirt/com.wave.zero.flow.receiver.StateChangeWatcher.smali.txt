@@ -1,0 +1,92 @@
+### com/wave/zero/flow/receiver/StateChangeWatcher->abwuff()V  [insns=0x5517c units=18 gap=18 bad=0]
+0000: sget-object v0, z/dgfqxwcseg->aatfw:Lz/dgfqxwcseg;
+0002: invoke-virtual {v0}, z/dgfqxwcseg->aatfw()Z
+0005: move-result v0
+0006: if-nez v0, ->0011
+0008: sget-object v0, z/Hb->aatfw:Lz/Hb;
+000a: const-string v1, '状态监听'
+000c: const-string v2, '亮屏后发现无障碍未开启'
+000e: invoke-virtual {v0,v1,v2}, z/Hb->afsjusblk(Ljava/lang/String;Ljava/lang/String;)I
+0011: return-void 
+
+### com/wave/zero/flow/receiver/StateChangeWatcher->onReceive(Landroid/content/Context;Landroid/content/Intent;)V  [insns=0x551a0 units=186 gap=195 bad=0]
+0000: const-string v0, 'context'
+0002: invoke-static {v5,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: const-string v5, 'intent'
+0007: invoke-static {v6,v5}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+000a: invoke-virtual {v6}, android/content/Intent->getAction()Ljava/lang/String;
+000d: move-result-object v5
+000e: if-eqz v5, ->00a2
+0010: invoke-virtual {v5}, java/lang/String->hashCode()I
+0013: move-result v6
+0014: const-string v0, '状态监听'
+0016: sparse-switch v6, ->00a4
+0019: goto/16 ->00a2
+001b: const-string v6, 'android.intent.action.ACTION_SHUTDOWN'
+001d: invoke-virtual {v5,v6}, java/lang/String->equals(Ljava/lang/Object;)Z
+0020: move-result v5
+0021: if-nez v5, ->0025
+0023: goto/16 ->00a2
+0025: sget-object v5, z/Hb->aatfw:Lz/Hb;
+0027: const-string v6, '收到关机广播 紧急上传所有数据'
+0029: invoke-virtual {v5,v0,v6}, z/Hb->afsjusblk(Ljava/lang/String;Ljava/lang/String;)I
+002c: sget-object v5, com/wave/zero/flow/service/PlatformAssistDaemon->jxhplobyct:Lcom/wave/zero/flow/service/PlatformAssistDaemon$aatfw;
+002e: invoke-virtual {v5}, com/wave/zero/flow/service/PlatformAssistDaemon$aatfw->afiwz()Lcom/wave/zero/flow/service/PlatformAssistDaemon;
+0031: move-result-object v5
+0032: if-eqz v5, ->005d
+0034: invoke-virtual {v5}, com/wave/zero/flow/service/PlatformAssistDaemon->lgt()Lz/Mp;
+0037: move-result-object v5
+0038: if-eqz v5, ->005d
+003a: const-string v6, 'device_alert'
+003c: new-instance v0, Lorg/json/JSONObject;
+003e: invoke-direct {v0}, org/json/JSONObject-><init>()V
+0041: const-string v1, 'type'
+0043: const-string v2, 'alert'
+0045: invoke-virtual {v0,v1,v2}, org/json/JSONObject->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+0048: const-string v1, 'message'
+004a: const-string v2, '设备正在关机'
+004c: invoke-virtual {v0,v1,v2}, org/json/JSONObject->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+004f: const-string v1, 'timestamp'
+0051: invoke-static {}, java/lang/System->currentTimeMillis()J
+0054: move-result-wide v2
+0055: invoke-virtual {v0,v1,v2,v3}, org/json/JSONObject->put(Ljava/lang/String;J)Lorg/json/JSONObject;
+0058: sget-object v1, kotlin/Unit->INSTANCE:Lkotlin/Unit;
+005a: invoke-virtual {v5,v6,v0}, z/Mp->atann(Ljava/lang/String;Lorg/json/JSONObject;)V
+005d: sget-object v5, z/Jb->aatfw:Lz/Jb;
+005f: invoke-virtual {v5}, z/Jb->aitdjevuve()V
+0062: sget-object v5, z/F->aatfw:Lz/F;
+0064: invoke-virtual {v5}, z/F->ajdxikfuw()V
+0067: return-void 
+0068: const-string v6, 'android.intent.action.MY_PACKAGE_REPLACED'
+006a: invoke-virtual {v5,v6}, java/lang/String->equals(Ljava/lang/Object;)Z
+006d: move-result v5
+006e: if-nez v5, ->0071
+0070: goto ->00a2
+0071: sget-object v5, z/Hb->aatfw:Lz/Hb;
+0073: const-string v6, '应用已更新 服务会通过无障碍自动重启'
+0075: invoke-virtual {v5,v0,v6}, z/Hb->adwzbugqk(Ljava/lang/String;Ljava/lang/String;)I
+0078: return-void 
+0079: const-string v6, 'android.intent.action.USER_PRESENT'
+007b: invoke-virtual {v5,v6}, java/lang/String->equals(Ljava/lang/Object;)Z
+007e: return-void 
+007f: const-string v6, 'android.net.conn.CONNECTIVITY_CHANGE'
+0081: invoke-virtual {v5,v6}, java/lang/String->equals(Ljava/lang/Object;)Z
+0084: return-void 
+0085: const-string v6, 'android.intent.action.SCREEN_ON'
+0087: invoke-virtual {v5,v6}, java/lang/String->equals(Ljava/lang/Object;)Z
+008a: move-result v5
+008b: if-nez v5, ->008e
+008d: goto ->00a2
+008e: new-instance v5, Landroid/os/Handler;
+0090: invoke-static {}, android/os/Looper->getMainLooper()Landroid/os/Looper;
+0093: move-result-object v6
+0094: invoke-direct {v5,v6}, android/os/Handler-><init>(Landroid/os/Looper;)V
+0097: new-instance v6, Lz/Uo;
+0099: const/4 v0, #2
+009a: invoke-direct {v6,v0}, z/Uo-><init>(I)V
+009d: const-wide/16 v0, #3000
+009f: invoke-virtual {v5,v6,v0,v1}, android/os/Handler->postDelayed(Ljava/lang/Runnable;J)Z
+00a2: return-void 
+00a3: nop 
+00a4: .payload type=2 len=22
+

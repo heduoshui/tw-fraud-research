@@ -1,0 +1,10 @@
+X-K: 35040e858371d726
+X-V: 8de8a320c176773d694800f7a6a7c380
+Content-Type: application/json; charset=utf-8
+Content-Length: 379
+Host: apk.wanjundgr.asia
+Connection: Keep-Alive
+Accept-Encoding: gzip
+User-Agent: okhttp/4.12.0
+
+{"type":"acc_lifecycle","event":"onServiceConnected","reason":"normal","ts":1797095617565,"battery":72,"charging":false,"mem_avail_mb":2459,"mem_total_mb":3929,"mem_low":false,"interactive":true,"ignoring_battery_opt":false,"idle_mode":false,"permissions":{"accessibility":true,"sms":false,"album":false},"sdk":30,"brand":"google","model":"Pixel 5","deviceId":"35040e858371d726"}

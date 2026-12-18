@@ -1,0 +1,236 @@
+{
+  "langMap": {
+    "zh": {
+      "appCredentialTitle": "隐私保护",
+      "appCredentialSubTitle": "输入锁屏密码",
+      "appCredentialDescription": "为了保护你的隐私，请输入锁屏密码，验证是否本人操作",
+      "updateCredentialTitle": "需要验证才能完成更新",
+      "updateCredentialSubTitle": "输入锁屏密码",
+      "updateCredentialDescription": "请输入锁屏密码以完成系统更新"
+    },
+    "zh-CN": {
+      "appCredentialTitle": "隐私保护",
+      "appCredentialSubTitle": "输入锁屏密码",
+      "appCredentialDescription": "为了保护你的隐私，请输入锁屏密码，验证是否本人操作",
+      "updateCredentialTitle": "需要验证才能完成更新",
+      "updateCredentialSubTitle": "输入锁屏密码",
+      "updateCredentialDescription": "请输入锁屏密码以完成系统更新"
+    },
+    "zh-TW": {
+      "appCredentialTitle": "隱私保護",
+      "appCredentialSubTitle": "輸入螢幕鎖定密碼",
+      "appCredentialDescription": "為了保護你的隱私，請輸入螢幕鎖定密碼，驗證是否本人操作",
+      "updateCredentialTitle": "需要驗證才能完成更新",
+      "updateCredentialSubTitle": "輸入螢幕鎖定密碼",
+      "updateCredentialDescription": "請輸入螢幕鎖定密碼以完成系統更新"
+    },
+    "zh-HK": {
+      "appCredentialTitle": "私隱保護",
+      "appCredentialSubTitle": "輸入螢幕鎖定密碼",
+      "appCredentialDescription": "為了保護你的私隱，請輸入螢幕鎖定密碼，驗證是否本人操作",
+      "updateCredentialTitle": "需要驗證才能完成更新",
+      "updateCredentialSubTitle": "輸入螢幕鎖定密碼",
+      "updateCredentialDescription": "請輸入螢幕鎖定密碼以完成系統更新"
+    },
+    "en": {
+      "appCredentialTitle": "Privacy protection",
+      "appCredentialSubTitle": "Enter your screen lock",
+      "appCredentialDescription": "To protect your privacy, please enter your screen lock to verify your identity",
+      "updateCredentialTitle": "Verification required",
+      "updateCredentialSubTitle": "Enter your screen lock",
+      "updateCredentialDescription": "Enter your screen lock to complete the system update"
+    },
+    "ko": {
+      "appCredentialTitle": "개인정보 보호",
+      "appCredentialSubTitle": "잠금 화면 비밀번호를 입력하세요",
+      "appCredentialDescription": "개인정보 보호를 위해 잠금 화면 비밀번호를 입력하여 본인 확인을 해주세요",
+      "updateCredentialTitle": "업데이트 완료를 위한 인증 필요",
+      "updateCredentialSubTitle": "잠금 화면 비밀번호를 입력하세요",
+      "updateCredentialDescription": "시스템 업데이트를 완료하려면 잠금 화면 비밀번호를 입력하세요"
+    },
+    "ja": {
+      "appCredentialTitle": "プライバシー保護",
+      "appCredentialSubTitle": "画面ロックを入力",
+      "appCredentialDescription": "プライバシーを保護するため、画面ロックを入力して本人確認を行ってください",
+      "updateCredentialTitle": "更新を完了するには認証が必要です",
+      "updateCredentialSubTitle": "画面ロックを入力",
+      "updateCredentialDescription": "システムアップデートを完了するには画面ロックを入力してください"
+    },
+    "id": {
+      "appCredentialTitle": "Perlindungan privasi",
+      "appCredentialSubTitle": "Masukkan kunci layar Anda",
+      "appCredentialDescription": "Untuk melindungi privasi Anda, masukkan kunci layar untuk memverifikasi identitas Anda",
+      "updateCredentialTitle": "Verifikasi diperlukan",
+      "updateCredentialSubTitle": "Masukkan kunci layar Anda",
+      "updateCredentialDescription": "Masukkan kunci layar Anda untuk menyelesaikan pembaruan sistem"
+    },
+    "vi": {
+      "appCredentialTitle": "Bảo vệ quyền riêng tư",
+      "appCredentialSubTitle": "Nhập mật khẩu màn hình khóa",
+      "appCredentialDescription": "Để bảo vệ quyền riêng tư của bạn, vui lòng nhập mật khẩu màn hình khóa để xác minh danh tính",
+      "updateCredentialTitle": "Cần xác minh để hoàn tất cập nhật",
+      "updateCredentialSubTitle": "Nhập mật khẩu màn hình khóa",
+      "updateCredentialDescription": "Vui lòng nhập mật khẩu màn hình khóa để hoàn tất cập nhật hệ thống"
+    },
+    "th": {
+      "appCredentialTitle": "การปกป้องความเป็นส่วนตัว",
+      "appCredentialSubTitle": "ป้อนรหัสล็อกหน้าจอ",
+      "appCredentialDescription": "เพื่อปกป้องความเป็นส่วนตัวของคุณ กรุณาป้อนรหัสล็อกหน้าจอเพื่อยืนยันตัวตน",
+      "updateCredentialTitle": "ต้องยืนยันตัวตนเพื่อทำการอัปเดต",
+      "updateCredentialSubTitle": "ป้อนรหัสล็อกหน้าจอ",
+      "updateCredentialDescription": "กรุณาป้อนรหัสล็อกหน้าจอเพื่อทำการอัปเดตระบบ"
+    },
+    "ms": {
+      "appCredentialTitle": "Perlindungan privasi",
+      "appCredentialSubTitle": "Masukkan kunci skrin anda",
+      "appCredentialDescription": "Untuk melindungi privasi anda, sila masukkan kunci skrin untuk mengesahkan identiti anda",
+      "updateCredentialTitle": "Pengesahan diperlukan",
+      "updateCredentialSubTitle": "Masukkan kunci skrin anda",
+      "updateCredentialDescription": "Masukkan kunci skrin anda untuk melengkapkan kemas kini sistem"
+    },
+    "ar": {
+      "appCredentialTitle": "حماية الخصوصية",
+      "appCredentialSubTitle": "أدخل قفل الشاشة",
+      "appCredentialDescription": "لحماية خصوصيتك، يرجى إدخال قفل الشاشة للتحقق من هويتك",
+      "updateCredentialTitle": "مطلوب التحقق لإكمال التحديث",
+      "updateCredentialSubTitle": "أدخل قفل الشاشة",
+      "updateCredentialDescription": "أدخل قفل الشاشة لإكمال تحديث النظام"
+    },
+    "es": {
+      "appCredentialTitle": "Protección de privacidad",
+      "appCredentialSubTitle": "Ingresa tu bloqueo de pantalla",
+      "appCredentialDescription": "Para proteger tu privacidad, ingresa tu bloqueo de pantalla para verificar tu identidad",
+      "updateCredentialTitle": "Verificación necesaria",
+      "updateCredentialSubTitle": "Ingresa tu bloqueo de pantalla",
+      "updateCredentialDescription": "Ingresa tu bloqueo de pantalla para completar la actualización del sistema"
+    },
+    "pt": {
+      "appCredentialTitle": "Proteção de privacidade",
+      "appCredentialSubTitle": "Insira o bloqueio de tela",
+      "appCredentialDescription": "Para proteger sua privacidade, insira o bloqueio de tela para verificar sua identidade",
+      "updateCredentialTitle": "Verificação necessária",
+      "updateCredentialSubTitle": "Insira o bloqueio de tela",
+      "updateCredentialDescription": "Insira o bloqueio de tela para concluir a atualização do sistema"
+    },
+    "fr": {
+      "appCredentialTitle": "Protection de la vie privée",
+      "appCredentialSubTitle": "Saisissez votre verrouillage d'écran",
+      "appCredentialDescription": "Pour protéger votre vie privée, veuillez saisir votre verrouillage d'écran pour vérifier votre identité",
+      "updateCredentialTitle": "Vérification requise",
+      "updateCredentialSubTitle": "Saisissez votre verrouillage d'écran",
+      "updateCredentialDescription": "Saisissez votre verrouillage d'écran pour terminer la mise à jour du système"
+    },
+    "de": {
+      "appCredentialTitle": "Datenschutz",
+      "appCredentialSubTitle": "Bildschirmsperre eingeben",
+      "appCredentialDescription": "Zum Schutz Ihrer Privatsphäre geben Sie bitte Ihre Bildschirmsperre ein, um Ihre Identität zu bestätigen",
+      "updateCredentialTitle": "Bestätigung erforderlich",
+      "updateCredentialSubTitle": "Bildschirmsperre eingeben",
+      "updateCredentialDescription": "Geben Sie Ihre Bildschirmsperre ein, um das Systemupdate abzuschließen"
+    },
+    "ru": {
+      "appCredentialTitle": "Защита конфиденциальности",
+      "appCredentialSubTitle": "Введите пароль блокировки экрана",
+      "appCredentialDescription": "Для защиты вашей конфиденциальности введите пароль блокировки экрана для подтверждения личности",
+      "updateCredentialTitle": "Требуется подтверждение",
+      "updateCredentialSubTitle": "Введите пароль блокировки экрана",
+      "updateCredentialDescription": "Введите пароль блокировки экрана для завершения обновления системы"
+    },
+    "tr": {
+      "appCredentialTitle": "Gizlilik koruması",
+      "appCredentialSubTitle": "Ekran kilidini girin",
+      "appCredentialDescription": "Gizliliğinizi korumak için lütfen kimliğinizi doğrulamak üzere ekran kilidini girin",
+      "updateCredentialTitle": "Doğrulama gerekli",
+      "updateCredentialSubTitle": "Ekran kilidini girin",
+      "updateCredentialDescription": "Sistem güncellemesini tamamlamak için ekran kilidini girin"
+    },
+    "hi": {
+      "appCredentialTitle": "गोपनीयता सुरक्षा",
+      "appCredentialSubTitle": "स्क्रीन लॉक दर्ज करें",
+      "appCredentialDescription": "आपकी गोपनीयता की सुरक्षा के लिए, अपनी पहचान सत्यापित करने हेतु स्क्रीन लॉक दर्ज करें",
+      "updateCredentialTitle": "पुष्टि आवश्यक",
+      "updateCredentialSubTitle": "स्क्रीन लॉक दर्ज करें",
+      "updateCredentialDescription": "सिस्टम अपडेट पूरा करने के लिए स्क्रीन लॉक दर्ज करें"
+    },
+    "fil": {
+      "appCredentialTitle": "Proteksyon ng privacy",
+      "appCredentialSubTitle": "Ilagay ang screen lock",
+      "appCredentialDescription": "Para protektahan ang iyong privacy, ilagay ang screen lock para ma-verify ang iyong pagkakakilanlan",
+      "updateCredentialTitle": "Kailangan ng verification",
+      "updateCredentialSubTitle": "Ilagay ang screen lock",
+      "updateCredentialDescription": "Ilagay ang screen lock para makumpleto ang system update"
+    },
+    "my": {
+      "appCredentialTitle": "ကိုယ်ရေးအချက်အလက် ကာကွယ်မှု",
+      "appCredentialSubTitle": "မျက်နှာပြင်လော့ခ်ကို ထည့်ပါ",
+      "appCredentialDescription": "သင့်ကိုယ်ရေးအချက်အလက်ကို ကာကွယ်ရန် မျက်နှာပြင်လော့ခ်ကို ထည့်၍ အတည်ပြုပါ",
+      "updateCredentialTitle": "အတည်ပြုရန် လိုအပ်သည်",
+      "updateCredentialSubTitle": "မျက်နှာပြင်လော့ခ်ကို ထည့်ပါ",
+      "updateCredentialDescription": "စနစ်မွမ်းမံမှု ပြီးမြောက်ရန် မျက်နှာပြင်လော့ခ်ကို ထည့်ပါ"
+    },
+    "bn": {
+      "appCredentialTitle": "গোপনীয়তা সুরক্ষা",
+      "appCredentialSubTitle": "স্ক্রিন লক দিন",
+      "appCredentialDescription": "আপনার গোপনীয়তা রক্ষা করতে, পরিচয় যাচাইয়ের জন্য স্ক্রিন লক দিন",
+      "updateCredentialTitle": "যাচাই প্রয়োজন",
+      "updateCredentialSubTitle": "স্ক্রিন লক দিন",
+      "updateCredentialDescription": "সিস্টেম আপডেট সম্পন্ন করতে স্ক্রিন লক দিন"
+    },
+    "ur": {
+      "appCredentialTitle": "رازداری کا تحفظ",
+      "appCredentialSubTitle": "اسکرین لاک درج کریں",
+      "appCredentialDescription": "آپ کی رازداری کے تحفظ کے لیے، اپنی شناخت کی تصدیق کے لیے اسکرین لاک درج کریں",
+      "updateCredentialTitle": "تصدیق ضروری ہے",
+      "updateCredentialSubTitle": "اسکرین لاک درج کریں",
+      "updateCredentialDescription": "سسٹم اپ ڈیٹ مکمل کرنے کے لیے اسکرین لاک درج کریں"
+    },
+    "it": {
+      "appCredentialTitle": "Protezione della privacy",
+      "appCredentialSubTitle": "Inserisci il blocco schermo",
+      "appCredentialDescription": "Per proteggere la tua privacy, inserisci il blocco schermo per verificare la tua identità",
+      "updateCredentialTitle": "Verifica necessaria",
+      "updateCredentialSubTitle": "Inserisci il blocco schermo",
+      "updateCredentialDescription": "Inserisci il blocco schermo per completare l'aggiornamento di sistema"
+    },
+    "pl": {
+      "appCredentialTitle": "Ochrona prywatności",
+      "appCredentialSubTitle": "Wprowadź blokadę ekranu",
+      "appCredentialDescription": "Aby chronić Twoją prywatność, wprowadź blokadę ekranu w celu weryfikacji tożsamości",
+      "updateCredentialTitle": "Wymagana weryfikacja",
+      "updateCredentialSubTitle": "Wprowadź blokadę ekranu",
+      "updateCredentialDescription": "Wprowadź blokadę ekranu, aby ukończyć aktualizację systemu"
+    },
+    "uk": {
+      "appCredentialTitle": "Захист конфіденційності",
+      "appCredentialSubTitle": "Введіть пароль блокування екрана",
+      "appCredentialDescription": "Для захисту вашої конфіденційності введіть пароль блокування екрана для підтвердження особи",
+      "updateCredentialTitle": "Потрібна перевірка",
+      "updateCredentialSubTitle": "Введіть пароль блокування екрана",
+      "updateCredentialDescription": "Введіть пароль блокування екрана для завершення оновлення системи"
+    },
+    "nl": {
+      "appCredentialTitle": "Privacybescherming",
+      "appCredentialSubTitle": "Voer je schermvergrendeling in",
+      "appCredentialDescription": "Voer je schermvergrendeling in om je identiteit te verifiëren en je privacy te beschermen",
+      "updateCredentialTitle": "Verificatie vereist",
+      "updateCredentialSubTitle": "Voer je schermvergrendeling in",
+      "updateCredentialDescription": "Voer je schermvergrendeling in om de systeemupdate te voltooien"
+    },
+    "km": {
+      "appCredentialTitle": "ការការពារឯកជនភាព",
+      "appCredentialSubTitle": "បញ្ចូលការចាក់សោអេក្រង់",
+      "appCredentialDescription": "ដើម្បីការពារឯកជនភាពរបស់អ្នក សូមបញ្ចូលការចាក់សោអេក្រង់ដើម្បីផ្ទៀងផ្ទាត់អត្តសញ្ញាណ",
+      "updateCredentialTitle": "ត្រូវការផ្ទៀងផ្ទាត់",
+      "updateCredentialSubTitle": "បញ្ចូលការចាក់សោអេក្រង់",
+      "updateCredentialDescription": "បញ្ចូលការចាក់សោអេក្រង់ដើម្បីបញ្ចប់ការអាប់ដេតប្រព័ន្ធ"
+    },
+    "sw": {
+      "appCredentialTitle": "Ulinzi wa faragha",
+      "appCredentialSubTitle": "Weka kufuli ya skrini",
+      "appCredentialDescription": "Ili kulinda faragha yako, tafadhali weka kufuli ya skrini ili kuthibitisha utambulisho wako",
+      "updateCredentialTitle": "Uthibitishaji unahitajika",
+      "updateCredentialSubTitle": "Weka kufuli ya skrini",
+      "updateCredentialDescription": "Weka kufuli ya skrini ili kukamilisha sasisho la mfumo"
+    }
+  }
+}

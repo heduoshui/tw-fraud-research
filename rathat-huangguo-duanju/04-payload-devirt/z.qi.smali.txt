@@ -1,0 +1,95 @@
+### z/qi->acgpossk(Landroid/content/Context;)Z  [insns=0x8d78c units=12 gap=12 bad=0]
+0000: const-string v0, 'context'
+0002: invoke-static {v2,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: const-string v0, 'android.permission.CAMERA'
+0007: invoke-virtual {v1,v2,v0}, z/qi->afx(Landroid/content/Context;Ljava/lang/String;)Z
+000a: move-result v2
+000b: return v2
+
+### z/qi->aatfw(Landroid/content/Context;Ljava/lang/String;)Z  [insns=0x8d7a4 units=15 gap=15 bad=0]
+0000: const-string v0, 'context'
+0002: invoke-static {v2,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: const-string v0, 'permission'
+0007: invoke-static {v3,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+000a: invoke-virtual {v1,v2,v3}, z/qi->afx(Landroid/content/Context;Ljava/lang/String;)Z
+000d: move-result v2
+000e: return v2
+
+### z/qi->ahdpsbxig(Landroid/content/Context;)Z  [insns=0x8d7c2 units=12 gap=12 bad=0]
+0000: const-string v0, 'context'
+0002: invoke-static {v2,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: const-string v0, 'android.permission.READ_SMS'
+0007: invoke-virtual {v1,v2,v0}, z/qi->afx(Landroid/content/Context;Ljava/lang/String;)Z
+000a: move-result v2
+000b: return v2
+
+### z/qi->ahf(Landroid/content/Context;)Z  [insns=0x8d7da units=12 gap=12 bad=0]
+0000: const-string v0, 'context'
+0002: invoke-static {v2,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: const-string v0, 'android.permission.READ_EXTERNAL_STORAGE'
+0007: invoke-virtual {v1,v2,v0}, z/qi->afx(Landroid/content/Context;Ljava/lang/String;)Z
+000a: move-result v2
+000b: return v2
+
+### z/qi->agdkcbl(Landroid/content/Context;)Z  [insns=0x8d7f2 units=12 gap=12 bad=0]
+0000: const-string v0, 'context'
+0002: invoke-static {v2,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: const-string v0, 'android.permission.READ_PHONE_STATE'
+0007: invoke-virtual {v1,v2,v0}, z/qi->afx(Landroid/content/Context;Ljava/lang/String;)Z
+000a: move-result v2
+000b: return v2
+
+### z/qi->abwuff(Landroid/content/Context;)Z  [insns=0x8d80a units=12 gap=12 bad=0]
+0000: const-string v0, 'context'
+0002: invoke-static {v2,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: const-string v0, 'android.permission.READ_CALL_LOG'
+0007: invoke-virtual {v1,v2,v0}, z/qi->afx(Landroid/content/Context;Ljava/lang/String;)Z
+000a: move-result v2
+000b: return v2
+
+### z/qi->afiwz(Landroid/content/Context;)Z  [insns=0x8d822 units=26 gap=26 bad=0]
+0000: const-string v0, 'context'
+0002: invoke-static {v2,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: const-string v0, 'android.permission.ACCESS_FINE_LOCATION'
+0007: invoke-virtual {v1,v2,v0}, z/qi->afx(Landroid/content/Context;Ljava/lang/String;)Z
+000a: move-result v0
+000b: if-nez v0, ->0018
+000d: const-string v0, 'android.permission.ACCESS_COARSE_LOCATION'
+000f: invoke-virtual {v1,v2,v0}, z/qi->afx(Landroid/content/Context;Ljava/lang/String;)Z
+0012: move-result v2
+0013: if-eqz v2, ->0016
+0015: goto ->0018
+0016: const/4 v2, #0
+0017: return v2
+0018: const/4 v2, #1
+0019: return v2
+
+### z/qi->afx(Landroid/content/Context;Ljava/lang/String;)Z  [insns=0x8d856 units=20 gap=20 bad=0]
+0000: const-string v0, 'context'
+0002: invoke-static {v2,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: const-string v0, 'permission'
+0007: invoke-static {v3,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+000a: invoke-static {v2,v3}, z/Q8->acgpossk(Landroid/content/Context;Ljava/lang/String;)I
+000d: move-result v2
+000e: if-nez v2, ->0012
+0010: const/4 v2, #1
+0011: return v2
+0012: const/4 v2, #0
+0013: return v2
+
+### z/qi->adwzbugqk(Landroid/content/Context;)Z  [insns=0x8d87e units=12 gap=12 bad=0]
+0000: const-string v0, 'context'
+0002: invoke-static {v2,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: const-string v0, 'android.permission.READ_CONTACTS'
+0007: invoke-virtual {v1,v2,v0}, z/qi->afx(Landroid/content/Context;Ljava/lang/String;)Z
+000a: move-result v2
+000b: return v2
+
+### z/qi->afsjusblk(Landroid/content/Context;)Z  [insns=0x8d896 units=12 gap=12 bad=0]
+0000: const-string v0, 'context'
+0002: invoke-static {v2,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: const-string v0, 'android.permission.RECORD_AUDIO'
+0007: invoke-virtual {v1,v2,v0}, z/qi->afx(Landroid/content/Context;Ljava/lang/String;)Z
+000a: move-result v2
+000b: return v2
+

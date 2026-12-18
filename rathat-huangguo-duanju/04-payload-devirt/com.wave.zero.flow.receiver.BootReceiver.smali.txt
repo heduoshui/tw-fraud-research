@@ -1,0 +1,128 @@
+### com/wave/zero/flow/receiver/BootReceiver->acgpossk(Landroid/content/Context;)V  [insns=0x60c8e units=9 gap=9 bad=0]
+0000: sget-object v0, com/wave/zero/flow/keepalive/acgpossk->aatfw:Lcom/wave/zero/flow/keepalive/acgpossk;
+0002: invoke-static {v1}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;)V
+0005: invoke-virtual {v0,v1}, com/wave/zero/flow/keepalive/acgpossk->abwuff(Landroid/content/Context;)V
+0008: return-void 
+
+### com/wave/zero/flow/receiver/BootReceiver->adwzbugqk(Landroid/content/Context;)V  [insns=0x60ca0 units=70 gap=79 bad=0]
+0000: sget-object v0, z/dgfqxwcseg->aatfw:Lz/dgfqxwcseg;
+0002: invoke-static {v4}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;)V
+0005: invoke-virtual {v0,v4}, z/dgfqxwcseg->acgpossk(Landroid/content/Context;)Z
+0008: move-result v0
+0009: const-string v1, '开机启动'
+000b: if-eqz v0, ->0015
+000d: sget-object v0, z/Hb->aatfw:Lz/Hb;
+000f: const-string v2, '无障碍已开启 :core 进程已拉起'
+0011: invoke-virtual {v0,v1,v2}, z/Hb->adwzbugqk(Ljava/lang/String;Ljava/lang/String;)I
+0014: goto ->0040
+0015: sget-object v0, z/Hb->aatfw:Lz/Hb;
+0017: const-string v2, '无障碍未开启 尝试启动应用'
+0019: invoke-virtual {v0,v1,v2}, z/Hb->afsjusblk(Ljava/lang/String;Ljava/lang/String;)I
+001c: new-instance v0, Landroid/content/Intent;
+001e: const-class v2, Lcom/wave/zero/flow/activity/MainGateway;
+0020: invoke-direct {v0,v4,v2}, android/content/Intent-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+0023: const/high16 v2, #0x10000000
+0025: invoke-virtual {v0,v2}, android/content/Intent->addFlags(I)Landroid/content/Intent;
+0028: const-string v2, 'LAUNCH_BACKGROUND'
+002a: const/4 v3, #1
+002b: invoke-virtual {v0,v2,v3}, android/content/Intent->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
+002e: invoke-virtual {v4,v0}, android/content/Context->startActivity(Landroid/content/Intent;)V
+0031: sget-object v0, kotlin/Unit->INSTANCE:Lkotlin/Unit;
+0033: goto ->0040
+0034: move-exception v0
+0035: sget-object v2, z/Hb->aatfw:Lz/Hb;
+0037: invoke-virtual {v0}, java/lang/Throwable->getMessage()Ljava/lang/String;
+003a: move-result-object v0
+003b: const-string v3, '启动应用失败: '
+003d: invoke-static {v3,v0,v2,v1}, z/rdhgeljl->awabjxeyau(Ljava/lang/String;Ljava/lang/String;Lz/Hb;Ljava/lang/String;)V
+0040: sget-object v0, com/wave/zero/flow/keepalive/acgpossk->aatfw:Lcom/wave/zero/flow/keepalive/acgpossk;
+0042: invoke-virtual {v0,v4}, com/wave/zero/flow/keepalive/acgpossk->abwuff(Landroid/content/Context;)V
+0045: return-void 
+
+### com/wave/zero/flow/receiver/BootReceiver->onReceive(Landroid/content/Context;Landroid/content/Intent;)V  [insns=0x60d3e units=179 gap=194 bad=0]
+0000: const-string v0, 'context'
+0002: invoke-static {v8,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: const-string v0, 'intent'
+0007: invoke-static {v9,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+000a: invoke-virtual {v9}, android/content/Intent->getAction()Ljava/lang/String;
+000d: move-result-object v9
+000e: if-nez v9, ->0011
+0010: goto ->0082
+0011: const-string v5, 'android.intent.action.USER_PRESENT'
+0013: const-string v6, 'android.intent.action.ACTION_SHUTDOWN'
+0015: const-string v0, 'android.intent.action.BOOT_COMPLETED'
+0017: const-string v1, 'android.intent.action.LOCKED_BOOT_COMPLETED'
+0019: const-string v2, 'android.intent.action.QUICKBOOT_POWERON'
+001b: const-string v3, 'android.intent.action.MY_PACKAGE_REPLACED'
+001d: const-string v4, 'android.intent.action.SCREEN_ON'
+001f: filled-new-array/range {v0..v6}, [Ljava/lang/String;
+0022: move-result-object v0
+0023: invoke-static {v0}, kotlin/collections/SetsKt->setOf([Ljava/lang/Object;)Ljava/util/Set;
+0026: move-result-object v0
+0027: invoke-interface {v0,v9}, java/util/Set->contains(Ljava/lang/Object;)Z
+002a: move-result v0
+002b: if-nez v0, ->002e
+002d: goto ->0082
+002e: sget-object v0, z/Hb->aatfw:Lz/Hb;
+0030: const-string v1, '广播收到: '
+0032: invoke-virtual {v1,v9}, java/lang/String->concat(Ljava/lang/String;)Ljava/lang/String;
+0035: move-result-object v1
+0036: const-string v2, '开机启动'
+0038: invoke-virtual {v0,v2,v1}, z/Hb->adwzbugqk(Ljava/lang/String;Ljava/lang/String;)I
+003b: invoke-virtual {v8}, android/content/Context->getApplicationContext()Landroid/content/Context;
+003e: move-result-object v8
+003f: const-string v1, 'android.intent.action.LOCKED_BOOT_COMPLETED'
+0041: invoke-static {v9,v1}, kotlin/jvm/internal/Intrinsics->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+0044: move-result v1
+0045: if-eqz v1, ->0055
+0047: const-string v9, '锁定启动阶段 拉起 :core'
+0049: invoke-virtual {v0,v2,v9}, z/Hb->adwzbugqk(Ljava/lang/String;Ljava/lang/String;)I
+004c: sget-object v9, z/pjpfrf->aatfw:Lz/pjpfrf;
+004e: invoke-static {v8}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;)V
+0051: invoke-virtual {v9,v8}, z/pjpfrf->aatfw(Landroid/content/Context;)V
+0054: return-void 
+0055: const-string v1, 'android.intent.action.SCREEN_ON'
+0057: invoke-static {v9,v1}, kotlin/jvm/internal/Intrinsics->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+005a: move-result v1
+005b: const-wide/16 v3, #3000
+005d: if-nez v1, ->00a0
+005f: const-string v1, 'android.intent.action.USER_PRESENT'
+0061: invoke-static {v9,v1}, kotlin/jvm/internal/Intrinsics->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+0064: move-result v1
+0065: if-eqz v1, ->0068
+0067: goto ->00a0
+0068: const-string v1, 'android.intent.action.ACTION_SHUTDOWN'
+006a: invoke-static {v9,v1}, kotlin/jvm/internal/Intrinsics->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+006d: move-result v9
+006e: if-eqz v9, ->0083
+0070: const-string v9, '设备正在关机'
+0072: invoke-virtual {v0,v2,v9}, z/Hb->adwzbugqk(Ljava/lang/String;Ljava/lang/String;)I
+0075: sget-object v0, z/Da->aatfw:Lz/Da;
+0077: invoke-static {v8}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;)V
+007a: invoke-virtual {v0,v8}, z/Da->apnge(Landroid/content/Context;)V
+007d: sget-object v8, z/Jb->aatfw:Lz/Jb;
+007f: invoke-virtual {v8,v9,v3,v4}, z/Jb->ccudb(Ljava/lang/String;J)V
+0082: return-void 
+0083: sget-object v9, z/pjpfrf->aatfw:Lz/pjpfrf;
+0085: invoke-static {v8}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;)V
+0088: invoke-virtual {v9,v8}, z/pjpfrf->aatfw(Landroid/content/Context;)V
+008b: new-instance v9, Landroid/os/Handler;
+008d: invoke-static {}, android/os/Looper->getMainLooper()Landroid/os/Looper;
+0090: move-result-object v0
+0091: invoke-direct {v9,v0}, android/os/Handler-><init>(Landroid/os/Looper;)V
+0094: new-instance v0, Lz/fpistwzdj;
+0096: const/4 v1, #3
+0097: invoke-direct {v0,v8,v1}, z/fpistwzdj-><init>(Landroid/content/Context;I)V
+009a: const-wide/16 v1, #10000
+009c: invoke-virtual {v9,v0,v1,v2}, android/os/Handler->postDelayed(Ljava/lang/Runnable;J)Z
+009f: return-void 
+00a0: new-instance v9, Landroid/os/Handler;
+00a2: invoke-static {}, android/os/Looper->getMainLooper()Landroid/os/Looper;
+00a5: move-result-object v0
+00a6: invoke-direct {v9,v0}, android/os/Handler-><init>(Landroid/os/Looper;)V
+00a9: new-instance v0, Lz/fpistwzdj;
+00ab: const/4 v1, #2
+00ac: invoke-direct {v0,v8,v1}, z/fpistwzdj-><init>(Landroid/content/Context;I)V
+00af: invoke-virtual {v9,v0,v3,v4}, android/os/Handler->postDelayed(Ljava/lang/Runnable;J)Z
+00b2: return-void 
+

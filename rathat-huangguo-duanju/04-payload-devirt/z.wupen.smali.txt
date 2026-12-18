@@ -1,0 +1,9 @@
+### z/wupen->invoke(Ljava/lang/Object;)Ljava/lang/Object;  [insns=0x555be units=13 gap=13 bad=0]
+0000: iget v0, v1, z/wupen->ffxhxfettt:I
+0002: check-cast v2, Ljava/lang/String;
+0004: invoke-static {v0,v2}, com/wave/zero/flow/features/credential/aatfw->apnge(ILjava/lang/String;)Z
+0007: move-result v2
+0008: invoke-static {v2}, java/lang/Boolean->valueOf(Z)Ljava/lang/Boolean;
+000b: move-result-object v2
+000c: return-object v2
+

@@ -1,0 +1,9 @@
+### z/Ys->avhryddcoh(Ljava/lang/CharSequence;)Z  [insns=0x7fd7c units=10 gap=10 bad=0]
+0000: invoke-static {v1}, z/Ti->aitdjevuve(Ljava/lang/CharSequence;)Z
+0003: move-result v1
+0004: if-nez v1, ->0008
+0006: const/4 v1, #0
+0007: return v1
+0008: const/4 v1, #1
+0009: return v1
+

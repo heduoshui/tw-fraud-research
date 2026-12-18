@@ -1,0 +1,7 @@
+### z/Gh->abwuff()Lz/bd;  [insns=0x56128 units=10 gap=10 bad=0]
+0000: new-instance v0, Lz/xzoejdhmbl;
+0002: iget-object v1, v3, z/Gh->fgxivodr:Lz/ayvgesiiaw;
+0004: iget-object v2, v3, z/Gh->ffxhxfettt:Lz/aqgh;
+0006: invoke-direct {v0,v1,v2}, z/xzoejdhmbl-><init>(Lz/ajquo;Lz/ajquo;)V
+0009: return-object v0
+

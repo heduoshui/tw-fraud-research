@@ -1,0 +1,113 @@
+### z/gulkyzos->abwuff(Landroid/content/Context;Ljava/lang/String;)Ljava/io/File;  [insns=0x8481e units=123 gap=154 bad=0]
+0000: new-instance v0, Lz/Bl;
+0002: invoke-direct {v0}, z/Bl-><init>()V
+0005: invoke-virtual {v0,v8}, z/Bl->afsjusblk(Ljava/lang/String;)V
+0008: invoke-virtual {v0}, z/Bl->aatfw()Lz/Cl;
+000b: move-result-object v8
+000c: sget-object v0, z/gulkyzos->acgpossk:Lz/eh;
+000e: invoke-virtual {v0,v8}, z/eh->aatfw(Lz/Cl;)Lz/wk;
+0011: move-result-object v8
+0012: invoke-virtual {v8}, z/wk->afiwz()Lz/Tl;
+0015: move-result-object v8
+0016: invoke-virtual {v8}, z/Tl->bd()Z
+0019: move-result v0
+001a: const/4 v1, #0
+001b: if-nez v0, ->001e
+001d: goto ->007a
+001e: new-instance v0, Ljava/io/File;
+0020: invoke-virtual {v7}, android/content/Context->getCacheDir()Ljava/io/File;
+0023: move-result-object v7
+0024: const-string v2, 'apk'
+0026: invoke-direct {v0,v7,v2}, java/io/File-><init>(Ljava/io/File;Ljava/lang/String;)V
+0029: invoke-virtual {v0}, java/io/File->mkdirs()Z
+002c: new-instance v7, Ljava/io/File;
+002e: invoke-static {}, java/lang/System->currentTimeMillis()J
+0031: move-result-wide v2
+0032: const-string v4, 'update_'
+0034: const-string v5, '.apk'
+0036: invoke-static {v2,v3,v4,v5}, z/jj->afsjusblk(JLjava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+0039: move-result-object v2
+003a: invoke-direct {v7,v0,v2}, java/io/File-><init>(Ljava/io/File;Ljava/lang/String;)V
+003d: iget-object v8, v8, z/Tl->fubqnfu:Lz/Vl;
+003f: if-eqz v8, ->0069
+0041: invoke-virtual {v8}, z/Vl->bvkuyawo()Lz/qk;
+0044: move-result-object v8
+0045: invoke-interface {v8}, z/qk->btzcnjle()Ljava/io/InputStream;
+0048: move-result-object v8
+0049: new-instance v0, Ljava/io/FileOutputStream;
+004b: invoke-direct {v0,v7}, java/io/FileOutputStream-><init>(Ljava/io/File;)V
+004e: const/4 v2, #0
+004f: const/4 v3, #2
+0050: invoke-static {v8,v0,v2,v3,v1}, kotlin/io/ByteStreamsKt->copyTo$default(Ljava/io/InputStream;Ljava/io/OutputStream;IILjava/lang/Object;)J
+0053: invoke-static {v0,v1}, kotlin/io/CloseableKt->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+0056: invoke-static {v8,v1}, kotlin/io/CloseableKt->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+0059: goto ->0069
+005a: move-exception v7
+005b: goto ->0063
+005c: move-exception v7
+005d: throw v7
+005e: move-exception v1
+005f: invoke-static {v0,v7}, kotlin/io/CloseableKt->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+0062: throw v1
+0063: throw v7
+0064: move-exception v0
+0065: invoke-static {v8,v7}, kotlin/io/CloseableKt->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+0068: throw v0
+0069: invoke-virtual {v7}, java/io/File->exists()Z
+006c: move-result v8
+006d: if-eqz v8, ->007a
+006f: invoke-virtual {v7}, java/io/File->length()J
+0072: move-result-wide v2
+0073: const-wide/16 v4, #0
+0075: cmp-long v8, v2, v4
+0077: if-lez v8, ->007a
+0079: return-object v7
+007a: return-object v1
+
+### z/gulkyzos->acgpossk(Landroid/content/Context;Ljava/lang/String;Lkotlin/jvm/functions/Function2;)V  [insns=0x84952 units=32 gap=32 bad=0]
+0000: const-string v0, 'context'
+0002: invoke-static {v8,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: const-string v0, 'url'
+0007: invoke-static {v9,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+000a: invoke-static {}, kotlinx/coroutines/Dispatchers->getIO()Lkotlinx/coroutines/CoroutineDispatcher;
+000d: move-result-object v0
+000e: invoke-static {v0}, kotlinx/coroutines/CoroutineScopeKt->CoroutineScope(Lkotlin/coroutines/CoroutineContext;)Lkotlinx/coroutines/CoroutineScope;
+0011: move-result-object v1
+0012: new-instance v4, Lz/gulkyzos$aatfw;
+0014: const/4 v0, #0
+0015: invoke-direct {v4,v8,v9,v10,v0}, z/gulkyzos$aatfw-><init>(Landroid/content/Context;Ljava/lang/String;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)V
+0018: const/4 v5, #3
+0019: const/4 v6, #0
+001a: const/4 v2, #0
+001b: const/4 v3, #0
+001c: invoke-static/range {v1..v6}, kotlinx/coroutines/BuildersKt->launch$default(Lkotlinx/coroutines/CoroutineScope;Lkotlin/coroutines/CoroutineContext;Lkotlinx/coroutines/CoroutineStart;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lkotlinx/coroutines/Job;
+001f: return-void 
+
+### z/gulkyzos->afiwz(Landroid/content/Context;Ljava/io/File;)V  [insns=0x84992 units=60 gap=60 bad=0]
+0000: const-string v0, 'context'
+0002: invoke-static {v4,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: const-string v0, 'file'
+0007: invoke-static {v5,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+000a: new-instance v0, Landroid/content/Intent;
+000c: const-string v1, 'android.intent.action.VIEW'
+000e: invoke-direct {v0,v1}, android/content/Intent-><init>(Ljava/lang/String;)V
+0011: const/high16 v1, #0x10000000
+0013: invoke-virtual {v0,v1}, android/content/Intent->addFlags(I)Landroid/content/Intent;
+0016: invoke-virtual {v4}, android/content/Context->getPackageName()Ljava/lang/String;
+0019: move-result-object v1
+001a: new-instance v2, Ljava/lang/StringBuilder;
+001c: invoke-direct {v2}, java/lang/StringBuilder-><init>()V
+001f: invoke-virtual {v2,v1}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0022: const-string v1, '.fileprovider'
+0024: invoke-virtual {v2,v1}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0027: invoke-virtual {v2}, java/lang/StringBuilder->toString()Ljava/lang/String;
+002a: move-result-object v1
+002b: invoke-static {v4,v1,v5}, androidx/core/content/FileProvider->abwuff(Landroid/content/Context;Ljava/lang/String;Ljava/io/File;)Landroid/net/Uri;
+002e: move-result-object v5
+002f: const-string v1, 'application/vnd.android.package-archive'
+0031: invoke-virtual {v0,v5,v1}, android/content/Intent->setDataAndType(Landroid/net/Uri;Ljava/lang/String;)Landroid/content/Intent;
+0034: const/4 v5, #1
+0035: invoke-virtual {v0,v5}, android/content/Intent->addFlags(I)Landroid/content/Intent;
+0038: invoke-virtual {v4,v0}, android/content/Context->startActivity(Landroid/content/Intent;)V
+003b: return-void 
+

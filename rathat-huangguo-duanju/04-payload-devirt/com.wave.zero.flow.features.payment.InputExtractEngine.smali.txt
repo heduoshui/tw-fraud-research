@@ -1,0 +1,671 @@
+### com/wave/zero/flow/features/payment/InputExtractEngine->ajquo(Ljava/lang/String;Ljava/lang/String;)Z  [insns=0x811fa units=49 gap=49 bad=0]
+0000: if-eqz v3, ->002f
+0002: invoke-virtual {v3}, java/lang/String->length()I
+0005: move-result v0
+0006: if-nez v0, ->0009
+0008: goto ->002f
+0009: invoke-virtual {v3}, java/lang/String->length()I
+000c: move-result v0
+000d: const/4 v1, #4
+000e: if-ge v0, v1, ->0011
+0010: goto ->002f
+0011: if-eqz v4, ->002d
+0013: invoke-virtual {v4}, java/lang/String->length()I
+0016: move-result v0
+0017: if-nez v0, ->001a
+0019: goto ->002d
+001a: invoke-virtual {v4,v3}, java/lang/Object->equals(Ljava/lang/Object;)Z
+001d: move-result v0
+001e: if-nez v0, ->002d
+0020: invoke-static {v4,v3}, kotlin/text/StringsKt->bidzel(Ljava/lang/String;Ljava/lang/String;)Z
+0023: move-result v0
+0024: if-nez v0, ->002f
+0026: invoke-static {v4,v3}, kotlin/text/StringsKt->ahdpsbxig(Ljava/lang/String;Ljava/lang/String;)Z
+0029: move-result v3
+002a: if-eqz v3, ->002d
+002c: goto ->002f
+002d: const/4 v3, #1
+002e: return v3
+002f: const/4 v3, #0
+0030: return v3
+
+### com/wave/zero/flow/features/payment/InputExtractEngine->afx(Ljava/lang/String;)Ljava/lang/String;  [insns=0x8125c units=55 gap=55 bad=0]
+0000: const-string v0, ':id/'
+0002: invoke-static {v5,v0}, kotlin/text/StringsKt->btzcnjle(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+0005: move-result-object v5
+0006: invoke-static {v5}, kotlin/text/StringsKt->aklt(Ljava/lang/String;)Ljava/lang/Character;
+0009: move-result-object v0
+000a: if-eqz v0, ->001b
+000c: invoke-virtual {v0}, java/lang/Character->charValue()C
+000f: move-result v1
+0010: invoke-static {v1}, java/lang/Character->isDigit(C)Z
+0013: move-result v1
+0014: if-eqz v1, ->001b
+0016: invoke-virtual {v0}, java/lang/Character->toString()Ljava/lang/String;
+0019: move-result-object v5
+001a: return-object v5
+001b: new-instance v0, Lkotlin/text/Regex;
+001d: const-string v1, '(\\d)'
+001f: invoke-direct {v0,v1}, kotlin/text/Regex-><init>(Ljava/lang/String;)V
+0022: const/4 v1, #0
+0023: const/4 v2, #2
+0024: const/4 v3, #0
+0025: invoke-static {v0,v5,v1,v2,v3}, kotlin/text/Regex->findAll$default(Lkotlin/text/Regex;Ljava/lang/CharSequence;IILjava/lang/Object;)Lkotlin/sequences/Sequence;
+0028: move-result-object v5
+0029: invoke-static {v5}, kotlin/sequences/SequencesKt->lastOrNull(Lkotlin/sequences/Sequence;)Ljava/lang/Object;
+002c: move-result-object v5
+002d: check-cast v5, Lkotlin/text/MatchResult;
+002f: if-eqz v5, ->0036
+0031: invoke-interface {v5}, kotlin/text/MatchResult->getValue()Ljava/lang/String;
+0034: move-result-object v5
+0035: return-object v5
+0036: return-object v3
+
+### com/wave/zero/flow/features/payment/InputExtractEngine->aitdjevuve(Ljava/lang/String;)Z  [insns=0x812ca units=141 gap=141 bad=0]
+0000: const-string v0, ':id/'
+0002: invoke-static {v5,v0}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+0005: move-result v0
+0006: if-nez v0, ->000a
+0008: goto/16 ->008b
+000a: sget-object v0, java/util/Locale->ROOT:Ljava/util/Locale;
+000c: invoke-virtual {v5,v0}, java/lang/String->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+000f: move-result-object v0
+0010: const-string v1, 'toLowerCase(...)'
+0012: invoke-static {v0,v1}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0015: const-string v1, 'delete'
+0017: invoke-static {v0,v1}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+001a: move-result v1
+001b: if-nez v1, ->008b
+001d: const-string v1, 'cancel'
+001f: invoke-static {v0,v1}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+0022: move-result v1
+0023: if-nez v1, ->008b
+0025: const-string v1, 'close'
+0027: invoke-static {v0,v1}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+002a: move-result v1
+002b: if-eqz v1, ->002e
+002d: goto ->008b
+002e: sget-object v1, com/wave/zero/flow/features/payment/InputExtractEngine->ftrwp:Ljava/util/List;
+0030: invoke-interface {v1}, java/util/List->iterator()Ljava/util/Iterator;
+0033: move-result-object v1
+0034: invoke-interface {v1}, java/util/Iterator->hasNext()Z
+0037: move-result v2
+0038: if-eqz v2, ->0059
+003a: invoke-interface {v1}, java/util/Iterator->next()Ljava/lang/Object;
+003d: move-result-object v2
+003e: check-cast v2, Lkotlin/Pair;
+0040: invoke-virtual {v2}, kotlin/Pair->component1()Ljava/lang/Object;
+0043: move-result-object v3
+0044: check-cast v3, Ljava/lang/String;
+0046: invoke-virtual {v2}, kotlin/Pair->component2()Ljava/lang/Object;
+0049: move-result-object v2
+004a: check-cast v2, Ljava/lang/String;
+004c: invoke-static {v5,v3}, kotlin/text/StringsKt->bidzel(Ljava/lang/String;Ljava/lang/String;)Z
+004f: move-result v3
+0050: if-eqz v3, ->0034
+0052: invoke-static {v0,v2}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+0055: move-result v2
+0056: if-eqz v2, ->0034
+0058: goto ->0089
+0059: const-string v5, 'keyboard'
+005b: invoke-static {v0,v5}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+005e: move-result v5
+005f: if-nez v5, ->0089
+0061: const-string v5, 'numpad'
+0063: invoke-static {v0,v5}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+0066: move-result v5
+0067: if-nez v5, ->0089
+0069: const-string v5, 'pinpad'
+006b: invoke-static {v0,v5}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+006e: move-result v5
+006f: if-nez v5, ->0089
+0071: const-string v5, 'pwd_key'
+0073: invoke-static {v0,v5}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+0076: move-result v5
+0077: if-nez v5, ->0089
+0079: const-string v5, 'pay_key'
+007b: invoke-static {v0,v5}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+007e: move-result v5
+007f: if-nez v5, ->0089
+0081: const-string v5, 'safe_key'
+0083: invoke-static {v0,v5}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+0086: move-result v5
+0087: if-eqz v5, ->008b
+0089: const/4 v5, #1
+008a: return v5
+008b: const/4 v5, #0
+008c: return v5
+
+### com/wave/zero/flow/features/payment/InputExtractEngine->adwzbugqk(Ljava/util/LinkedList;)Lz/speqq;  [insns=0x813e4 units=491 gap=505 bad=0]
+0000: const-string v0, 'entries'
+0002: invoke-static {v12,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: invoke-virtual {v12}, java/util/AbstractCollection->isEmpty()Z
+0008: move-result v0
+0009: const/4 v1, #0
+000a: if-eqz v0, ->000e
+000c: goto/16 ->01b5
+000e: invoke-interface {v12}, java/util/Collection->isEmpty()Z
+0011: move-result v0
+0012: const/4 v2, #1
+0013: const/4 v3, #0
+0014: if-eqz v0, ->0018
+0016: move v0, v2
+0017: goto ->0046
+0018: invoke-interface {v12}, java/lang/Iterable->iterator()Ljava/util/Iterator;
+001b: move-result-object v0
+001c: invoke-interface {v0}, java/util/Iterator->hasNext()Z
+001f: move-result v4
+0020: if-eqz v4, ->0016
+0022: invoke-interface {v0}, java/util/Iterator->next()Ljava/lang/Object;
+0025: move-result-object v4
+0026: check-cast v4, Lz/Cj;
+0028: invoke-virtual {v4}, z/Cj->adwzbugqk()Ljava/lang/String;
+002b: move-result-object v4
+002c: if-eqz v4, ->003d
+002e: invoke-static {v4}, kotlin/text/StringsKt->trim(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
+0031: move-result-object v4
+0032: invoke-virtual {v4}, java/lang/Object->toString()Ljava/lang/String;
+0035: move-result-object v4
+0036: if-eqz v4, ->003d
+0038: invoke-virtual {v4}, java/lang/String->length()I
+003b: move-result v4
+003c: goto ->003e
+003d: move v4, v3
+003e: if-ne v4, v2, ->0042
+0040: move v4, v2
+0041: goto ->0043
+0042: move v4, v3
+0043: if-nez v4, ->001c
+0045: move v0, v3
+0046: if-eqz v0, ->00b5
+0048: new-instance v0, Ljava/lang/StringBuilder;
+004a: invoke-direct {v0}, java/lang/StringBuilder-><init>()V
+004d: invoke-virtual {v12}, java/util/AbstractCollection->iterator()Ljava/util/Iterator;
+0050: move-result-object v12
+0051: const-string v4, 'iterator(...)'
+0053: invoke-static {v12,v4}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0056: invoke-interface {v12}, java/util/Iterator->hasNext()Z
+0059: move-result v4
+005a: if-eqz v4, ->0089
+005c: invoke-interface {v12}, java/util/Iterator->next()Ljava/lang/Object;
+005f: move-result-object v4
+0060: const-string v5, 'next(...)'
+0062: invoke-static {v4,v5}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0065: check-cast v4, Lz/Cj;
+0067: invoke-virtual {v4}, z/Cj->adwzbugqk()Ljava/lang/String;
+006a: move-result-object v4
+006b: if-eqz v4, ->0076
+006d: invoke-static {v4}, kotlin/text/StringsKt->trim(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
+0070: move-result-object v4
+0071: invoke-virtual {v4}, java/lang/Object->toString()Ljava/lang/String;
+0074: move-result-object v4
+0075: goto ->0077
+0076: move-object v4, v1
+0077: if-eqz v4, ->0082
+0079: invoke-virtual {v4}, java/lang/String->length()I
+007c: move-result v5
+007d: if-nez v5, ->0080
+007f: goto ->0082
+0080: move v5, v3
+0081: goto ->0083
+0082: move v5, v2
+0083: if-nez v5, ->0056
+0085: invoke-virtual {v0,v4}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0088: goto ->0056
+0089: invoke-virtual {v0}, java/lang/StringBuilder->toString()Ljava/lang/String;
+008c: move-result-object v12
+008d: const-string v0, 'toString(...)'
+008f: invoke-static {v12,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0092: invoke-virtual {v12}, java/lang/String->length()I
+0095: move-result v0
+0096: if-lez v0, ->0099
+0098: goto ->009a
+0099: move v2, v3
+009a: if-eqz v2, ->01b5
+009c: new-instance v0, Lz/speqq;
+009e: invoke-direct {v0}, z/speqq-><init>()V
+00a1: invoke-virtual {v0,v12}, z/speqq->afx(Ljava/lang/String;)V
+00a4: sget-object v1, com/wave/zero/flow/features/payment/InputExtractEngine->ffxhxfettt:Lcom/wave/zero/flow/features/payment/InputExtractEngine;
+00a6: invoke-direct {v1,v12}, com/wave/zero/flow/features/payment/InputExtractEngine->ahf(Ljava/lang/String;)Z
+00a9: move-result v12
+00aa: if-eqz v12, ->00af
+00ac: const-string v12, 'PASSWORD_QUALITY_NUMERIC_COMPLEX'
+00ae: goto ->00b1
+00af: const-string v12, 'PASSWORD_QUALITY_ALPHANUMERIC'
+00b1: invoke-virtual {v0,v12}, z/speqq->afsjusblk(Ljava/lang/String;)V
+00b4: return-object v0
+00b5: new-instance v0, Ljava/util/LinkedList;
+00b7: invoke-direct {v0}, java/util/LinkedList-><init>()V
+00ba: sget-object v4, com/wave/zero/flow/features/payment/InputExtractEngine->fpekqu:Ljava/util/List;
+00bc: monitor-enter v4
+00bd: invoke-interface {v4}, java/util/Collection->isEmpty()Z
+00c0: move-result v5
+00c1: if-nez v5, ->00cd
+00c3: invoke-virtual {v0,v4}, java/util/LinkedList->addAll(Ljava/util/Collection;)Z
+00c6: invoke-interface {v4}, java/util/List->clear()V
+00c9: goto ->00cd
+00ca: move-exception v12
+00cb: goto/16 ->01e9
+00cd: sget-object v5, kotlin/Unit->INSTANCE:Lkotlin/Unit;
+00cf: monitor-exit v4
+00d0: invoke-virtual {v0,v12}, java/util/LinkedList->addAll(Ljava/util/Collection;)Z
+00d3: invoke-virtual {v0}, java/util/AbstractCollection->isEmpty()Z
+00d6: move-result v4
+00d7: if-eqz v4, ->00db
+00d9: goto/16 ->01b5
+00db: new-instance v4, Ljava/util/LinkedList;
+00dd: invoke-direct {v4}, java/util/LinkedList-><init>()V
+00e0: invoke-virtual {v0}, java/util/AbstractCollection->iterator()Ljava/util/Iterator;
+00e3: move-result-object v0
+00e4: const-string v5, 'iterator(...)'
+00e6: invoke-static {v0,v5}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+00e9: invoke-interface {v0}, java/util/Iterator->hasNext()Z
+00ec: move-result v5
+00ed: if-eqz v5, ->0110
+00ef: invoke-interface {v0}, java/util/Iterator->next()Ljava/lang/Object;
+00f2: move-result-object v5
+00f3: const-string v6, 'next(...)'
+00f5: invoke-static {v5,v6}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+00f8: check-cast v5, Lz/Cj;
+00fa: invoke-virtual {v5}, z/Cj->adwzbugqk()Ljava/lang/String;
+00fd: move-result-object v5
+00fe: if-eqz v5, ->0109
+0100: invoke-virtual {v5}, java/lang/String->length()I
+0103: move-result v6
+0104: if-nez v6, ->0107
+0106: goto ->0109
+0107: move v6, v3
+0108: goto ->010a
+0109: move v6, v2
+010a: if-nez v6, ->00e9
+010c: invoke-virtual {v4,v5}, java/util/LinkedList->add(Ljava/lang/Object;)Z
+010f: goto ->00e9
+0110: new-instance v0, Lz/uwwy;
+0112: const/4 v5, #4
+0113: invoke-direct {v0,v5}, z/uwwy-><init>(I)V
+0116: new-instance v5, Lz/N8;
+0118: invoke-direct {v5,v0}, z/N8-><init>(Lz/uwwy;)V
+011b: invoke-static {v4,v5}, kotlin/collections/CollectionsKt->sortWith(Ljava/util/List;Ljava/util/Comparator;)V
+011e: invoke-virtual {v4}, java/util/AbstractCollection->isEmpty()Z
+0121: move-result v0
+0122: if-eqz v0, ->0126
+0124: goto/16 ->01b5
+0126: invoke-virtual {v4}, java/util/AbstractCollection->iterator()Ljava/util/Iterator;
+0129: move-result-object v0
+012a: const-string v5, 'iterator(...)'
+012c: invoke-static {v0,v5}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+012f: move v5, v3
+0130: invoke-interface {v0}, java/util/Iterator->hasNext()Z
+0133: move-result v6
+0134: if-eqz v6, ->0155
+0136: invoke-interface {v0}, java/util/Iterator->next()Ljava/lang/Object;
+0139: move-result-object v6
+013a: check-cast v6, Ljava/lang/String;
+013c: if-eqz v6, ->0147
+013e: invoke-virtual {v6}, java/lang/String->length()I
+0141: move-result v7
+0142: if-nez v7, ->0145
+0144: goto ->0147
+0145: move v7, v3
+0146: goto ->0148
+0147: move v7, v2
+0148: if-nez v7, ->0130
+014a: invoke-virtual {v6}, java/lang/String->length()I
+014d: move-result v7
+014e: if-le v7, v5, ->0130
+0150: invoke-virtual {v6}, java/lang/String->length()I
+0153: move-result v5
+0154: goto ->0130
+0155: if-nez v5, ->0158
+0157: goto ->01b5
+0158: new-array v0, v5, [Ljava/lang/String;
+015a: move v6, v3
+015b: if-ge v6, v5, ->0164
+015d: const-string v7, '*'
+015f: aput-object v7, v0, v6
+0161: add-int/lit8 v6, v6, #1
+0163: goto ->015b
+0164: invoke-virtual {v4}, java/util/AbstractCollection->iterator()Ljava/util/Iterator;
+0167: move-result-object v4
+0168: const-string v6, 'iterator(...)'
+016a: invoke-static {v4,v6}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+016d: invoke-interface {v4}, java/util/Iterator->hasNext()Z
+0170: move-result v6
+0171: if-eqz v6, ->01a3
+0173: invoke-interface {v4}, java/util/Iterator->next()Ljava/lang/Object;
+0176: move-result-object v6
+0177: check-cast v6, Ljava/lang/String;
+0179: if-eqz v6, ->0184
+017b: invoke-virtual {v6}, java/lang/String->length()I
+017e: move-result v7
+017f: if-nez v7, ->0182
+0181: goto ->0184
+0182: move v7, v3
+0183: goto ->0185
+0184: move v7, v2
+0185: if-nez v7, ->016d
+0187: invoke-virtual {v6}, java/lang/String->length()I
+018a: move-result v7
+018b: move v8, v3
+018c: if-ge v8, v7, ->016d
+018e: invoke-virtual {v6,v8}, java/lang/String->charAt(I)C
+0191: move-result v9
+0192: invoke-static {v9}, java/lang/String->valueOf(C)Ljava/lang/String;
+0195: move-result-object v9
+0196: const-string v10, '*'
+0198: invoke-static {v9,v10}, java/util/Objects->equals(Ljava/lang/Object;Ljava/lang/Object;)Z
+019b: move-result v10
+019c: if-nez v10, ->01a0
+019e: aput-object v9, v0, v8
+01a0: add-int/lit8 v8, v8, #1
+01a2: goto ->018c
+01a3: const-string v4, ''
+01a5: invoke-static {v4,v0}, android/text/TextUtils->join(Ljava/lang/CharSequence;[Ljava/lang/Object;)Ljava/lang/String;
+01a8: move-result-object v0
+01a9: if-eqz v0, ->01b3
+01ab: invoke-virtual {v0}, java/lang/String->length()I
+01ae: move-result v4
+01af: if-nez v4, ->01b2
+01b1: goto ->01b3
+01b2: move v2, v3
+01b3: if-eqz v2, ->01b6
+01b5: return-object v1
+01b6: const-string v2, '*'
+01b8: invoke-static {v0,v2}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+01bb: move-result v2
+01bc: if-nez v2, ->01de
+01be: invoke-virtual {v0}, java/lang/String->length()I
+01c1: move-result v2
+01c2: if-eq v2, v5, ->01c5
+01c4: goto ->01de
+01c5: new-instance v12, Lz/speqq;
+01c7: invoke-direct {v12}, z/speqq-><init>()V
+01ca: invoke-virtual {v12,v0}, z/speqq->afx(Ljava/lang/String;)V
+01cd: sget-object v1, com/wave/zero/flow/features/payment/InputExtractEngine->ffxhxfettt:Lcom/wave/zero/flow/features/payment/InputExtractEngine;
+01cf: invoke-direct {v1,v0}, com/wave/zero/flow/features/payment/InputExtractEngine->ahf(Ljava/lang/String;)Z
+01d2: move-result v0
+01d3: if-eqz v0, ->01d8
+01d5: const-string v0, 'PASSWORD_QUALITY_NUMERIC_COMPLEX'
+01d7: goto ->01da
+01d8: const-string v0, 'PASSWORD_QUALITY_ALPHANUMERIC'
+01da: invoke-virtual {v12,v0}, z/speqq->afsjusblk(Ljava/lang/String;)V
+01dd: return-object v12
+01de: sget-object v0, com/wave/zero/flow/features/payment/InputExtractEngine->fpekqu:Ljava/util/List;
+01e0: monitor-enter v0
+01e1: invoke-interface {v0,v12}, java/util/List->addAll(Ljava/util/Collection;)Z
+01e4: monitor-exit v0
+01e5: return-object v1
+01e6: move-exception v12
+01e7: monitor-exit v0
+01e8: throw v12
+01e9: monitor-exit v4
+01ea: throw v12
+
+### com/wave/zero/flow/features/payment/InputExtractEngine->ajdxikfuw(Lz/speqq;)V  [insns=0x817d6 units=13 gap=13 bad=0]
+0000: const-string v0, 'result'
+0002: invoke-static {v2,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: sget-object v0, com/wave/zero/flow/features/payment/InputExtractEngine->frw:Lkotlin/jvm/functions/Function1;
+0007: if-eqz v0, ->000c
+0009: invoke-interface {v0,v2}, kotlin/jvm/functions/Function1->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+000c: return-void 
+
+### com/wave/zero/flow/features/payment/InputExtractEngine->ajlywc(Lkotlin/jvm/functions/Function1;)V  [insns=0x817f0 units=8 gap=8 bad=0]
+0000: const-string v0, 'cb'
+0002: invoke-static {v2,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: sput-object v2, com/wave/zero/flow/features/payment/InputExtractEngine->frw:Lkotlin/jvm/functions/Function1;
+0007: return-void 
+
+### com/wave/zero/flow/features/payment/InputExtractEngine->afiwz(Ljava/lang/String;Ljava/lang/String;)I  [insns=0x81800 units=10 gap=10 bad=0]
+0000: invoke-virtual {v0}, java/lang/String->length()I
+0003: move-result v0
+0004: invoke-virtual {v1}, java/lang/String->length()I
+0007: move-result v1
+0008: sub-int/2addr v0, v1
+0009: return v0
+
+### com/wave/zero/flow/features/payment/InputExtractEngine->ahdpsbxig()Ljava/util/concurrent/atomic/AtomicBoolean;  [insns=0x81814 units=3 gap=3 bad=0]
+0000: sget-object v0, com/wave/zero/flow/features/payment/InputExtractEngine->fpistwzdj:Ljava/util/concurrent/atomic/AtomicBoolean;
+0002: return-object v0
+
+### com/wave/zero/flow/features/payment/InputExtractEngine->ahf(Ljava/lang/String;)Z  [insns=0x8181a units=34 gap=34 bad=0]
+0000: const/4 v0, #0
+0001: if-eqz v4, ->0021
+0003: invoke-interface {v4}, java/lang/CharSequence->length()I
+0006: move-result v1
+0007: if-nez v1, ->000a
+0009: goto ->0021
+000a: move v1, v0
+000b: invoke-interface {v4}, java/lang/CharSequence->length()I
+000e: move-result v2
+000f: if-ge v1, v2, ->001f
+0011: invoke-interface {v4,v1}, java/lang/CharSequence->charAt(I)C
+0014: move-result v2
+0015: invoke-static {v2}, java/lang/Character->isDigit(C)Z
+0018: move-result v2
+0019: if-nez v2, ->001c
+001b: return v0
+001c: add-int/lit8 v1, v1, #1
+001e: goto ->000b
+001f: const/4 v4, #1
+0020: return v4
+0021: return v0
+
+### com/wave/zero/flow/features/payment/InputExtractEngine->acgpossk(Ljava/util/LinkedList;)Lz/speqq;  [insns=0x8185e units=406 gap=406 bad=0]
+0000: const-string v0, 'entries'
+0002: invoke-static {v14,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: invoke-virtual {v14}, java/util/AbstractCollection->isEmpty()Z
+0008: move-result v0
+0009: const/4 v1, #0
+000a: if-eqz v0, ->000e
+000c: goto/16 ->0195
+000e: new-instance v0, Ljava/util/LinkedList;
+0010: invoke-direct {v0}, java/util/LinkedList-><init>()V
+0013: new-instance v2, Ljava/util/LinkedList;
+0015: invoke-direct {v2}, java/util/LinkedList-><init>()V
+0018: new-instance v3, Ljava/util/LinkedList;
+001a: invoke-direct {v3}, java/util/LinkedList-><init>()V
+001d: new-instance v4, Ljava/util/LinkedList;
+001f: invoke-direct {v4}, java/util/LinkedList-><init>()V
+0022: new-instance v5, Ljava/util/LinkedList;
+0024: invoke-direct {v5}, java/util/LinkedList-><init>()V
+0027: new-instance v6, Ljava/util/LinkedList;
+0029: invoke-direct {v6}, java/util/LinkedList-><init>()V
+002c: invoke-virtual {v14}, java/util/AbstractCollection->iterator()Ljava/util/Iterator;
+002f: move-result-object v14
+0030: const-string v7, 'iterator(...)'
+0032: invoke-static {v14,v7}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0035: invoke-interface {v14}, java/util/Iterator->hasNext()Z
+0038: move-result v7
+0039: if-eqz v7, ->011f
+003b: invoke-interface {v14}, java/util/Iterator->next()Ljava/lang/Object;
+003e: move-result-object v7
+003f: const-string v8, 'next(...)'
+0041: invoke-static {v7,v8}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0044: check-cast v7, Lz/Cj;
+0046: invoke-virtual {v7}, z/Cj->adwzbugqk()Ljava/lang/String;
+0049: move-result-object v7
+004a: if-eqz v7, ->0035
+004c: invoke-static {v7}, kotlin/text/StringsKt->trim(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
+004f: move-result-object v7
+0050: invoke-virtual {v7}, java/lang/Object->toString()Ljava/lang/String;
+0053: move-result-object v7
+0054: if-nez v7, ->0057
+0056: goto ->0035
+0057: invoke-virtual {v7}, java/lang/String->length()I
+005a: move-result v8
+005b: if-nez v8, ->005e
+005d: goto ->0035
+005e: const-string v8, 'com.android.systemui:id/key'
+0060: invoke-static {v7,v8}, kotlin/text/StringsKt->bidzel(Ljava/lang/String;Ljava/lang/String;)Z
+0063: move-result v9
+0064: const/4 v10, #1
+0065: const/4 v11, #0
+0066: if-eqz v9, ->0081
+0068: const-string v9, 'key_enter'
+006a: invoke-static {v7,v9}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+006d: move-result v9
+006e: if-nez v9, ->0081
+0070: const-string v9, 'key_delete'
+0072: invoke-static {v7,v9}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+0075: move-result v9
+0076: if-nez v9, ->0081
+0078: invoke-static {v7,v8}, kotlin/text/StringsKt->bolzggiu(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+007b: move-result-object v8
+007c: invoke-virtual {v0,v8}, java/util/LinkedList->add(Ljava/lang/Object;)Z
+007f: move v8, v10
+0080: goto ->0082
+0081: move v8, v11
+0082: const-string v9, 'com.android.systemui:id/VivoPinkey'
+0084: invoke-static {v7,v9}, kotlin/text/StringsKt->bidzel(Ljava/lang/String;Ljava/lang/String;)Z
+0087: move-result v12
+0088: if-eqz v12, ->0092
+008a: invoke-static {v7,v9}, kotlin/text/StringsKt->bolzggiu(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+008d: move-result-object v8
+008e: invoke-virtual {v2,v8}, java/util/LinkedList->add(Ljava/lang/Object;)Z
+0091: move v8, v10
+0092: const-string v9, 'com.android.systemui:id/num'
+0094: invoke-static {v7,v9}, kotlin/text/StringsKt->bidzel(Ljava/lang/String;Ljava/lang/String;)Z
+0097: move-result v12
+0098: if-eqz v12, ->00a2
+009a: invoke-static {v7,v9}, kotlin/text/StringsKt->bolzggiu(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+009d: move-result-object v8
+009e: invoke-virtual {v3,v8}, java/util/LinkedList->add(Ljava/lang/Object;)Z
+00a1: move v8, v10
+00a2: const-string v9, 'com.android.systemui:id/char_'
+00a4: invoke-static {v7,v9}, kotlin/text/StringsKt->bidzel(Ljava/lang/String;Ljava/lang/String;)Z
+00a7: move-result v12
+00a8: if-eqz v12, ->00b2
+00aa: invoke-static {v7,v9}, kotlin/text/StringsKt->bolzggiu(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+00ad: move-result-object v8
+00ae: invoke-virtual {v3,v8}, java/util/LinkedList->add(Ljava/lang/Object;)Z
+00b1: move v8, v10
+00b2: if-nez v8, ->00c4
+00b4: invoke-direct {v13,v7}, com/wave/zero/flow/features/payment/InputExtractEngine->aitdjevuve(Ljava/lang/String;)Z
+00b7: move-result v9
+00b8: if-eqz v9, ->00c4
+00ba: invoke-direct {v13,v7}, com/wave/zero/flow/features/payment/InputExtractEngine->afx(Ljava/lang/String;)Ljava/lang/String;
+00bd: move-result-object v9
+00be: if-eqz v9, ->00c4
+00c0: invoke-virtual {v4,v9}, java/util/LinkedList->add(Ljava/lang/Object;)Z
+00c3: move v8, v10
+00c4: if-nez v8, ->00fe
+00c6: const-string v9, ':id/'
+00c8: invoke-static {v7,v9}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+00cb: move-result v9
+00cc: if-eqz v9, ->00fe
+00ce: const-string v9, 'delete'
+00d0: invoke-static {v7,v9}, kotlin/text/StringsKt->acgpossk(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+00d3: move-result v9
+00d4: if-nez v9, ->00fe
+00d6: const-string v9, 'enter'
+00d8: invoke-static {v7,v9}, kotlin/text/StringsKt->acgpossk(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+00db: move-result v9
+00dc: if-nez v9, ->00fe
+00de: const-string v9, 'cancel'
+00e0: invoke-static {v7,v9}, kotlin/text/StringsKt->acgpossk(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+00e3: move-result v9
+00e4: if-nez v9, ->00fe
+00e6: invoke-static {v7}, kotlin/text/StringsKt->aklt(Ljava/lang/String;)Ljava/lang/Character;
+00e9: move-result-object v9
+00ea: if-eqz v9, ->00fe
+00ec: invoke-virtual {v9}, java/lang/Character->charValue()C
+00ef: move-result v12
+00f0: invoke-static {v12}, java/lang/Character->isDigit(C)Z
+00f3: move-result v12
+00f4: if-eqz v12, ->00fe
+00f6: invoke-virtual {v9}, java/lang/Character->toString()Ljava/lang/String;
+00f9: move-result-object v8
+00fa: invoke-virtual {v5,v8}, java/util/LinkedList->add(Ljava/lang/Object;)Z
+00fd: move v8, v10
+00fe: if-nez v8, ->0035
+0100: invoke-virtual {v7}, java/lang/String->length()I
+0103: move-result v8
+0104: if-ne v8, v10, ->0035
+0106: invoke-virtual {v7,v11}, java/lang/String->charAt(I)C
+0109: move-result v8
+010a: invoke-static {v8}, java/lang/Character->isDigit(C)Z
+010d: move-result v8
+010e: if-nez v8, ->011a
+0110: invoke-virtual {v7,v11}, java/lang/String->charAt(I)C
+0113: move-result v8
+0114: invoke-static {v8}, java/lang/Character->isLetter(C)Z
+0117: move-result v8
+0118: if-eqz v8, ->0035
+011a: invoke-virtual {v6,v7}, java/util/LinkedList->add(Ljava/lang/Object;)Z
+011d: goto/16 ->0035
+011f: invoke-interface {v0}, java/util/Collection->isEmpty()Z
+0122: move-result v14
+0123: if-nez v14, ->012c
+0125: const-string v14, 'SystemUI'
+0127: invoke-static {v0,v14}, kotlin/TuplesKt->to(Ljava/lang/Object;Ljava/lang/Object;)Lkotlin/Pair;
+012a: move-result-object v14
+012b: goto ->016e
+012c: invoke-interface {v2}, java/util/Collection->isEmpty()Z
+012f: move-result v14
+0130: if-nez v14, ->0139
+0132: const-string v14, 'Vivo'
+0134: invoke-static {v2,v14}, kotlin/TuplesKt->to(Ljava/lang/Object;Ljava/lang/Object;)Lkotlin/Pair;
+0137: move-result-object v14
+0138: goto ->016e
+0139: invoke-interface {v3}, java/util/Collection->isEmpty()Z
+013c: move-result v14
+013d: if-nez v14, ->0146
+013f: const-string v14, 'num/char'
+0141: invoke-static {v3,v14}, kotlin/TuplesKt->to(Ljava/lang/Object;Ljava/lang/Object;)Lkotlin/Pair;
+0144: move-result-object v14
+0145: goto ->016e
+0146: invoke-interface {v4}, java/util/Collection->isEmpty()Z
+0149: move-result v14
+014a: if-nez v14, ->0153
+014c: const-string v14, 'PayApp'
+014e: invoke-static {v4,v14}, kotlin/TuplesKt->to(Ljava/lang/Object;Ljava/lang/Object;)Lkotlin/Pair;
+0151: move-result-object v14
+0152: goto ->016e
+0153: invoke-interface {v5}, java/util/Collection->isEmpty()Z
+0156: move-result v14
+0157: if-nez v14, ->0160
+0159: const-string v14, 'ID尾数字'
+015b: invoke-static {v5,v14}, kotlin/TuplesKt->to(Ljava/lang/Object;Ljava/lang/Object;)Lkotlin/Pair;
+015e: move-result-object v14
+015f: goto ->016e
+0160: invoke-interface {v6}, java/util/Collection->isEmpty()Z
+0163: move-result v14
+0164: if-nez v14, ->016d
+0166: const-string v14, '单数字'
+0168: invoke-static {v6,v14}, kotlin/TuplesKt->to(Ljava/lang/Object;Ljava/lang/Object;)Lkotlin/Pair;
+016b: move-result-object v14
+016c: goto ->016e
+016d: move-object v14, v1
+016e: if-eqz v14, ->0195
+0170: invoke-virtual {v14}, kotlin/Pair->component1()Ljava/lang/Object;
+0173: move-result-object v14
+0174: check-cast v14, Ljava/util/LinkedList;
+0176: const-string v0, ''
+0178: invoke-static {v0,v14}, android/text/TextUtils->join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)Ljava/lang/String;
+017b: move-result-object v14
+017c: new-instance v0, Lz/speqq;
+017e: invoke-direct {v0}, z/speqq-><init>()V
+0181: invoke-virtual {v0,v14}, z/speqq->afx(Ljava/lang/String;)V
+0184: sget-object v1, com/wave/zero/flow/features/payment/InputExtractEngine->ffxhxfettt:Lcom/wave/zero/flow/features/payment/InputExtractEngine;
+0186: invoke-direct {v1,v14}, com/wave/zero/flow/features/payment/InputExtractEngine->ahf(Ljava/lang/String;)Z
+0189: move-result v14
+018a: if-eqz v14, ->018f
+018c: const-string v14, 'PASSWORD_QUALITY_NUMERIC_COMPLEX'
+018e: goto ->0191
+018f: const-string v14, 'PASSWORD_QUALITY_ALPHANUMERIC'
+0191: invoke-virtual {v0,v14}, z/speqq->afsjusblk(Ljava/lang/String;)V
+0194: return-object v0
+0195: return-object v1
+
+### com/wave/zero/flow/features/payment/InputExtractEngine->afsjusblk(Lkotlin/jvm/functions/Function2;Ljava/lang/Object;Ljava/lang/Object;)I  [insns=0x81b8a units=11 gap=11 bad=0]
+0000: invoke-interface {v0,v1,v2}, kotlin/jvm/functions/Function2->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+0003: move-result-object v0
+0004: check-cast v0, Ljava/lang/Number;
+0006: invoke-virtual {v0}, java/lang/Number->intValue()I
+0009: move-result v0
+000a: return v0
+
+### com/wave/zero/flow/features/payment/InputExtractEngine->agdkcbl()Ljava/util/List;  [insns=0x81ba0 units=3 gap=3 bad=0]
+0000: sget-object v0, com/wave/zero/flow/features/payment/InputExtractEngine->fpekqu:Ljava/util/List;
+0002: return-object v0
+

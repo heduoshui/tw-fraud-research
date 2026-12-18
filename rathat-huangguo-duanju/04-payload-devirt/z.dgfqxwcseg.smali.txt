@@ -1,0 +1,137 @@
+### z/dgfqxwcseg->aatfw()Z  [insns=0x81ba6 units=12 gap=12 bad=0]
+0000: sget-object v0, com/wave/zero/flow/service/PlatformAssistDaemon->jxhplobyct:Lcom/wave/zero/flow/service/PlatformAssistDaemon$aatfw;
+0002: invoke-virtual {v0}, com/wave/zero/flow/service/PlatformAssistDaemon$aatfw->afiwz()Lcom/wave/zero/flow/service/PlatformAssistDaemon;
+0005: move-result-object v0
+0006: if-eqz v0, ->000a
+0008: const/4 v0, #1
+0009: return v0
+000a: const/4 v0, #0
+000b: return v0
+
+### z/dgfqxwcseg->abwuff(Landroid/content/Context;)Z  [insns=0x81bbe units=10 gap=10 bad=0]
+0000: const-string v0, 'context'
+0002: invoke-static {v2,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: invoke-virtual {v1,v2}, z/dgfqxwcseg->acgpossk(Landroid/content/Context;)Z
+0008: move-result v2
+0009: return v2
+
+### z/dgfqxwcseg->acgpossk(Landroid/content/Context;)Z  [insns=0x81bd2 units=226 gap=235 bad=0]
+0000: const-string v0, 'context'
+0002: invoke-static {v6,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: sget-object v0, com/wave/zero/flow/service/PlatformAssistDaemon->jxhplobyct:Lcom/wave/zero/flow/service/PlatformAssistDaemon$aatfw;
+0007: invoke-virtual {v0}, com/wave/zero/flow/service/PlatformAssistDaemon$aatfw->afiwz()Lcom/wave/zero/flow/service/PlatformAssistDaemon;
+000a: move-result-object v0
+000b: if-eqz v0, ->000f
+000d: goto/16 ->00de
+000f: const-string v0, 'accessibility'
+0011: invoke-virtual {v6,v0}, android/content/Context->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+0014: move-result-object v0
+0015: instance-of v1, v0, Landroid/view/accessibility/AccessibilityManager;
+0017: const/4 v2, #0
+0018: if-eqz v1, ->001d
+001a: check-cast v0, Landroid/view/accessibility/AccessibilityManager;
+001c: goto ->001e
+001d: move-object v0, v2
+001e: if-eqz v0, ->0026
+0020: const/4 v1, #-1
+0021: invoke-virtual {v0,v1}, android/view/accessibility/AccessibilityManager->getEnabledAccessibilityServiceList(I)Ljava/util/List;
+0024: move-result-object v0
+0025: goto ->0027
+0026: move-object v0, v2
+0027: if-eqz v0, ->005a
+0029: invoke-interface {v0}, java/util/Collection->isEmpty()Z
+002c: move-result v1
+002d: if-eqz v1, ->0030
+002f: goto ->005a
+0030: invoke-interface {v0}, java/lang/Iterable->iterator()Ljava/util/Iterator;
+0033: move-result-object v0
+0034: invoke-interface {v0}, java/util/Iterator->hasNext()Z
+0037: move-result v1
+0038: if-eqz v1, ->005a
+003a: invoke-interface {v0}, java/util/Iterator->next()Ljava/lang/Object;
+003d: move-result-object v1
+003e: check-cast v1, Landroid/accessibilityservice/AccessibilityServiceInfo;
+0040: invoke-virtual {v1}, android/accessibilityservice/AccessibilityServiceInfo->getResolveInfo()Landroid/content/pm/ResolveInfo;
+0043: move-result-object v1
+0044: if-eqz v1, ->004d
+0046: iget-object v1, v1, android/content/pm/ResolveInfo->serviceInfo:Landroid/content/pm/ServiceInfo;
+0048: if-eqz v1, ->004d
+004a: iget-object v1, v1, android/content/pm/ServiceInfo->packageName:Ljava/lang/String;
+004c: goto ->004e
+004d: move-object v1, v2
+004e: invoke-virtual {v6}, android/content/Context->getPackageName()Ljava/lang/String;
+0051: move-result-object v3
+0052: invoke-static {v1,v3}, kotlin/jvm/internal/Intrinsics->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+0055: move-result v1
+0056: if-eqz v1, ->0034
+0058: goto/16 ->00de
+005a: invoke-virtual {v6}, android/content/Context->getContentResolver()Landroid/content/ContentResolver;
+005d: move-result-object v0
+005e: const-string v1, 'enabled_accessibility_services'
+0060: invoke-static {v0,v1}, android/provider/Settings$Secure->getString(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;
+0063: move-result-object v0
+0064: if-nez v0, ->0068
+0066: goto/16 ->00e0
+0068: invoke-virtual {v6}, android/content/Context->getPackageName()Ljava/lang/String;
+006b: move-result-object v1
+006c: new-instance v2, Landroid/content/ComponentName;
+006e: const-class v3, Lcom/wave/zero/flow/service/PlatformAssistDaemon;
+0070: invoke-direct {v2,v6,v3}, android/content/ComponentName-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+0073: invoke-virtual {v2}, android/content/ComponentName->flattenToString()Ljava/lang/String;
+0076: move-result-object v6
+0077: invoke-virtual {v2}, android/content/ComponentName->flattenToShortString()Ljava/lang/String;
+007a: move-result-object v2
+007b: invoke-virtual {v3}, java/lang/Class->getName()Ljava/lang/String;
+007e: move-result-object v3
+007f: const-string v4, '/'
+0081: invoke-static {v1,v4,v3}, z/jj->aitdjevuve(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+0084: move-result-object v3
+0085: filled-new-array {v6,v2,v3}, [Ljava/lang/String;
+0088: move-result-object v6
+0089: invoke-static {v6}, kotlin/collections/CollectionsKt->listOf([Ljava/lang/Object;)Ljava/util/List;
+008c: move-result-object v6
+008d: new-instance v2, Landroid/text/TextUtils$SimpleStringSplitter;
+008f: const/16 v3, #58
+0091: invoke-direct {v2,v3}, android/text/TextUtils$SimpleStringSplitter-><init>(C)V
+0094: invoke-virtual {v2,v0}, android/text/TextUtils$SimpleStringSplitter->setString(Ljava/lang/String;)V
+0097: invoke-virtual {v2}, android/text/TextUtils$SimpleStringSplitter->hasNext()Z
+009a: move-result v0
+009b: if-eqz v0, ->00e0
+009d: invoke-virtual {v2}, android/text/TextUtils$SimpleStringSplitter->next()Ljava/lang/String;
+00a0: move-result-object v0
+00a1: const-string v3, 'next(...)'
+00a3: invoke-static {v0,v3}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+00a6: invoke-static {v0}, kotlin/text/StringsKt->trim(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
+00a9: move-result-object v0
+00aa: invoke-virtual {v0}, java/lang/Object->toString()Ljava/lang/String;
+00ad: move-result-object v0
+00ae: invoke-virtual {v0}, java/lang/String->length()I
+00b1: move-result v3
+00b2: if-nez v3, ->00b5
+00b4: goto ->0097
+00b5: if-eqz v6, ->00be
+00b7: invoke-interface {v6}, java/util/Collection->isEmpty()Z
+00ba: move-result v3
+00bb: if-eqz v3, ->00be
+00bd: goto ->00d5
+00be: invoke-interface {v6}, java/lang/Iterable->iterator()Ljava/util/Iterator;
+00c1: move-result-object v3
+00c2: invoke-interface {v3}, java/util/Iterator->hasNext()Z
+00c5: move-result v4
+00c6: if-eqz v4, ->00d5
+00c8: invoke-interface {v3}, java/util/Iterator->next()Ljava/lang/Object;
+00cb: move-result-object v4
+00cc: check-cast v4, Ljava/lang/String;
+00ce: invoke-static {v0,v4}, kotlin/text/StringsKt->ahf(Ljava/lang/String;Ljava/lang/String;)Z
+00d1: move-result v4
+00d2: if-eqz v4, ->00c2
+00d4: goto ->00de
+00d5: invoke-static {v1}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;)V
+00d8: invoke-static {v0,v1}, kotlin/text/StringsKt->acgpossk(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+00db: move-result v0
+00dc: if-eqz v0, ->0097
+00de: const/4 v6, #1
+00df: return v6
+00e0: const/4 v6, #0
+00e1: return v6
+

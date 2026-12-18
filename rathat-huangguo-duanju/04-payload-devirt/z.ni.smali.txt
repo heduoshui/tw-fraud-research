@@ -1,0 +1,76 @@
+### z/ni->agdkcbl(Ljava/lang/String;Ljava/lang/String;)V  [insns=0x7a15c units=83 gap=92 bad=0]
+0000: const-string v0, 'password'
+0002: invoke-static {v5,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: const-string v1, 'packageName'
+0007: invoke-static {v6,v1}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+000a: invoke-interface {v5}, java/lang/CharSequence->length()I
+000d: move-result v1
+000e: if-nez v1, ->0011
+0010: return-void 
+0011: iget-object v1, v4, z/ni->abwuff:Ljava/util/concurrent/CopyOnWriteArrayList;
+0013: new-instance v2, Lkotlin/Pair;
+0015: invoke-direct {v2,v5,v6}, kotlin/Pair-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+0018: invoke-virtual {v1,v2}, java/util/concurrent/CopyOnWriteArrayList->add(Ljava/lang/Object;)Z
+001b: new-instance v1, Lorg/json/JSONObject;
+001d: invoke-direct {v1}, org/json/JSONObject-><init>()V
+0020: const-string v2, 'type'
+0022: const-string v3, 'password_capture'
+0024: invoke-virtual {v1,v2,v3}, org/json/JSONObject->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+0027: invoke-virtual {v1,v0,v5}, org/json/JSONObject->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+002a: const-string v5, 'package'
+002c: invoke-virtual {v1,v5,v6}, org/json/JSONObject->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+002f: const-string v5, 'timestamp'
+0031: invoke-static {}, java/lang/System->currentTimeMillis()J
+0034: move-result-wide v2
+0035: invoke-virtual {v1,v5,v2,v3}, org/json/JSONObject->put(Ljava/lang/String;J)Lorg/json/JSONObject;
+0038: iget-object v5, v4, z/ni->aatfw:Lz/Mp;
+003a: if-eqz v5, ->0044
+003c: const-string v6, 'payment_data'
+003e: invoke-virtual {v5,v6,v1}, z/Mp->atann(Ljava/lang/String;Lorg/json/JSONObject;)V
+0041: return-void 
+0042: move-exception v5
+0043: goto ->0045
+0044: return-void 
+0045: sget-object v6, z/Hb->aatfw:Lz/Hb;
+0047: invoke-virtual {v5}, java/lang/Throwable->getMessage()Ljava/lang/String;
+004a: move-result-object v5
+004b: const-string v0, '发送密码数据失败: '
+004d: const-string v1, 'PaymentModule'
+004f: invoke-static {v0,v5,v6,v1}, z/rdhgeljl->awabjxeyau(Ljava/lang/String;Ljava/lang/String;Lz/Hb;Ljava/lang/String;)V
+0052: return-void 
+
+### z/ni->afsjusblk()Ljava/util/List;  [insns=0x7a214 units=7 gap=7 bad=0]
+0000: iget-object v0, v1, z/ni->abwuff:Ljava/util/concurrent/CopyOnWriteArrayList;
+0002: invoke-static {v0}, kotlin/collections/CollectionsKt->toList(Ljava/lang/Iterable;)Ljava/util/List;
+0005: move-result-object v0
+0006: return-object v0
+
+### z/ni->afiwz()Lz/ni;  [insns=0x7a222 units=7 gap=7 bad=0]
+0000: sget-object v0, z/ni->acgpossk:Lz/ni$aatfw;
+0002: invoke-virtual {v0}, z/ni$aatfw->aatfw()Lz/ni;
+0005: move-result-object v0
+0006: return-object v0
+
+### z/ni->acgpossk()V  [insns=0x7a230 units=6 gap=6 bad=0]
+0000: iget-object v0, v1, z/ni->abwuff:Ljava/util/concurrent/CopyOnWriteArrayList;
+0002: invoke-virtual {v0}, java/util/concurrent/CopyOnWriteArrayList->clear()V
+0005: return-void 
+
+### z/ni->adwzbugqk()V  [insns=0x7a23c units=11 gap=11 bad=0]
+0000: iget-object v0, v1, z/ni->abwuff:Ljava/util/concurrent/CopyOnWriteArrayList;
+0002: invoke-virtual {v0}, java/util/concurrent/CopyOnWriteArrayList->clear()V
+0005: const/4 v0, #0
+0006: iput-object v0, v1, z/ni->aatfw:Lz/Mp;
+0008: sput-object v0, z/ni->afiwz:Lz/ni;
+000a: return-void 
+
+### z/ni->ahdpsbxig(Lz/Mp;)V  [insns=0x7a252 units=3 gap=3 bad=0]
+0000: iput-object v1, v0, z/ni->aatfw:Lz/Mp;
+0002: return-void 
+
+### z/ni->afx()Lz/ni;  [insns=0x7a258 units=7 gap=7 bad=0]
+0000: sget-object v0, z/ni->acgpossk:Lz/ni$aatfw;
+0002: invoke-virtual {v0}, z/ni$aatfw->abwuff()Lz/ni;
+0005: move-result-object v0
+0006: return-object v0
+

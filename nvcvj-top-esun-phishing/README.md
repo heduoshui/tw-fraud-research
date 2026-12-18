@@ -132,5 +132,5 @@ At the time of the check (2026-12-17 07:02 UTC) the domain was **not listed** in
 
 The two screenshots and HTML snapshots from this report are available on request. SHA-256 values are given in section 5.
 
-Independent security researcher, mark@nullward.tech
+Independent security researcher
 mark@nullward.tech

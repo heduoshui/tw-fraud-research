@@ -1,0 +1,137 @@
+### z/W6->aatfw()Ljava/util/List;  [insns=0x7ae2a units=9 gap=9 bad=0]
+0000: iget-object v0, v1, z/W6->adwzbugqk:Lkotlin/Lazy;
+0002: invoke-interface {v0}, kotlin/Lazy->getValue()Ljava/lang/Object;
+0005: move-result-object v0
+0006: check-cast v0, Ljava/util/List;
+0008: return-object v0
+
+### z/W6->equals(Ljava/lang/Object;)Z  [insns=0x7ae3c units=50 gap=50 bad=0]
+0000: instance-of v0, v3, Lz/W6;
+0002: if-eqz v0, ->0030
+0004: check-cast v3, Lz/W6;
+0006: iget-object v0, v3, z/W6->aatfw:Lz/Yr;
+0008: iget-object v1, v2, z/W6->aatfw:Lz/Yr;
+000a: if-ne v0, v1, ->0030
+000c: iget-object v0, v3, z/W6->abwuff:Lz/srpiizt;
+000e: iget-object v1, v2, z/W6->abwuff:Lz/srpiizt;
+0010: invoke-static {v0,v1}, kotlin/jvm/internal/Intrinsics->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+0013: move-result v0
+0014: if-eqz v0, ->0030
+0016: invoke-virtual {v3}, z/W6->aatfw()Ljava/util/List;
+0019: move-result-object v0
+001a: invoke-virtual {v2}, z/W6->aatfw()Ljava/util/List;
+001d: move-result-object v1
+001e: invoke-static {v0,v1}, kotlin/jvm/internal/Intrinsics->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+0021: move-result v0
+0022: if-eqz v0, ->0030
+0024: iget-object v3, v3, z/W6->acgpossk:Ljava/util/List;
+0026: iget-object v0, v2, z/W6->acgpossk:Ljava/util/List;
+0028: invoke-static {v3,v0}, kotlin/jvm/internal/Intrinsics->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+002b: move-result v3
+002c: if-eqz v3, ->0030
+002e: const/4 v3, #1
+002f: return v3
+0030: const/4 v3, #0
+0031: return v3
+
+### z/W6->toString()Ljava/lang/String;  [insns=0x7aea0 units=162 gap=162 bad=0]
+0000: invoke-virtual {v6}, z/W6->aatfw()Ljava/util/List;
+0003: move-result-object v0
+0004: new-instance v1, Ljava/util/ArrayList;
+0006: invoke-static {v0}, kotlin/collections/CollectionsKt->afsjusblk(Ljava/lang/Iterable;)I
+0009: move-result v2
+000a: invoke-direct {v1,v2}, java/util/ArrayList-><init>(I)V
+000d: invoke-interface {v0}, java/lang/Iterable->iterator()Ljava/util/Iterator;
+0010: move-result-object v0
+0011: invoke-interface {v0}, java/util/Iterator->hasNext()Z
+0014: move-result v2
+0015: const-string v3, 'type'
+0017: if-eqz v2, ->0039
+0019: invoke-interface {v0}, java/util/Iterator->next()Ljava/lang/Object;
+001c: move-result-object v2
+001d: check-cast v2, Ljava/security/cert/Certificate;
+001f: instance-of v4, v2, Ljava/security/cert/X509Certificate;
+0021: if-eqz v4, ->002e
+0023: check-cast v2, Ljava/security/cert/X509Certificate;
+0025: invoke-virtual {v2}, java/security/cert/X509Certificate->getSubjectDN()Ljava/security/Principal;
+0028: move-result-object v2
+0029: invoke-virtual {v2}, java/lang/Object->toString()Ljava/lang/String;
+002c: move-result-object v2
+002d: goto ->0035
+002e: invoke-virtual {v2}, java/security/cert/Certificate->getType()Ljava/lang/String;
+0031: move-result-object v2
+0032: invoke-static {v2,v3}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0035: invoke-virtual {v1,v2}, java/util/ArrayList->add(Ljava/lang/Object;)Z
+0038: goto ->0011
+0039: invoke-virtual {v1}, java/lang/Object->toString()Ljava/lang/String;
+003c: move-result-object v0
+003d: new-instance v1, Ljava/lang/StringBuilder;
+003f: const-string v2, 'Handshake{tlsVersion='
+0041: invoke-direct {v1,v2}, java/lang/StringBuilder-><init>(Ljava/lang/String;)V
+0044: iget-object v2, v6, z/W6->aatfw:Lz/Yr;
+0046: invoke-virtual {v1,v2}, java/lang/StringBuilder->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+0049: const-string v2, ' cipherSuite='
+004b: invoke-virtual {v1,v2}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+004e: iget-object v2, v6, z/W6->abwuff:Lz/srpiizt;
+0050: invoke-virtual {v1,v2}, java/lang/StringBuilder->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+0053: const-string v2, ' peerCertificates='
+0055: invoke-virtual {v1,v2}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0058: invoke-virtual {v1,v0}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+005b: const-string v0, ' localCertificates='
+005d: invoke-virtual {v1,v0}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0060: new-instance v0, Ljava/util/ArrayList;
+0062: iget-object v2, v6, z/W6->acgpossk:Ljava/util/List;
+0064: invoke-static {v2}, kotlin/collections/CollectionsKt->afsjusblk(Ljava/lang/Iterable;)I
+0067: move-result v4
+0068: invoke-direct {v0,v4}, java/util/ArrayList-><init>(I)V
+006b: invoke-interface {v2}, java/lang/Iterable->iterator()Ljava/util/Iterator;
+006e: move-result-object v2
+006f: invoke-interface {v2}, java/util/Iterator->hasNext()Z
+0072: move-result v4
+0073: if-eqz v4, ->0095
+0075: invoke-interface {v2}, java/util/Iterator->next()Ljava/lang/Object;
+0078: move-result-object v4
+0079: check-cast v4, Ljava/security/cert/Certificate;
+007b: instance-of v5, v4, Ljava/security/cert/X509Certificate;
+007d: if-eqz v5, ->008a
+007f: check-cast v4, Ljava/security/cert/X509Certificate;
+0081: invoke-virtual {v4}, java/security/cert/X509Certificate->getSubjectDN()Ljava/security/Principal;
+0084: move-result-object v4
+0085: invoke-virtual {v4}, java/lang/Object->toString()Ljava/lang/String;
+0088: move-result-object v4
+0089: goto ->0091
+008a: invoke-virtual {v4}, java/security/cert/Certificate->getType()Ljava/lang/String;
+008d: move-result-object v4
+008e: invoke-static {v4,v3}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0091: invoke-virtual {v0,v4}, java/util/ArrayList->add(Ljava/lang/Object;)Z
+0094: goto ->006f
+0095: invoke-virtual {v1,v0}, java/lang/StringBuilder->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+0098: const/16 v0, #125
+009a: invoke-virtual {v1,v0}, java/lang/StringBuilder->append(C)Ljava/lang/StringBuilder;
+009d: invoke-virtual {v1}, java/lang/StringBuilder->toString()Ljava/lang/String;
+00a0: move-result-object v0
+00a1: return-object v0
+
+### z/W6->hashCode()I  [insns=0x7afe4 units=38 gap=38 bad=0]
+0000: iget-object v0, v2, z/W6->aatfw:Lz/Yr;
+0002: invoke-virtual {v0}, java/lang/Object->hashCode()I
+0005: move-result v0
+0006: add-int/lit16 v0, v0, #527
+0008: mul-int/lit8 v0, v0, #31
+000a: iget-object v1, v2, z/W6->abwuff:Lz/srpiizt;
+000c: invoke-virtual {v1}, java/lang/Object->hashCode()I
+000f: move-result v1
+0010: add-int/2addr v1, v0
+0011: mul-int/lit8 v1, v1, #31
+0013: invoke-virtual {v2}, z/W6->aatfw()Ljava/util/List;
+0016: move-result-object v0
+0017: invoke-virtual {v0}, java/lang/Object->hashCode()I
+001a: move-result v0
+001b: add-int/2addr v0, v1
+001c: mul-int/lit8 v0, v0, #31
+001e: iget-object v1, v2, z/W6->acgpossk:Ljava/util/List;
+0020: invoke-virtual {v1}, java/lang/Object->hashCode()I
+0023: move-result v1
+0024: add-int/2addr v1, v0
+0025: return v1
+

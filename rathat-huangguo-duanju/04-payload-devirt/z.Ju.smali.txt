@@ -1,0 +1,245 @@
+### z/Ju->abwuff()Z  [insns=0x5b338 units=15 gap=23 bad=0]
+0000: iget-object v0, v2, z/Ju->aatfw:Ljava/lang/Object;
+0002: monitor-enter v0
+0003: iget v1, v2, z/Ju->acgpossk:I
+0005: if-lez v1, ->0009
+0007: const/4 v1, #1
+0008: goto ->000a
+0009: const/4 v1, #0
+000a: monitor-exit v0
+000b: return v1
+000c: move-exception v1
+000d: monitor-exit v0
+000e: throw v1
+
+### z/Ju->adwzbugqk()V  [insns=0x5b366 units=38 gap=38 bad=0]
+0000: iget-object v0, v2, z/Ju->afsjusblk:Ljava/util/HashSet;
+0002: invoke-virtual {v0}, java/util/HashSet->isEmpty()Z
+0005: move-result v1
+0006: if-eqz v1, ->0009
+0008: goto ->0017
+0009: new-instance v1, Ljava/util/ArrayList;
+000b: invoke-direct {v1,v0}, java/util/ArrayList-><init>(Ljava/util/Collection;)V
+000e: invoke-virtual {v0}, java/util/HashSet->clear()V
+0011: invoke-virtual {v1}, java/util/ArrayList->size()I
+0014: move-result v0
+0015: if-gtz v0, ->0018
+0017: return-void 
+0018: const/4 v0, #0
+0019: invoke-virtual {v1,v0}, java/util/ArrayList->get(I)Ljava/lang/Object;
+001c: move-result-object v0
+001d: invoke-virtual {v0}, java/lang/Object->getClass()Ljava/lang/Class;
+0020: new-instance v0, Ljava/lang/ClassCastException;
+0022: invoke-direct {v0}, java/lang/ClassCastException-><init>()V
+0025: throw v0
+
+### z/Ju->acgpossk()V  [insns=0x5b3b2 units=82 gap=90 bad=0]
+0000: iget-object v0, v4, z/Ju->ajdxikfuw:Ljava/util/concurrent/atomic/AtomicInteger;
+0002: invoke-virtual {v0}, java/util/concurrent/atomic/AtomicInteger->decrementAndGet()I
+0005: move-result v0
+0006: if-gez v0, ->0013
+0008: iget-object v0, v4, z/Ju->ahf:Ljava/lang/String;
+000a: invoke-static {v0}, java/lang/String->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+000d: move-result-object v0
+000e: const-string v1, ' release without a matched acquire!'
+0010: invoke-virtual {v0,v1}, java/lang/String->concat(Ljava/lang/String;)Ljava/lang/String;
+0013: iget-object v0, v4, z/Ju->aatfw:Ljava/lang/Object;
+0015: monitor-enter v0
+0016: iget-boolean v1, v4, z/Ju->afx:Z
+0018: const/4 v2, #0
+0019: if-eqz v1, ->001e
+001b: invoke-static {v2}, android/text/TextUtils->isEmpty(Ljava/lang/CharSequence;)Z
+001e: iget-object v1, v4, z/Ju->aitdjevuve:Ljava/util/HashMap;
+0020: invoke-virtual {v1,v2}, java/util/HashMap->containsKey(Ljava/lang/Object;)Z
+0023: move-result v1
+0024: if-eqz v1, ->0040
+0026: iget-object v1, v4, z/Ju->aitdjevuve:Ljava/util/HashMap;
+0028: invoke-virtual {v1,v2}, java/util/HashMap->get(Ljava/lang/Object;)Ljava/lang/Object;
+002b: move-result-object v1
+002c: check-cast v1, Lz/qy;
+002e: if-eqz v1, ->004b
+0030: iget v3, v1, z/qy->aatfw:I
+0032: add-int/lit8 v3, v3, #-1
+0034: iput v3, v1, z/qy->aatfw:I
+0036: if-nez v3, ->004b
+0038: iget-object v1, v4, z/Ju->aitdjevuve:Ljava/util/HashMap;
+003a: invoke-virtual {v1,v2}, java/util/HashMap->remove(Ljava/lang/Object;)Ljava/lang/Object;
+003d: goto ->004b
+003e: move-exception v1
+003f: goto ->0050
+0040: iget-object v1, v4, z/Ju->ahf:Ljava/lang/String;
+0042: invoke-static {v1}, java/lang/String->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+0045: move-result-object v1
+0046: const-string v2, ' counter does not exist'
+0048: invoke-virtual {v1,v2}, java/lang/String->concat(Ljava/lang/String;)Ljava/lang/String;
+004b: invoke-virtual {v4}, z/Ju->afiwz()V
+004e: monitor-exit v0
+004f: return-void 
+0050: monitor-exit v0
+0051: throw v1
+
+### z/Ju->afiwz()V  [insns=0x5b466 units=155 gap=190 bad=0]
+0000: iget-object v0, v5, z/Ju->aatfw:Ljava/lang/Object;
+0002: monitor-enter v0
+0003: invoke-virtual {v5}, z/Ju->abwuff()Z
+0006: move-result v1
+0007: if-nez v1, ->000e
+0009: monitor-exit v0
+000a: return-void 
+000b: move-exception v1
+000c: goto/16 ->0099
+000e: iget-boolean v1, v5, z/Ju->afx:Z
+0010: const/4 v2, #0
+0011: if-eqz v1, ->001e
+0013: iget v1, v5, z/Ju->acgpossk:I
+0015: add-int/lit8 v1, v1, #-1
+0017: iput v1, v5, z/Ju->acgpossk:I
+0019: if-gtz v1, ->001c
+001b: goto ->0020
+001c: monitor-exit v0
+001d: return-void 
+001e: iput v2, v5, z/Ju->acgpossk:I
+0020: invoke-virtual {v5}, z/Ju->adwzbugqk()V
+0023: iget-object v1, v5, z/Ju->aitdjevuve:Ljava/util/HashMap;
+0025: invoke-virtual {v1}, java/util/HashMap->values()Ljava/util/Collection;
+0028: move-result-object v1
+0029: invoke-interface {v1}, java/util/Collection->iterator()Ljava/util/Iterator;
+002c: move-result-object v1
+002d: invoke-interface {v1}, java/util/Iterator->hasNext()Z
+0030: move-result v3
+0031: if-eqz v3, ->003c
+0033: invoke-interface {v1}, java/util/Iterator->next()Ljava/lang/Object;
+0036: move-result-object v3
+0037: check-cast v3, Lz/qy;
+0039: iput v2, v3, z/qy->aatfw:I
+003b: goto ->002d
+003c: iget-object v1, v5, z/Ju->aitdjevuve:Ljava/util/HashMap;
+003e: invoke-virtual {v1}, java/util/HashMap->clear()V
+0041: iget-object v1, v5, z/Ju->adwzbugqk:Ljava/util/concurrent/ScheduledFuture;
+0043: const/4 v3, #0
+0044: if-eqz v1, ->004f
+0046: invoke-interface {v1,v2}, java/util/concurrent/Future->cancel(Z)Z
+0049: iput-object v3, v5, z/Ju->adwzbugqk:Ljava/util/concurrent/ScheduledFuture;
+004b: const-wide/16 v1, #0
+004d: iput-wide v1, v5, z/Ju->afiwz:J
+004f: iget-object v1, v5, z/Ju->abwuff:Landroid/os/PowerManager$WakeLock;
+0051: invoke-virtual {v1}, android/os/PowerManager$WakeLock->isHeld()Z
+0054: move-result v1
+0055: if-eqz v1, ->008c
+0057: iget-object v1, v5, z/Ju->abwuff:Landroid/os/PowerManager$WakeLock;
+0059: invoke-virtual {v1}, android/os/PowerManager$WakeLock->release()V
+005c: iget-object v1, v5, z/Ju->agdkcbl:Lz/ly;
+005e: if-eqz v1, ->0097
+0060: iput-object v3, v5, z/Ju->agdkcbl:Lz/ly;
+0062: goto ->0097
+0063: move-exception v1
+0064: goto ->0085
+0065: move-exception v1
+0066: invoke-virtual {v1}, java/lang/Object->getClass()Ljava/lang/Class;
+0069: move-result-object v2
+006a: const-class v4, Ljava/lang/RuntimeException;
+006c: invoke-virtual {v2,v4}, java/lang/Object->equals(Ljava/lang/Object;)Z
+006f: move-result v2
+0070: if-eqz v2, ->0084
+0072: iget-object v1, v5, z/Ju->ahf:Ljava/lang/String;
+0074: invoke-static {v1}, java/lang/String->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+0077: move-result-object v1
+0078: const-string v2, ' failed to release!'
+007a: invoke-virtual {v1,v2}, java/lang/String->concat(Ljava/lang/String;)Ljava/lang/String;
+007d: iget-object v1, v5, z/Ju->agdkcbl:Lz/ly;
+007f: if-eqz v1, ->0097
+0081: iput-object v3, v5, z/Ju->agdkcbl:Lz/ly;
+0083: goto ->0097
+0084: throw v1
+0085: iget-object v2, v5, z/Ju->agdkcbl:Lz/ly;
+0087: if-eqz v2, ->008b
+0089: iput-object v3, v5, z/Ju->agdkcbl:Lz/ly;
+008b: throw v1
+008c: iget-object v1, v5, z/Ju->ahf:Ljava/lang/String;
+008e: invoke-static {v1}, java/lang/String->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+0091: move-result-object v1
+0092: const-string v2, ' should be held!'
+0094: invoke-virtual {v1,v2}, java/lang/String->concat(Ljava/lang/String;)Ljava/lang/String;
+0097: monitor-exit v0
+0098: return-void 
+0099: monitor-exit v0
+009a: throw v1
+
+### z/Ju->aatfw(J)V  [insns=0x5b5e2 units=155 gap=163 bad=0]
+0000: iget-object v0, v8, z/Ju->ajdxikfuw:Ljava/util/concurrent/atomic/AtomicInteger;
+0002: invoke-virtual {v0}, java/util/concurrent/atomic/AtomicInteger->incrementAndGet()I
+0005: sget-wide v0, z/Ju->ajquo:J
+0007: const-wide v2, #9223372036854775807
+000c: invoke-static {v2,v3,v0,v1}, java/lang/Math->min(JJ)J
+000f: move-result-wide v0
+0010: const-wide/16 v4, #1
+0012: invoke-static {v0,v1,v4,v5}, java/lang/Math->max(JJ)J
+0015: move-result-wide v0
+0016: const-wide/16 v4, #0
+0018: cmp-long v4, v9, v4
+001a: if-lez v4, ->0020
+001c: invoke-static {v9,v10,v0,v1}, java/lang/Math->min(JJ)J
+001f: move-result-wide v0
+0020: iget-object v9, v8, z/Ju->aatfw:Ljava/lang/Object;
+0022: monitor-enter v9
+0023: invoke-virtual {v8}, z/Ju->abwuff()Z
+0026: move-result v10
+0027: if-nez v10, ->003d
+0029: sget-object v10, z/ly->ffxhxfettt:Lz/ly;
+002b: iput-object v10, v8, z/Ju->agdkcbl:Lz/ly;
+002d: iget-object v10, v8, z/Ju->abwuff:Landroid/os/PowerManager$WakeLock;
+002f: invoke-virtual {v10}, android/os/PowerManager$WakeLock->acquire()V
+0032: iget-object v10, v8, z/Ju->ahdpsbxig:Lz/h7;
+0034: invoke-virtual {v10}, java/lang/Object->getClass()Ljava/lang/Class;
+0037: invoke-static {}, android/os/SystemClock->elapsedRealtime()J
+003a: goto ->003d
+003b: move-exception v10
+003c: goto ->0099
+003d: iget v10, v8, z/Ju->acgpossk:I
+003f: add-int/lit8 v10, v10, #1
+0041: iput v10, v8, z/Ju->acgpossk:I
+0043: iget-boolean v10, v8, z/Ju->afx:Z
+0045: const/4 v4, #0
+0046: if-eqz v10, ->004b
+0048: invoke-static {v4}, android/text/TextUtils->isEmpty(Ljava/lang/CharSequence;)Z
+004b: iget-object v10, v8, z/Ju->aitdjevuve:Ljava/util/HashMap;
+004d: invoke-virtual {v10,v4}, java/util/HashMap->get(Ljava/lang/Object;)Ljava/lang/Object;
+0050: move-result-object v10
+0051: check-cast v10, Lz/qy;
+0053: if-nez v10, ->005f
+0055: new-instance v10, Lz/qy;
+0057: invoke-direct {v10}, java/lang/Object-><init>()V
+005a: iget-object v5, v8, z/Ju->aitdjevuve:Ljava/util/HashMap;
+005c: invoke-virtual {v5,v4,v10}, java/util/HashMap->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+005f: iget v4, v10, z/qy->aatfw:I
+0061: add-int/lit8 v4, v4, #1
+0063: iput v4, v10, z/qy->aatfw:I
+0065: iget-object v10, v8, z/Ju->ahdpsbxig:Lz/h7;
+0067: invoke-virtual {v10}, java/lang/Object->getClass()Ljava/lang/Class;
+006a: invoke-static {}, android/os/SystemClock->elapsedRealtime()J
+006d: move-result-wide v4
+006e: sub-long v6, v2, v4
+0070: cmp-long v10, v6, v0
+0072: if-lez v10, ->0076
+0074: add-long v2, v4, v0
+0076: iget-wide v4, v8, z/Ju->afiwz:J
+0078: cmp-long v10, v2, v4
+007a: if-lez v10, ->0097
+007c: iput-wide v2, v8, z/Ju->afiwz:J
+007e: iget-object v10, v8, z/Ju->adwzbugqk:Ljava/util/concurrent/ScheduledFuture;
+0080: if-eqz v10, ->0086
+0082: const/4 v2, #0
+0083: invoke-interface {v10,v2}, java/util/concurrent/Future->cancel(Z)Z
+0086: iget-object v10, v8, z/Ju->ajlywc:Ljava/util/concurrent/ScheduledExecutorService;
+0088: new-instance v2, Lz/lohbcsmidr;
+008a: const/16 v3, #24
+008c: invoke-direct {v2,v3,v8}, z/lohbcsmidr-><init>(ILjava/lang/Object;)V
+008f: sget-object v3, java/util/concurrent/TimeUnit->MILLISECONDS:Ljava/util/concurrent/TimeUnit;
+0091: invoke-interface {v10,v2,v0,v1,v3}, java/util/concurrent/ScheduledExecutorService->schedule(Ljava/lang/Runnable;JLjava/util/concurrent/TimeUnit;)Ljava/util/concurrent/ScheduledFuture;
+0094: move-result-object v10
+0095: iput-object v10, v8, z/Ju->adwzbugqk:Ljava/util/concurrent/ScheduledFuture;
+0097: monitor-exit v9
+0098: return-void 
+0099: monitor-exit v9
+009a: throw v10
+

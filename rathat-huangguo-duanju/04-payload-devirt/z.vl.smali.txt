@@ -1,0 +1,58 @@
+### z/vl->aatfw(Lz/vl;)Landroid/app/RemoteInput;  [insns=0x7fc54 units=78 gap=78 bad=0]
+0000: new-instance v0, Landroid/app/RemoteInput$Builder;
+0002: iget-object v1, v4, z/vl->aatfw:Ljava/lang/String;
+0004: invoke-direct {v0,v1}, android/app/RemoteInput$Builder-><init>(Ljava/lang/String;)V
+0007: iget-object v1, v4, z/vl->abwuff:Ljava/lang/CharSequence;
+0009: invoke-virtual {v0,v1}, android/app/RemoteInput$Builder->setLabel(Ljava/lang/CharSequence;)Landroid/app/RemoteInput$Builder;
+000c: move-result-object v0
+000d: iget-object v1, v4, z/vl->acgpossk:[Ljava/lang/CharSequence;
+000f: invoke-virtual {v0,v1}, android/app/RemoteInput$Builder->setChoices([Ljava/lang/CharSequence;)Landroid/app/RemoteInput$Builder;
+0012: move-result-object v0
+0013: iget-boolean v1, v4, z/vl->adwzbugqk:Z
+0015: invoke-virtual {v0,v1}, android/app/RemoteInput$Builder->setAllowFreeFormInput(Z)Landroid/app/RemoteInput$Builder;
+0018: move-result-object v0
+0019: iget-object v1, v4, z/vl->afsjusblk:Landroid/os/Bundle;
+001b: invoke-virtual {v0,v1}, android/app/RemoteInput$Builder->addExtras(Landroid/os/Bundle;)Landroid/app/RemoteInput$Builder;
+001e: move-result-object v0
+001f: sget v1, android/os/Build$VERSION->SDK_INT:I
+0021: const/16 v2, #26
+0023: if-lt v1, v2, ->003e
+0025: iget-object v1, v4, z/vl->afx:Ljava/util/Set;
+0027: if-eqz v1, ->003e
+0029: invoke-interface {v1}, java/util/Set->iterator()Ljava/util/Iterator;
+002c: move-result-object v1
+002d: invoke-interface {v1}, java/util/Iterator->hasNext()Z
+0030: move-result v2
+0031: if-eqz v2, ->003e
+0033: invoke-interface {v1}, java/util/Iterator->next()Ljava/lang/Object;
+0036: move-result-object v2
+0037: check-cast v2, Ljava/lang/String;
+0039: const/4 v3, #1
+003a: invoke-static {v0,v2,v3}, z/tl->adwzbugqk(Landroid/app/RemoteInput$Builder;Ljava/lang/String;Z)Landroid/app/RemoteInput$Builder;
+003d: goto ->002d
+003e: sget v1, android/os/Build$VERSION->SDK_INT:I
+0040: const/16 v2, #29
+0042: if-lt v1, v2, ->0049
+0044: iget v4, v4, z/vl->afiwz:I
+0046: invoke-static {v0,v4}, z/ul->abwuff(Landroid/app/RemoteInput$Builder;I)Landroid/app/RemoteInput$Builder;
+0049: invoke-virtual {v0}, android/app/RemoteInput$Builder->build()Landroid/app/RemoteInput;
+004c: move-result-object v4
+004d: return-object v4
+
+### z/vl->abwuff([Lz/vl;)[Landroid/app/RemoteInput;  [insns=0x7fcf0 units=23 gap=23 bad=0]
+0000: if-nez v3, ->0004
+0002: const/4 v3, #0
+0003: return-object v3
+0004: array-length v0, v3
+0005: new-array v0, v0, [Landroid/app/RemoteInput;
+0007: const/4 v1, #0
+0008: array-length v2, v3
+0009: if-ge v1, v2, ->0016
+000b: aget-object v2, v3, v1
+000d: invoke-static {v2}, z/vl->aatfw(Lz/vl;)Landroid/app/RemoteInput;
+0010: move-result-object v2
+0011: aput-object v2, v0, v1
+0013: add-int/lit8 v1, v1, #1
+0015: goto ->0008
+0016: return-object v0
+

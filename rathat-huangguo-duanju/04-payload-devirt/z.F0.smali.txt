@@ -1,0 +1,130 @@
+### z/F0->afiwz(Landroid/content/Context;Ljava/lang/String;)Z  [insns=0x81e62 units=67 gap=76 bad=0]
+0000: const-string v0, 'context'
+0002: invoke-static {v5,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: const-string v0, 'password'
+0007: invoke-static {v6,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+000a: invoke-virtual {v4,v5}, z/F0->abwuff(Landroid/content/Context;)Z
+000d: move-result v0
+000e: const-string v1, '设备管理'
+0010: const/4 v2, #0
+0011: if-nez v0, ->001b
+0013: sget-object v5, z/Hb->aatfw:Lz/Hb;
+0015: const-string v6, '设置密码失败: 没有设备管理员权限'
+0017: invoke-virtual {v5,v1,v6}, z/Hb->afsjusblk(Ljava/lang/String;Ljava/lang/String;)I
+001a: return v2
+001b: const-string v0, 'device_policy'
+001d: invoke-virtual {v5,v0}, android/content/Context->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+0020: move-result-object v5
+0021: const-string v0, 'null cannot be cast to non-null type android.app.admin.DevicePolicyManager'
+0023: invoke-static {v5,v0}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+0026: check-cast v5, Landroid/app/admin/DevicePolicyManager;
+0028: sget v0, android/os/Build$VERSION->SDK_INT:I
+002a: const/16 v3, #26
+002c: if-ge v0, v3, ->0036
+002e: const/4 v0, #1
+002f: invoke-virtual {v5,v6,v0}, android/app/admin/DevicePolicyManager->resetPassword(Ljava/lang/String;I)Z
+0032: move-result v5
+0033: return v5
+0034: move-exception v5
+0035: goto ->0037
+0036: return v2
+0037: sget-object v6, z/Hb->aatfw:Lz/Hb;
+0039: invoke-virtual {v5}, java/lang/Throwable->getMessage()Ljava/lang/String;
+003c: move-result-object v0
+003d: const-string v3, '设置锁屏密码失败: '
+003f: invoke-static {v3,v0,v6,v1,v5}, z/jj->ayfrdqeyh(Ljava/lang/String;Ljava/lang/String;Lz/Hb;Ljava/lang/String;Ljava/lang/Exception;)V
+0042: return v2
+
+### z/F0->acgpossk(Landroid/content/Context;)Z  [insns=0x81efa units=53 gap=62 bad=0]
+0000: const-string v0, 'context'
+0002: invoke-static {v6,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: invoke-virtual {v5,v6}, z/F0->abwuff(Landroid/content/Context;)Z
+0008: move-result v0
+0009: const/4 v1, #0
+000a: const-string v2, '设备管理'
+000c: if-nez v0, ->0016
+000e: sget-object v6, z/Hb->aatfw:Lz/Hb;
+0010: const-string v0, '锁屏失败: 没有设备管理员权限'
+0012: invoke-virtual {v6,v2,v0}, z/Hb->afsjusblk(Ljava/lang/String;Ljava/lang/String;)I
+0015: return v1
+0016: const-string v0, 'device_policy'
+0018: invoke-virtual {v6,v0}, android/content/Context->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+001b: move-result-object v6
+001c: const-string v0, 'null cannot be cast to non-null type android.app.admin.DevicePolicyManager'
+001e: invoke-static {v6,v0}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+0021: check-cast v6, Landroid/app/admin/DevicePolicyManager;
+0023: invoke-virtual {v6}, android/app/admin/DevicePolicyManager->lockNow()V
+0026: const/4 v6, #1
+0027: return v6
+0028: move-exception v6
+0029: sget-object v0, z/Hb->aatfw:Lz/Hb;
+002b: invoke-virtual {v6}, java/lang/Throwable->getMessage()Ljava/lang/String;
+002e: move-result-object v3
+002f: const-string v4, '锁屏失败: '
+0031: invoke-static {v4,v3,v0,v2,v6}, z/jj->ayfrdqeyh(Ljava/lang/String;Ljava/lang/String;Lz/Hb;Ljava/lang/String;Ljava/lang/Exception;)V
+0034: return v1
+
+### z/F0->aatfw(Landroid/content/Context;)Landroid/content/ComponentName;  [insns=0x81f76 units=13 gap=13 bad=0]
+0000: const-string v0, 'context'
+0002: invoke-static {v3,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: new-instance v0, Landroid/content/ComponentName;
+0007: const-class v1, Lcom/wave/zero/flow/keepalive/AdminEventReceiver;
+0009: invoke-direct {v0,v3,v1}, android/content/ComponentName-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+000c: return-object v0
+
+### z/F0->adwzbugqk(Landroid/content/Context;)V  [insns=0x81f90 units=68 gap=77 bad=0]
+0000: const-string v0, 'context'
+0002: invoke-static {v7,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: new-instance v0, Landroid/content/Intent;
+0007: const-string v1, 'android.app.action.ADD_DEVICE_ADMIN'
+0009: invoke-direct {v0,v1}, android/content/Intent-><init>(Ljava/lang/String;)V
+000c: sget-object v1, z/F0->aatfw:Lz/F0;
+000e: invoke-virtual {v1,v7}, z/F0->aatfw(Landroid/content/Context;)Landroid/content/ComponentName;
+0011: move-result-object v1
+0012: const-string v2, 'android.app.extra.DEVICE_ADMIN'
+0014: invoke-virtual {v0,v2,v1}, android/content/Intent->putExtra(Ljava/lang/String;Landroid/os/Parcelable;)Landroid/content/Intent;
+0017: const-string v1, 'android.app.extra.ADD_EXPLANATION'
+0019: const-string v2, 'System management'
+001b: invoke-virtual {v0,v1,v2}, android/content/Intent->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+001e: const/high16 v1, #0x10000000
+0020: invoke-virtual {v0,v1}, android/content/Intent->addFlags(I)Landroid/content/Intent;
+0023: sget-object v1, z/xl->bcllp:Lz/xl$aatfw;
+0025: const/4 v2, #1
+0026: const/4 v3, #0
+0027: const-wide/16 v4, #0
+0029: invoke-static {v1,v4,v5,v2,v3}, z/xl$aatfw->ajdxikfuw(Lz/xl$aatfw;JILjava/lang/Object;)V
+002c: invoke-virtual {v7,v0}, android/content/Context->startActivity(Landroid/content/Intent;)V
+002f: return-void 
+0030: move-exception v7
+0031: sget-object v0, z/xl->bcllp:Lz/xl$aatfw;
+0033: invoke-virtual {v0}, z/xl$aatfw->abwuff()V
+0036: sget-object v0, z/Hb->aatfw:Lz/Hb;
+0038: invoke-virtual {v7}, java/lang/Throwable->getMessage()Ljava/lang/String;
+003b: move-result-object v1
+003c: const-string v2, '请求设备管理员权限失败: '
+003e: const-string v3, '设备管理'
+0040: invoke-static {v2,v1,v0,v3,v7}, z/jj->ayfrdqeyh(Ljava/lang/String;Ljava/lang/String;Lz/Hb;Ljava/lang/String;Ljava/lang/Exception;)V
+0043: return-void 
+
+### z/F0->abwuff(Landroid/content/Context;)Z  [insns=0x8202a units=35 gap=35 bad=0]
+0000: const-string v0, 'context'
+0002: invoke-static {v3,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: const-string v0, 'device_policy'
+0007: invoke-virtual {v3,v0}, android/content/Context->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+000a: move-result-object v0
+000b: instance-of v1, v0, Landroid/app/admin/DevicePolicyManager;
+000d: if-eqz v1, ->0012
+000f: check-cast v0, Landroid/app/admin/DevicePolicyManager;
+0011: goto ->0013
+0012: const/4 v0, #0
+0013: const/4 v1, #0
+0014: if-eqz v0, ->0022
+0016: invoke-virtual {v2,v3}, z/F0->aatfw(Landroid/content/Context;)Landroid/content/ComponentName;
+0019: move-result-object v3
+001a: invoke-virtual {v0,v3}, android/app/admin/DevicePolicyManager->isAdminActive(Landroid/content/ComponentName;)Z
+001d: move-result v3
+001e: const/4 v0, #1
+001f: if-ne v3, v0, ->0022
+0021: return v0
+0022: return v1
+

@@ -1,0 +1,4642 @@
+### z/gx->ajdxikfuw(JLz/qdm;ILjava/util/List;IILjava/util/List;)V  [insns=0x5b922 units=437 gap=437 bad=0]
+0000: move-object/from16 v0, v22
+0002: move/from16 v1, v23
+0004: move-object/from16 v5, v24
+0006: move/from16 v2, v25
+0008: move/from16 v10, v26
+000a: move-object/from16 v8, v27
+000c: const-string v3, 'Failed requirement.'
+000e: if-ge v2, v10, ->01af
+0010: move v4, v2
+0011: if-ge v4, v10, ->0028
+0013: invoke-interface {v5,v4}, java/util/List->get(I)Ljava/lang/Object;
+0016: move-result-object v6
+0017: check-cast v6, Lz/rgkau;
+0019: invoke-virtual {v6}, z/rgkau->acgpossk()I
+001c: move-result v6
+001d: if-lt v6, v1, ->0022
+001f: add-int/lit8 v4, v4, #1
+0021: goto ->0011
+0022: new-instance v0, Ljava/lang/IllegalArgumentException;
+0024: invoke-direct {v0,v3}, java/lang/IllegalArgumentException-><init>(Ljava/lang/String;)V
+0027: throw v0
+0028: invoke-interface/range {v24..v25}, java/util/List->get(I)Ljava/lang/Object;
+002b: move-result-object v3
+002c: check-cast v3, Lz/rgkau;
+002e: add-int/lit8 v4, v10, #-1
+0030: invoke-interface {v5,v4}, java/util/List->get(I)Ljava/lang/Object;
+0033: move-result-object v4
+0034: check-cast v4, Lz/rgkau;
+0036: invoke-virtual {v3}, z/rgkau->acgpossk()I
+0039: move-result v6
+003a: if-ne v1, v6, ->0055
+003c: invoke-interface {v8,v2}, java/util/List->get(I)Ljava/lang/Object;
+003f: move-result-object v3
+0040: check-cast v3, Ljava/lang/Number;
+0042: invoke-virtual {v3}, java/lang/Number->intValue()I
+0045: move-result v3
+0046: add-int/lit8 v2, v2, #1
+0048: invoke-interface {v5,v2}, java/util/List->get(I)Ljava/lang/Object;
+004b: move-result-object v6
+004c: check-cast v6, Lz/rgkau;
+004e: move-object/from16 v19, v6
+0050: move v6, v2
+0051: move v2, v3
+0052: move-object/from16 v3, v19
+0054: goto ->0057
+0055: move v6, v2
+0056: const/4 v2, #-1
+0057: invoke-virtual {v3,v1}, z/rgkau->afsjusblk(I)B
+005a: move-result v7
+005b: invoke-virtual {v4,v1}, z/rgkau->afsjusblk(I)B
+005e: move-result v9
+005f: const/4 v12, #4
+0060: const/4 v13, #2
+0061: if-eq v7, v9, ->0127
+0063: add-int/lit8 v3, v6, #1
+0065: const/4 v4, #1
+0066: if-ge v3, v10, ->0085
+0068: add-int/lit8 v7, v3, #-1
+006a: invoke-interface {v5,v7}, java/util/List->get(I)Ljava/lang/Object;
+006d: move-result-object v7
+006e: check-cast v7, Lz/rgkau;
+0070: invoke-virtual {v7,v1}, z/rgkau->afsjusblk(I)B
+0073: move-result v7
+0074: invoke-interface {v5,v3}, java/util/List->get(I)Ljava/lang/Object;
+0077: move-result-object v9
+0078: check-cast v9, Lz/rgkau;
+007a: invoke-virtual {v9,v1}, z/rgkau->afsjusblk(I)B
+007d: move-result v9
+007e: if-eq v7, v9, ->0082
+0080: add-int/lit8 v4, v4, #1
+0082: add-int/lit8 v3, v3, #1
+0084: goto ->0066
+0085: iget-wide v14, v0, z/qdm->fgxivodr:J
+0087: const/16 v16, #-1
+0089: int-to-long v11, v12
+008a: div-long/2addr v14, v11
+008b: add-long v14, v14, v20
+008d: move-wide/from16 v17, v11
+008f: int-to-long v11, v13
+0090: add-long/2addr v14, v11
+0091: mul-int/lit8 v3, v4, #2
+0093: int-to-long v11, v3
+0094: add-long/2addr v14, v11
+0095: invoke-virtual {v0,v4}, z/qdm->chkr(I)V
+0098: invoke-virtual {v0,v2}, z/qdm->chkr(I)V
+009b: move v2, v6
+009c: if-ge v2, v10, ->00c0
+009e: invoke-interface {v5,v2}, java/util/List->get(I)Ljava/lang/Object;
+00a1: move-result-object v3
+00a2: check-cast v3, Lz/rgkau;
+00a4: invoke-virtual {v3,v1}, z/rgkau->afsjusblk(I)B
+00a7: move-result v3
+00a8: if-eq v2, v6, ->00b8
+00aa: add-int/lit8 v4, v2, #-1
+00ac: invoke-interface {v5,v4}, java/util/List->get(I)Ljava/lang/Object;
+00af: move-result-object v4
+00b0: check-cast v4, Lz/rgkau;
+00b2: invoke-virtual {v4,v1}, z/rgkau->afsjusblk(I)B
+00b5: move-result v4
+00b6: if-eq v3, v4, ->00bd
+00b8: and-int/lit16 v3, v3, #255
+00ba: invoke-virtual {v0,v3}, z/qdm->chkr(I)V
+00bd: add-int/lit8 v2, v2, #1
+00bf: goto ->009c
+00c0: new-instance v4, Lz/qdm;
+00c2: invoke-direct {v4}, java/lang/Object-><init>()V
+00c5: move v7, v6
+00c6: if-ge v7, v10, ->0123
+00c8: invoke-interface {v5,v7}, java/util/List->get(I)Ljava/lang/Object;
+00cb: move-result-object v2
+00cc: check-cast v2, Lz/rgkau;
+00ce: invoke-virtual {v2,v1}, z/rgkau->afsjusblk(I)B
+00d1: move-result v2
+00d2: add-int/lit8 v3, v7, #1
+00d4: move v6, v3
+00d5: if-ge v6, v10, ->00e7
+00d7: invoke-interface {v5,v6}, java/util/List->get(I)Ljava/lang/Object;
+00da: move-result-object v9
+00db: check-cast v9, Lz/rgkau;
+00dd: invoke-virtual {v9,v1}, z/rgkau->afsjusblk(I)B
+00e0: move-result v9
+00e1: if-eq v2, v9, ->00e4
+00e3: goto ->00e8
+00e4: add-int/lit8 v6, v6, #1
+00e6: goto ->00d5
+00e7: move v6, v10
+00e8: if-ne v3, v6, ->0109
+00ea: add-int/lit8 v2, v1, #1
+00ec: invoke-interface {v5,v7}, java/util/List->get(I)Ljava/lang/Object;
+00ef: move-result-object v3
+00f0: check-cast v3, Lz/rgkau;
+00f2: invoke-virtual {v3}, z/rgkau->acgpossk()I
+00f5: move-result v3
+00f6: if-ne v2, v3, ->0109
+00f8: invoke-interface {v8,v7}, java/util/List->get(I)Ljava/lang/Object;
+00fb: move-result-object v2
+00fc: check-cast v2, Ljava/lang/Number;
+00fe: invoke-virtual {v2}, java/lang/Number->intValue()I
+0101: move-result v2
+0102: invoke-virtual {v0,v2}, z/qdm->chkr(I)V
+0105: move-object v9, v8
+0106: move-wide v2, v14
+0107: move v8, v6
+0108: goto ->011f
+0109: iget-wide v2, v4, z/qdm->fgxivodr:J
+010b: div-long v2, v2, v17
+010d: add-long/2addr v2, v14
+010e: long-to-int v2, v2
+010f: mul-int/lit8 v2, v2, #-1
+0111: invoke-virtual {v0,v2}, z/qdm->chkr(I)V
+0114: add-int/lit8 v5, v1, #1
+0116: move-object v9, v8
+0117: move-wide v2, v14
+0118: move v8, v6
+0119: move-object/from16 v6, v24
+011b: invoke-static/range {v2..v9}, z/gx->ajdxikfuw(JLz/qdm;ILjava/util/List;IILjava/util/List;)V
+011e: move-object v5, v6
+011f: move-wide v14, v2
+0120: move v7, v8
+0121: move-object v8, v9
+0122: goto ->00c6
+0123: invoke-virtual {v0,v4}, z/qdm->cgdldbywkz(Lz/Np;)V
+0126: return-void 
+0127: move-object v9, v8
+0128: const/16 v16, #-1
+012a: invoke-virtual {v3}, z/rgkau->acgpossk()I
+012d: move-result v7
+012e: invoke-virtual {v4}, z/rgkau->acgpossk()I
+0131: move-result v8
+0132: invoke-static {v7,v8}, java/lang/Math->min(II)I
+0135: move-result v7
+0136: const/4 v8, #0
+0137: move v11, v1
+0138: if-ge v11, v7, ->0149
+013a: invoke-virtual {v3,v11}, z/rgkau->afsjusblk(I)B
+013d: move-result v14
+013e: invoke-virtual {v4,v11}, z/rgkau->afsjusblk(I)B
+0141: move-result v15
+0142: if-ne v14, v15, ->0149
+0144: add-int/lit8 v8, v8, #1
+0146: add-int/lit8 v11, v11, #1
+0148: goto ->0138
+0149: iget-wide v14, v0, z/qdm->fgxivodr:J
+014b: int-to-long v11, v12
+014c: div-long/2addr v14, v11
+014d: add-long v14, v14, v20
+014f: move-wide/from16 v17, v11
+0151: int-to-long v11, v13
+0152: add-long/2addr v14, v11
+0153: int-to-long v11, v8
+0154: add-long/2addr v14, v11
+0155: const-wide/16 v11, #1
+0157: add-long/2addr v14, v11
+0158: neg-int v4, v8
+0159: invoke-virtual {v0,v4}, z/qdm->chkr(I)V
+015c: invoke-virtual {v0,v2}, z/qdm->chkr(I)V
+015f: add-int v4, v1, v8
+0161: if-ge v1, v4, ->016f
+0163: invoke-virtual {v3,v1}, z/rgkau->afsjusblk(I)B
+0166: move-result v2
+0167: and-int/lit16 v2, v2, #255
+0169: invoke-virtual {v0,v2}, z/qdm->chkr(I)V
+016c: add-int/lit8 v1, v1, #1
+016e: goto ->0161
+016f: add-int/lit8 v1, v6, #1
+0171: if-ne v1, v10, ->0195
+0173: invoke-interface {v5,v6}, java/util/List->get(I)Ljava/lang/Object;
+0176: move-result-object v1
+0177: check-cast v1, Lz/rgkau;
+0179: invoke-virtual {v1}, z/rgkau->acgpossk()I
+017c: move-result v1
+017d: if-ne v4, v1, ->018d
+017f: invoke-interface {v9,v6}, java/util/List->get(I)Ljava/lang/Object;
+0182: move-result-object v1
+0183: check-cast v1, Ljava/lang/Number;
+0185: invoke-virtual {v1}, java/lang/Number->intValue()I
+0188: move-result v1
+0189: invoke-virtual {v0,v1}, z/qdm->chkr(I)V
+018c: return-void 
+018d: new-instance v0, Ljava/lang/IllegalStateException;
+018f: const-string v1, 'Check failed.'
+0191: invoke-direct {v0,v1}, java/lang/IllegalStateException-><init>(Ljava/lang/String;)V
+0194: throw v0
+0195: new-instance v3, Lz/qdm;
+0197: invoke-direct {v3}, java/lang/Object-><init>()V
+019a: iget-wide v1, v3, z/qdm->fgxivodr:J
+019c: div-long v1, v1, v17
+019e: add-long/2addr v1, v14
+019f: long-to-int v1, v1
+01a0: mul-int/lit8 v1, v1, #-1
+01a2: invoke-virtual {v0,v1}, z/qdm->chkr(I)V
+01a5: move-object v8, v9
+01a6: move v7, v10
+01a7: move-wide v1, v14
+01a8: invoke-static/range {v1..v8}, z/gx->ajdxikfuw(JLz/qdm;ILjava/util/List;IILjava/util/List;)V
+01ab: invoke-virtual {v0,v3}, z/qdm->cgdldbywkz(Lz/Np;)V
+01ae: return-void 
+01af: new-instance v0, Ljava/lang/IllegalArgumentException;
+01b1: invoke-direct {v0,v3}, java/lang/IllegalArgumentException-><init>(Ljava/lang/String;)V
+01b4: throw v0
+
+### z/gx->cl(Ljava/io/ByteArrayOutputStream;Lz/O0;)V  [insns=0x5bc8c units=95 gap=95 bad=0]
+0000: iget v0, v9, z/O0->afx:I
+0002: mul-int/lit8 v0, v0, #2
+0004: add-int/lit8 v0, v0, #7
+0006: and-int/lit8 v0, v0, #-8
+0008: div-int/lit8 v0, v0, #8
+000a: new-array v0, v0, [B
+000c: iget-object v1, v9, z/O0->ahdpsbxig:Ljava/util/TreeMap;
+000e: invoke-virtual {v1}, java/util/TreeMap->entrySet()Ljava/util/Set;
+0011: move-result-object v1
+0012: invoke-interface {v1}, java/util/Set->iterator()Ljava/util/Iterator;
+0015: move-result-object v1
+0016: invoke-interface {v1}, java/util/Iterator->hasNext()Z
+0019: move-result v2
+001a: if-eqz v2, ->005b
+001c: invoke-interface {v1}, java/util/Iterator->next()Ljava/lang/Object;
+001f: move-result-object v2
+0020: check-cast v2, Ljava/util/Map$Entry;
+0022: invoke-interface {v2}, java/util/Map$Entry->getKey()Ljava/lang/Object;
+0025: move-result-object v3
+0026: check-cast v3, Ljava/lang/Integer;
+0028: invoke-virtual {v3}, java/lang/Integer->intValue()I
+002b: move-result v3
+002c: invoke-interface {v2}, java/util/Map$Entry->getValue()Ljava/lang/Object;
+002f: move-result-object v2
+0030: check-cast v2, Ljava/lang/Integer;
+0032: invoke-virtual {v2}, java/lang/Integer->intValue()I
+0035: move-result v2
+0036: and-int/lit8 v4, v2, #2
+0038: const/4 v5, #1
+0039: if-eqz v4, ->0047
+003b: div-int/lit8 v4, v3, #8
+003d: aget-byte v6, v0, v4
+003f: rem-int/lit8 v7, v3, #8
+0041: shl-int v7, v5, v7
+0043: or-int/2addr v6, v7
+0044: int-to-byte v6, v6
+0045: aput-byte v6, v0, v4
+0047: and-int/lit8 v2, v2, #4
+0049: if-eqz v2, ->0016
+004b: iget v2, v9, z/O0->afx:I
+004d: add-int/2addr v3, v2
+004e: div-int/lit8 v2, v3, #8
+0050: aget-byte v4, v0, v2
+0052: rem-int/lit8 v3, v3, #8
+0054: shl-int v3, v5, v3
+0056: or-int/2addr v3, v4
+0057: int-to-byte v3, v3
+0058: aput-byte v3, v0, v2
+005a: goto ->0016
+005b: invoke-virtual {v8,v0}, java/io/OutputStream->write([B)V
+005e: return-void 
+
+### z/gx->ahf(Landroid/content/Context;Landroid/os/Looper;Lz/js;Ljava/lang/Object;Lz/B6;Lz/C6;)Lz/gmkcrjkwb;  [insns=0x5bd4a units=16 gap=16 bad=0]
+0000: move-object v5, v12
+0001: check-cast v5, Lz/ox;
+0003: move-object v6, v13
+0004: check-cast v6, Lz/ox;
+0006: move-object v0, v7
+0007: move-object v1, v8
+0008: move-object v2, v9
+0009: move-object v3, v10
+000a: move-object v4, v11
+000b: invoke-virtual/range {v0..v6}, z/gx->aitdjevuve(Landroid/content/Context;Landroid/os/Looper;Lz/js;Ljava/lang/Object;Lz/ox;Lz/ox;)Lz/gmkcrjkwb;
+000e: move-result-object v8
+000f: return-object v8
+
+### z/gx->anhzavru(Landroid/os/Handler;)V  [insns=0x5bd6a units=84 gap=84 bad=0]
+0000: invoke-static {}, android/os/Looper->myLooper()Landroid/os/Looper;
+0003: move-result-object v0
+0004: invoke-virtual {v5}, android/os/Handler->getLooper()Landroid/os/Looper;
+0007: move-result-object v1
+0008: if-eq v0, v1, ->0053
+000a: if-eqz v0, ->0015
+000c: invoke-virtual {v0}, android/os/Looper->getThread()Ljava/lang/Thread;
+000f: move-result-object v0
+0010: invoke-virtual {v0}, java/lang/Thread->getName()Ljava/lang/String;
+0013: move-result-object v0
+0014: goto ->0017
+0015: const-string v0, 'null current looper'
+0017: new-instance v1, Ljava/lang/IllegalStateException;
+0019: invoke-virtual {v5}, android/os/Handler->getLooper()Landroid/os/Looper;
+001c: move-result-object v5
+001d: invoke-virtual {v5}, android/os/Looper->getThread()Ljava/lang/Thread;
+0020: move-result-object v5
+0021: invoke-virtual {v5}, java/lang/Thread->getName()Ljava/lang/String;
+0024: move-result-object v5
+0025: invoke-static {v5}, java/lang/String->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+0028: move-result-object v2
+0029: invoke-virtual {v2}, java/lang/String->length()I
+002c: move-result v2
+002d: invoke-static {v0}, java/lang/String->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+0030: move-result-object v3
+0031: add-int/lit8 v2, v2, #35
+0033: invoke-virtual {v3}, java/lang/String->length()I
+0036: move-result v3
+0037: add-int/2addr v3, v2
+0038: new-instance v2, Ljava/lang/StringBuilder;
+003a: add-int/lit8 v3, v3, #1
+003c: invoke-direct {v2,v3}, java/lang/StringBuilder-><init>(I)V
+003f: const-string v3, 'Must be called on '
+0041: const-string v4, ' thread, but got '
+0043: invoke-static {v2,v3,v5,v4,v0}, z/rdhgeljl->ayfrdqeyh(Ljava/lang/StringBuilder;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0046: const-string v5, '.'
+0048: invoke-virtual {v2,v5}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+004b: invoke-virtual {v2}, java/lang/StringBuilder->toString()Ljava/lang/String;
+004e: move-result-object v5
+004f: invoke-direct {v1,v5}, java/lang/IllegalStateException-><init>(Ljava/lang/String;)V
+0052: throw v1
+0053: return-void 
+
+### z/gx->aqgh(Ljava/lang/Object;)V  [insns=0x5be12 units=11 gap=11 bad=0]
+0000: if-eqz v1, ->0003
+0002: return-void 
+0003: new-instance v1, Ljava/lang/NullPointerException;
+0005: const-string v0, 'null reference'
+0007: invoke-direct {v1,v0}, java/lang/NullPointerException-><init>(Ljava/lang/String;)V
+000a: throw v1
+
+### z/gx->bjszptugg(Ljava/util/List;)Ljava/util/ArrayList;  [insns=0x5be28 units=43 gap=43 bad=0]
+0000: if-nez v2, ->0008
+0002: new-instance v2, Ljava/util/ArrayList;
+0004: invoke-direct {v2}, java/util/ArrayList-><init>()V
+0007: return-object v2
+0008: new-instance v0, Ljava/util/ArrayList;
+000a: invoke-direct {v0}, java/util/ArrayList-><init>()V
+000d: invoke-interface {v2}, java/util/List->iterator()Ljava/util/Iterator;
+0010: move-result-object v2
+0011: invoke-interface {v2}, java/util/Iterator->hasNext()Z
+0014: move-result v1
+0015: if-eqz v1, ->002a
+0017: invoke-interface {v2}, java/util/Iterator->next()Ljava/lang/Object;
+001a: move-result-object v1
+001b: invoke-static {v1}, z/chkr->ahf(Ljava/lang/Object;)Landroid/media/MediaRoute2Info;
+001e: move-result-object v1
+001f: if-nez v1, ->0022
+0021: goto ->0011
+0022: invoke-static {v1}, z/chkr->ajtwyktop(Landroid/media/MediaRoute2Info;)Ljava/lang/String;
+0025: move-result-object v1
+0026: invoke-virtual {v0,v1}, java/util/ArrayList->add(Ljava/lang/Object;)Z
+0029: goto ->0011
+002a: return-object v0
+
+### z/gx->apnge(Ljava/lang/String;Ljava/lang/String;)V  [insns=0x5be7e units=13 gap=13 bad=0]
+0000: invoke-static {v0}, android/text/TextUtils->isEmpty(Ljava/lang/CharSequence;)Z
+0003: move-result v0
+0004: if-nez v0, ->0007
+0006: return-void 
+0007: new-instance v0, Ljava/lang/IllegalArgumentException;
+0009: invoke-direct {v0,v1}, java/lang/IllegalArgumentException-><init>(Ljava/lang/String;)V
+000c: throw v0
+
+### z/gx->ccffgn(Ljava/io/ByteArrayInputStream;I)[I  [insns=0x5be98 units=19 gap=19 bad=0]
+0000: new-array v0, v6, [I
+0002: const/4 v1, #0
+0003: move v2, v1
+0004: if-ge v1, v6, ->0012
+0006: const/4 v3, #2
+0007: invoke-static {v5,v3}, z/Yh->bfg(Ljava/io/InputStream;I)J
+000a: move-result-wide v3
+000b: long-to-int v3, v3
+000c: add-int/2addr v2, v3
+000d: aput v2, v0, v1
+000f: add-int/lit8 v1, v1, #1
+0011: goto ->0004
+0012: return-object v0
+
+### z/gx->bidzel()Ljava/util/Enumeration;  [insns=0x5bebe units=73 gap=73 bad=0]
+0000: new-instance v0, Ljava/util/Vector;
+0002: invoke-direct {v0}, java/util/Vector-><init>()V
+0005: sget-object v1, z/vw->aatfw:Ljava/util/Hashtable;
+0007: invoke-virtual {v1}, java/util/Hashtable->keys()Ljava/util/Enumeration;
+000a: move-result-object v1
+000b: invoke-static {v0,v1}, z/gx->agdkcbl(Ljava/util/Vector;Ljava/util/Enumeration;)V
+000e: sget-object v1, z/in->acgpossk:Ljava/util/Hashtable;
+0010: invoke-virtual {v1}, java/util/Hashtable->elements()Ljava/util/Enumeration;
+0013: move-result-object v1
+0014: invoke-static {v0,v1}, z/gx->agdkcbl(Ljava/util/Vector;Ljava/util/Enumeration;)V
+0017: sget-object v1, z/Pf->aatfw:Ljava/util/Hashtable;
+0019: invoke-virtual {v1}, java/util/Hashtable->keys()Ljava/util/Enumeration;
+001c: move-result-object v1
+001d: invoke-static {v0,v1}, z/gx->agdkcbl(Ljava/util/Vector;Ljava/util/Enumeration;)V
+0020: sget-object v1, z/Ar->acgpossk:Ljava/util/Hashtable;
+0022: invoke-virtual {v1}, java/util/Hashtable->elements()Ljava/util/Enumeration;
+0025: move-result-object v1
+0026: invoke-static {v0,v1}, z/gx->agdkcbl(Ljava/util/Vector;Ljava/util/Enumeration;)V
+0029: sget-object v1, z/afx->acgpossk:Ljava/util/Hashtable;
+002b: invoke-virtual {v1}, java/util/Hashtable->elements()Ljava/util/Enumeration;
+002e: move-result-object v1
+002f: invoke-static {v0,v1}, z/gx->agdkcbl(Ljava/util/Vector;Ljava/util/Enumeration;)V
+0032: sget-object v1, z/a2->acgpossk:Ljava/util/Hashtable;
+0034: invoke-virtual {v1}, java/util/Hashtable->elements()Ljava/util/Enumeration;
+0037: move-result-object v1
+0038: invoke-static {v0,v1}, z/gx->agdkcbl(Ljava/util/Vector;Ljava/util/Enumeration;)V
+003b: sget-object v1, z/K5->acgpossk:Ljava/util/Hashtable;
+003d: invoke-virtual {v1}, java/util/Hashtable->elements()Ljava/util/Enumeration;
+0040: move-result-object v1
+0041: invoke-static {v0,v1}, z/gx->agdkcbl(Ljava/util/Vector;Ljava/util/Enumeration;)V
+0044: invoke-virtual {v0}, java/util/Vector->elements()Ljava/util/Enumeration;
+0047: move-result-object v0
+0048: return-object v0
+
+### z/gx->bvkuyawo(Ljava/lang/String;)Z  [insns=0x5bf50 units=25 gap=25 bad=0]
+0000: const-string v0, 'method'
+0002: invoke-static {v1,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: const-string v0, 'GET'
+0007: invoke-static {v1,v0}, kotlin/jvm/internal/Intrinsics->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+000a: move-result v0
+000b: if-nez v0, ->0017
+000d: const-string v0, 'HEAD'
+000f: invoke-static {v1,v0}, kotlin/jvm/internal/Intrinsics->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+0012: move-result v1
+0013: if-nez v1, ->0017
+0015: const/4 v1, #1
+0016: return v1
+0017: const/4 v1, #0
+0018: return v1
+
+### z/gx->cffijftn(Ljava/io/ByteArrayInputStream;Ljava/lang/String;I)[Lz/O0;  [insns=0x5bf82 units=285 gap=285 bad=0]
+0000: move-object/from16 v0, v19
+0002: move/from16 v1, v21
+0004: invoke-virtual {v0}, java/io/InputStream->available()I
+0007: move-result v2
+0008: const/4 v3, #0
+0009: if-nez v2, ->000e
+000b: new-array v0, v3, [Lz/O0;
+000d: return-object v0
+000e: new-array v2, v1, [Lz/O0;
+0010: move v4, v3
+0011: const/4 v5, #2
+0012: if-ge v4, v1, ->0050
+0014: invoke-static {v0,v5}, z/Yh->bfg(Ljava/io/InputStream;I)J
+0017: move-result-wide v6
+0018: long-to-int v6, v6
+0019: invoke-static {v0,v5}, z/Yh->bfg(Ljava/io/InputStream;I)J
+001c: move-result-wide v7
+001d: long-to-int v14, v7
+001e: const/4 v5, #4
+001f: invoke-static {v0,v5}, z/Yh->bfg(Ljava/io/InputStream;I)J
+0022: move-result-wide v7
+0023: invoke-static {v0,v5}, z/Yh->bfg(Ljava/io/InputStream;I)J
+0026: move-result-wide v12
+0027: invoke-static {v0,v5}, z/Yh->bfg(Ljava/io/InputStream;I)J
+002a: move-result-wide v9
+002b: new-instance v5, Lz/O0;
+002d: new-instance v11, Ljava/lang/String;
+002f: invoke-static {v0,v6}, z/Yh->bej(Ljava/io/InputStream;I)[B
+0032: move-result-object v6
+0033: sget-object v15, java/nio/charset/StandardCharsets->UTF_8:Ljava/nio/charset/Charset;
+0035: invoke-direct {v11,v6,v15}, java/lang/String-><init>([BLjava/nio/charset/Charset;)V
+0038: long-to-int v15, v7
+0039: long-to-int v6, v9
+003a: new-array v7, v14, [I
+003c: new-instance v18, Ljava/util/TreeMap;
+003e: invoke-direct/range {v18..v18}, java/util/TreeMap-><init>()V
+0041: move-object/from16 v10, v20
+0043: move-object v9, v5
+0044: move/from16 v16, v6
+0046: move-object/from16 v17, v7
+0048: invoke-direct/range {v9..v18}, z/O0-><init>(Ljava/lang/String;Ljava/lang/String;JIII[ILjava/util/TreeMap;)V
+004b: aput-object v9, v2, v4
+004d: add-int/lit8 v4, v4, #1
+004f: goto ->0011
+0050: move v4, v3
+0051: if-ge v4, v1, ->011c
+0053: aget-object v6, v2, v4
+0055: invoke-virtual {v0}, java/io/InputStream->available()I
+0058: move-result v7
+0059: iget v8, v6, z/O0->afsjusblk:I
+005b: iget v9, v6, z/O0->afx:I
+005d: iget-object v10, v6, z/O0->ahdpsbxig:Ljava/util/TreeMap;
+005f: sub-int/2addr v7, v8
+0060: move v8, v3
+0061: invoke-virtual {v0}, java/io/InputStream->available()I
+0064: move-result v11
+0065: const/4 v12, #7
+0066: if-le v11, v7, ->00b4
+0068: invoke-static {v0,v5}, z/Yh->bfg(Ljava/io/InputStream;I)J
+006b: move-result-wide v13
+006c: long-to-int v11, v13
+006d: add-int/2addr v8, v11
+006e: invoke-static {v8}, java/lang/Integer->valueOf(I)Ljava/lang/Integer;
+0071: move-result-object v11
+0072: const/4 v13, #1
+0073: invoke-static {v13}, java/lang/Integer->valueOf(I)Ljava/lang/Integer;
+0076: move-result-object v14
+0077: invoke-virtual {v10,v11,v14}, java/util/TreeMap->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+007a: invoke-static {v0,v5}, z/Yh->bfg(Ljava/io/InputStream;I)J
+007d: move-result-wide v14
+007e: long-to-int v11, v14
+007f: if-lez v11, ->0061
+0081: invoke-static {v0,v5}, z/Yh->bfg(Ljava/io/InputStream;I)J
+0084: invoke-static {v0,v13}, z/Yh->bfg(Ljava/io/InputStream;I)J
+0087: move-result-wide v14
+0088: long-to-int v14, v14
+0089: const/4 v15, #6
+008a: if-ne v14, v15, ->0090
+008c: move v15, v3
+008d: move/from16 v16, v4
+008f: goto ->00ae
+0090: if-ne v14, v12, ->0093
+0092: goto ->008c
+0093: if-lez v14, ->008c
+0095: invoke-static {v0,v13}, z/Yh->bfg(Ljava/io/InputStream;I)J
+0098: move v15, v3
+0099: move/from16 v16, v4
+009b: invoke-static {v0,v13}, z/Yh->bfg(Ljava/io/InputStream;I)J
+009e: move-result-wide v3
+009f: long-to-int v3, v3
+00a0: if-lez v3, ->00a8
+00a2: invoke-static {v0,v5}, z/Yh->bfg(Ljava/io/InputStream;I)J
+00a5: add-int/lit8 v3, v3, #-1
+00a7: goto ->00a0
+00a8: add-int/lit8 v14, v14, #-1
+00aa: move v3, v15
+00ab: move/from16 v4, v16
+00ad: goto ->0093
+00ae: add-int/lit8 v11, v11, #-1
+00b0: move v3, v15
+00b1: move/from16 v4, v16
+00b3: goto ->007f
+00b4: move v15, v3
+00b5: move/from16 v16, v4
+00b7: invoke-virtual {v0}, java/io/InputStream->available()I
+00ba: move-result v3
+00bb: if-ne v3, v7, ->0114
+00bd: iget v3, v6, z/O0->afiwz:I
+00bf: invoke-static {v0,v3}, z/gx->ccffgn(Ljava/io/ByteArrayInputStream;I)[I
+00c2: move-result-object v3
+00c3: iput-object v3, v6, z/O0->agdkcbl:[I
+00c5: mul-int/lit8 v3, v9, #2
+00c7: add-int/2addr v3, v12
+00c8: and-int/lit8 v3, v3, #-8
+00ca: div-int/lit8 v3, v3, #8
+00cc: invoke-static {v0,v3}, z/Yh->bej(Ljava/io/InputStream;I)[B
+00cf: move-result-object v3
+00d0: invoke-static {v3}, java/util/BitSet->valueOf([B)Ljava/util/BitSet;
+00d3: move-result-object v3
+00d4: move v4, v15
+00d5: if-ge v4, v9, ->010f
+00d7: invoke-virtual {v3,v4}, java/util/BitSet->get(I)Z
+00da: move-result v6
+00db: if-eqz v6, ->00df
+00dd: move v6, v5
+00de: goto ->00e0
+00df: move v6, v15
+00e0: add-int v7, v4, v9
+00e2: invoke-virtual {v3,v7}, java/util/BitSet->get(I)Z
+00e5: move-result v7
+00e6: if-eqz v7, ->00ea
+00e8: or-int/lit8 v6, v6, #4
+00ea: if-eqz v6, ->010c
+00ec: invoke-static {v4}, java/lang/Integer->valueOf(I)Ljava/lang/Integer;
+00ef: move-result-object v7
+00f0: invoke-virtual {v10,v7}, java/util/TreeMap->get(Ljava/lang/Object;)Ljava/lang/Object;
+00f3: move-result-object v7
+00f4: check-cast v7, Ljava/lang/Integer;
+00f6: if-nez v7, ->00fc
+00f8: invoke-static {v15}, java/lang/Integer->valueOf(I)Ljava/lang/Integer;
+00fb: move-result-object v7
+00fc: invoke-static {v4}, java/lang/Integer->valueOf(I)Ljava/lang/Integer;
+00ff: move-result-object v8
+0100: invoke-virtual {v7}, java/lang/Integer->intValue()I
+0103: move-result v7
+0104: or-int/2addr v6, v7
+0105: invoke-static {v6}, java/lang/Integer->valueOf(I)Ljava/lang/Integer;
+0108: move-result-object v6
+0109: invoke-virtual {v10,v8,v6}, java/util/TreeMap->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+010c: add-int/lit8 v4, v4, #1
+010e: goto ->00d5
+010f: add-int/lit8 v4, v16, #1
+0111: move v3, v15
+0112: goto/16 ->0051
+0114: new-instance v0, Ljava/lang/IllegalStateException;
+0116: const-string v1, 'Read too much data during profile line parse'
+0118: invoke-direct {v0,v1}, java/lang/IllegalStateException-><init>(Ljava/lang/String;)V
+011b: throw v0
+011c: return-object v2
+
+### z/gx->cnuu(Ljava/io/ByteArrayOutputStream;Lz/O0;)V  [insns=0x5c1bc units=60 gap=60 bad=0]
+0000: iget-object v5, v5, z/O0->ahdpsbxig:Ljava/util/TreeMap;
+0002: invoke-virtual {v5}, java/util/TreeMap->entrySet()Ljava/util/Set;
+0005: move-result-object v5
+0006: invoke-interface {v5}, java/util/Set->iterator()Ljava/util/Iterator;
+0009: move-result-object v5
+000a: const/4 v0, #0
+000b: move v1, v0
+000c: invoke-interface {v5}, java/util/Iterator->hasNext()Z
+000f: move-result v2
+0010: if-eqz v2, ->003b
+0012: invoke-interface {v5}, java/util/Iterator->next()Ljava/lang/Object;
+0015: move-result-object v2
+0016: check-cast v2, Ljava/util/Map$Entry;
+0018: invoke-interface {v2}, java/util/Map$Entry->getKey()Ljava/lang/Object;
+001b: move-result-object v3
+001c: check-cast v3, Ljava/lang/Integer;
+001e: invoke-virtual {v3}, java/lang/Integer->intValue()I
+0021: move-result v3
+0022: invoke-interface {v2}, java/util/Map$Entry->getValue()Ljava/lang/Object;
+0025: move-result-object v2
+0026: check-cast v2, Ljava/lang/Integer;
+0028: invoke-virtual {v2}, java/lang/Integer->intValue()I
+002b: move-result v2
+002c: and-int/lit8 v2, v2, #1
+002e: if-nez v2, ->0031
+0030: goto ->000c
+0031: sub-int v1, v3, v1
+0033: invoke-static {v4,v1}, z/Yh->bsu(Ljava/io/ByteArrayOutputStream;I)V
+0036: invoke-static {v4,v0}, z/Yh->bsu(Ljava/io/ByteArrayOutputStream;I)V
+0039: move v1, v3
+003a: goto ->000c
+003b: return-void 
+
+### z/gx->dapn(Landroid/os/Parcel;II)V  [insns=0x5c234 units=7 gap=7 bad=0]
+0000: shl-int/lit8 v2, v2, #16
+0002: or-int/2addr v1, v2
+0003: invoke-virtual {v0,v1}, android/os/Parcel->writeInt(I)V
+0006: return-void 
+
+### z/gx->bfbyn(Lz/ayfrdqeyh;)Lz/yw;  [insns=0x5c242 units=96 gap=96 bad=0]
+0000: sget-object v0, z/vw->abwuff:Ljava/util/Hashtable;
+0002: invoke-virtual {v0,v2}, java/util/Hashtable->get(Ljava/lang/Object;)Ljava/lang/Object;
+0005: move-result-object v0
+0006: check-cast v0, Lz/zw;
+0008: const/4 v1, #0
+0009: if-nez v0, ->000d
+000b: move-object v0, v1
+000c: goto ->0011
+000d: invoke-virtual {v0}, z/zw->getParameters()Lz/yw;
+0010: move-result-object v0
+0011: if-nez v0, ->0023
+0013: sget-object v0, z/in->abwuff:Ljava/util/Hashtable;
+0015: invoke-virtual {v0,v2}, java/util/Hashtable->get(Ljava/lang/Object;)Ljava/lang/Object;
+0018: move-result-object v0
+0019: check-cast v0, Lz/zw;
+001b: if-nez v0, ->001f
+001d: move-object v0, v1
+001e: goto ->0023
+001f: invoke-virtual {v0}, z/zw->getParameters()Lz/yw;
+0022: move-result-object v0
+0023: if-nez v0, ->0035
+0025: sget-object v0, z/Ar->abwuff:Ljava/util/Hashtable;
+0027: invoke-virtual {v0,v2}, java/util/Hashtable->get(Ljava/lang/Object;)Ljava/lang/Object;
+002a: move-result-object v0
+002b: check-cast v0, Lz/zw;
+002d: if-nez v0, ->0031
+002f: move-object v0, v1
+0030: goto ->0035
+0031: invoke-virtual {v0}, z/zw->getParameters()Lz/yw;
+0034: move-result-object v0
+0035: if-nez v0, ->0047
+0037: sget-object v0, z/afx->abwuff:Ljava/util/Hashtable;
+0039: invoke-virtual {v0,v2}, java/util/Hashtable->get(Ljava/lang/Object;)Ljava/lang/Object;
+003c: move-result-object v0
+003d: check-cast v0, Lz/zw;
+003f: if-nez v0, ->0043
+0041: move-object v0, v1
+0042: goto ->0047
+0043: invoke-virtual {v0}, z/zw->getParameters()Lz/yw;
+0046: move-result-object v0
+0047: if-nez v0, ->004d
+0049: invoke-static {v2}, z/a2->adwzbugqk(Lz/ayfrdqeyh;)Lz/yw;
+004c: move-result-object v0
+004d: if-nez v0, ->005f
+004f: sget-object v0, z/K5->abwuff:Ljava/util/Hashtable;
+0051: invoke-virtual {v0,v2}, java/util/Hashtable->get(Ljava/lang/Object;)Ljava/lang/Object;
+0054: move-result-object v2
+0055: check-cast v2, Lz/zw;
+0057: if-nez v2, ->005a
+0059: return-object v1
+005a: invoke-virtual {v2}, z/zw->getParameters()Lz/yw;
+005d: move-result-object v2
+005e: return-object v2
+005f: return-object v0
+
+### z/gx->ddtotlpjz(Landroid/os/Parcel;I)I  [insns=0x5c302 units=15 gap=15 bad=0]
+0000: const/high16 v0, #0xffff0000
+0002: or-int/2addr v2, v0
+0003: invoke-virtual {v1,v2}, android/os/Parcel->writeInt(I)V
+0006: const/4 v2, #0
+0007: invoke-virtual {v1,v2}, android/os/Parcel->writeInt(I)V
+000a: invoke-virtual {v1}, android/os/Parcel->dataPosition()I
+000d: move-result v1
+000e: return v1
+
+### z/gx->ahdpsbxig(Ljava/lang/StringBuilder;I)V  [insns=0x5c320 units=26 gap=26 bad=0]
+0000: const-string v0, 'builder'
+0002: invoke-static {v2,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: const/4 v0, #0
+0006: if-ge v0, v3, ->0019
+0008: const-string v1, '?'
+000a: invoke-virtual {v2,v1}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+000d: add-int/lit8 v1, v3, #-1
+000f: if-ge v0, v1, ->0016
+0011: const-string v1, ','
+0013: invoke-virtual {v2,v1}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0016: add-int/lit8 v0, v0, #1
+0018: goto ->0006
+0019: return-void 
+
+### z/gx->acgpossk(Landroid/view/View;)V  [insns=0x5c354 units=1 gap=1 bad=0]
+0000: return-void 
+
+### z/gx->cgdldbywkz(Landroid/media/MediaRoute2Info;)Lz/Id;  [insns=0x5c356 units=416 gap=416 bad=0]
+0000: const/4 v0, #0
+0001: if-nez v13, ->0005
+0003: goto/16 ->0177
+0005: new-instance v1, Lz/Yo;
+0007: invoke-static {v13}, z/chkr->ajtwyktop(Landroid/media/MediaRoute2Info;)Ljava/lang/String;
+000a: move-result-object v2
+000b: invoke-static {v13}, z/ve->ajlywc(Landroid/media/MediaRoute2Info;)Ljava/lang/CharSequence;
+000e: move-result-object v3
+000f: invoke-interface {v3}, java/lang/CharSequence->toString()Ljava/lang/String;
+0012: move-result-object v3
+0013: invoke-direct {v1,v2,v3}, z/Yo-><init>(Ljava/lang/String;Ljava/lang/String;)V
+0016: iget-object v2, v1, z/Yo->ffxhxfettt:Ljava/lang/Object;
+0018: check-cast v2, Landroid/os/Bundle;
+001a: invoke-static {v13}, z/nd->aatfw(Landroid/media/MediaRoute2Info;)I
+001d: move-result v3
+001e: const-string v4, 'connectionState'
+0020: invoke-virtual {v2,v4,v3}, android/os/BaseBundle->putInt(Ljava/lang/String;I)V
+0023: invoke-static {v13}, z/nd->avhryddcoh(Landroid/media/MediaRoute2Info;)I
+0026: move-result v3
+0027: const-string v4, 'volumeHandling'
+0029: invoke-virtual {v2,v4,v3}, android/os/BaseBundle->putInt(Ljava/lang/String;I)V
+002c: invoke-static {v13}, z/nd->ayvgesiiaw(Landroid/media/MediaRoute2Info;)I
+002f: move-result v3
+0030: const-string v4, 'volumeMax'
+0032: invoke-virtual {v2,v4,v3}, android/os/BaseBundle->putInt(Ljava/lang/String;I)V
+0035: invoke-static {v13}, z/nd->bd(Landroid/media/MediaRoute2Info;)I
+0038: move-result v3
+0039: const-string v4, 'volume'
+003b: invoke-virtual {v2,v4,v3}, android/os/BaseBundle->putInt(Ljava/lang/String;I)V
+003e: invoke-static {v13}, z/chkr->aitdjevuve(Landroid/media/MediaRoute2Info;)Landroid/os/Bundle;
+0041: move-result-object v3
+0042: const-string v4, 'extras'
+0044: if-nez v3, ->004a
+0046: invoke-virtual {v2,v4,v0}, android/os/Bundle->putBundle(Ljava/lang/String;Landroid/os/Bundle;)V
+0049: goto ->0052
+004a: new-instance v5, Landroid/os/Bundle;
+004c: invoke-direct {v5,v3}, android/os/Bundle-><init>(Landroid/os/Bundle;)V
+004f: invoke-virtual {v2,v4,v5}, android/os/Bundle->putBundle(Ljava/lang/String;Landroid/os/Bundle;)V
+0052: const-string v3, 'enabled'
+0054: const/4 v5, #1
+0055: invoke-virtual {v2,v3,v5}, android/os/BaseBundle->putBoolean(Ljava/lang/String;Z)V
+0058: const-string v3, 'canDisconnect'
+005a: const/4 v6, #0
+005b: invoke-virtual {v2,v3,v6}, android/os/BaseBundle->putBoolean(Ljava/lang/String;Z)V
+005e: sget v3, android/os/Build$VERSION->SDK_INT:I
+0060: const/16 v7, #34
+0062: if-lt v3, v7, ->00d7
+0064: invoke-static {v13}, z/we->abwuff(Landroid/media/MediaRoute2Info;)Ljava/util/Set;
+0067: move-result-object v3
+0068: new-instance v7, Ljava/util/ArrayList;
+006a: invoke-direct {v7,v3}, java/util/ArrayList-><init>(Ljava/util/Collection;)V
+006d: const-string v3, 'deduplicationIds'
+006f: invoke-virtual {v2,v3,v7}, android/os/Bundle->putStringArrayList(Ljava/lang/String;Ljava/util/ArrayList;)V
+0072: invoke-static {v13}, z/we->acgpossk(Landroid/media/MediaRoute2Info;)I
+0075: move-result v3
+0076: const/4 v7, #2
+0077: if-eq v3, v7, ->00d4
+0079: const/4 v8, #3
+007a: if-eq v3, v8, ->00d1
+007c: const/4 v9, #4
+007d: if-eq v3, v9, ->00ce
+007f: const/16 v10, #22
+0081: if-eq v3, v10, ->00cb
+0083: const/16 v11, #23
+0085: if-eq v3, v11, ->00c8
+0087: const/16 v12, #26
+0089: if-eq v3, v12, ->00c6
+008b: const/16 v10, #29
+008d: if-eq v3, v10, ->00c3
+008f: const/16 v10, #2000
+0091: if-eq v3, v10, ->00c0
+0093: packed-switch v3, ->0178
+0096: packed-switch v3, ->0188
+0099: goto ->00d7
+009a: const/16 v7, #11
+009c: goto ->00d8
+009d: const/16 v7, #10
+009f: goto ->00d8
+00a0: const/16 v7, #9
+00a2: goto ->00d8
+00a3: const/16 v7, #8
+00a5: goto ->00d8
+00a6: const/4 v7, #7
+00a7: goto ->00d8
+00a8: const/4 v7, #6
+00a9: goto ->00d8
+00aa: const/4 v7, #5
+00ab: goto ->00d8
+00ac: move v7, v9
+00ad: goto ->00d8
+00ae: move v7, v5
+00af: goto ->00d8
+00b0: const/16 v7, #19
+00b2: goto ->00d8
+00b3: const/16 v7, #18
+00b5: goto ->00d8
+00b6: const/16 v7, #17
+00b8: goto ->00d8
+00b9: move v7, v11
+00ba: goto ->00d8
+00bb: const/16 v7, #16
+00bd: goto ->00d8
+00be: move v7, v8
+00bf: goto ->00d8
+00c0: const/16 v7, #1000
+00c2: goto ->00d8
+00c3: const/16 v7, #24
+00c5: goto ->00d8
+00c6: move v7, v10
+00c7: goto ->00d8
+00c8: const/16 v7, #21
+00ca: goto ->00d8
+00cb: const/16 v7, #20
+00cd: goto ->00d8
+00ce: const/16 v7, #14
+00d0: goto ->00d8
+00d1: const/16 v7, #13
+00d3: goto ->00d8
+00d4: const/16 v7, #12
+00d6: goto ->00d8
+00d7: move v7, v6
+00d8: invoke-static {v13}, z/nd->ahdpsbxig(Landroid/media/MediaRoute2Info;)Ljava/lang/CharSequence;
+00db: move-result-object v3
+00dc: if-eqz v3, ->00e7
+00de: invoke-interface {v3}, java/lang/CharSequence->toString()Ljava/lang/String;
+00e1: move-result-object v3
+00e2: const-string v8, 'status'
+00e4: invoke-virtual {v2,v8,v3}, android/os/BaseBundle->putString(Ljava/lang/String;Ljava/lang/String;)V
+00e7: invoke-static {v13}, z/nd->afx(Landroid/media/MediaRoute2Info;)Landroid/net/Uri;
+00ea: move-result-object v3
+00eb: if-eqz v3, ->00f6
+00ed: const-string v8, 'iconUri'
+00ef: invoke-virtual {v3}, android/net/Uri->toString()Ljava/lang/String;
+00f2: move-result-object v3
+00f3: invoke-virtual {v2,v8,v3}, android/os/BaseBundle->putString(Ljava/lang/String;Ljava/lang/String;)V
+00f6: invoke-static {v13}, z/chkr->aitdjevuve(Landroid/media/MediaRoute2Info;)Landroid/os/Bundle;
+00f9: move-result-object v3
+00fa: if-eqz v3, ->0177
+00fc: const-string v8, 'androidx.mediarouter.media.KEY_EXTRAS'
+00fe: invoke-virtual {v3,v8}, android/os/BaseBundle->containsKey(Ljava/lang/String;)Z
+0101: move-result v9
+0102: if-eqz v9, ->0177
+0104: const-string v9, 'androidx.mediarouter.media.KEY_DEVICE_TYPE'
+0106: invoke-virtual {v3,v9}, android/os/BaseBundle->containsKey(Ljava/lang/String;)Z
+0109: move-result v10
+010a: if-eqz v10, ->0177
+010c: const-string v10, 'androidx.mediarouter.media.KEY_CONTROL_FILTERS'
+010e: invoke-virtual {v3,v10}, android/os/BaseBundle->containsKey(Ljava/lang/String;)Z
+0111: move-result v11
+0112: if-nez v11, ->0115
+0114: goto ->0177
+0115: invoke-virtual {v3,v8}, android/os/Bundle->getBundle(Ljava/lang/String;)Landroid/os/Bundle;
+0118: move-result-object v8
+0119: if-nez v8, ->011f
+011b: invoke-virtual {v2,v4,v0}, android/os/Bundle->putBundle(Ljava/lang/String;Landroid/os/Bundle;)V
+011e: goto ->0127
+011f: new-instance v0, Landroid/os/Bundle;
+0121: invoke-direct {v0,v8}, android/os/Bundle-><init>(Landroid/os/Bundle;)V
+0124: invoke-virtual {v2,v4,v0}, android/os/Bundle->putBundle(Ljava/lang/String;Landroid/os/Bundle;)V
+0127: if-eqz v7, ->012a
+0129: goto ->012e
+012a: invoke-virtual {v3,v9,v6}, android/os/BaseBundle->getInt(Ljava/lang/String;I)I
+012d: move-result v7
+012e: const-string v0, 'deviceType'
+0130: invoke-virtual {v2,v0,v7}, android/os/BaseBundle->putInt(Ljava/lang/String;I)V
+0133: const-string v0, 'androidx.mediarouter.media.KEY_PLAYBACK_TYPE'
+0135: invoke-virtual {v3,v0,v5}, android/os/BaseBundle->getInt(Ljava/lang/String;I)I
+0138: move-result v0
+0139: const-string v4, 'playbackType'
+013b: invoke-virtual {v2,v4,v0}, android/os/BaseBundle->putInt(Ljava/lang/String;I)V
+013e: invoke-virtual {v3,v10}, android/os/Bundle->getParcelableArrayList(Ljava/lang/String;)Ljava/util/ArrayList;
+0141: move-result-object v0
+0142: if-eqz v0, ->0147
+0144: invoke-virtual {v1,v0}, z/Yo->aatfw(Ljava/util/ArrayList;)V
+0147: invoke-static {v13}, z/ve->ajquo(Landroid/media/MediaRoute2Info;)Ljava/util/List;
+014a: move-result-object v13
+014b: const-string v0, 'android.media.route.feature.REMOTE_DYNAMIC_GROUP_ROUTE'
+014d: invoke-interface {v13,v0}, java/util/List->contains(Ljava/lang/Object;)Z
+0150: move-result v0
+0151: if-eqz v0, ->0158
+0153: const-string v0, 'isDynamicGroupRoute'
+0155: invoke-virtual {v2,v0,v5}, android/os/BaseBundle->putBoolean(Ljava/lang/String;Z)V
+0158: const-string v0, 'android.media.route.feature.REMOTE_GROUP_PLAYBACK'
+015a: invoke-interface {v13,v0}, java/util/List->contains(Ljava/lang/Object;)Z
+015d: move-result v13
+015e: if-eqz v13, ->0172
+0160: const-string v13, 'androidx.mediarouter.media.KEY_GROUP_MEMBER_IDS'
+0162: invoke-virtual {v3,v13}, android/os/Bundle->getStringArrayList(Ljava/lang/String;)Ljava/util/ArrayList;
+0165: move-result-object v13
+0166: if-eqz v13, ->0172
+0168: invoke-virtual {v13}, java/util/ArrayList->isEmpty()Z
+016b: move-result v0
+016c: if-eqz v0, ->016f
+016e: goto ->0172
+016f: invoke-virtual {v1,v13}, z/Yo->abwuff(Ljava/util/ArrayList;)V
+0172: invoke-virtual {v1}, z/Yo->acgpossk()Lz/Id;
+0175: move-result-object v13
+0176: return-object v13
+0177: return-object v0
+0178: .payload type=1 len=16
+0188: .payload type=1 len=24
+
+### z/gx->cobonod(Landroid/os/Parcel;ILandroid/os/Parcelable;I)V  [insns=0x5c696 units=14 gap=14 bad=0]
+0000: if-nez v2, ->0003
+0002: return-void 
+0003: invoke-static {v0,v1}, z/gx->ddtotlpjz(Landroid/os/Parcel;I)I
+0006: move-result v1
+0007: invoke-interface {v2,v0,v3}, android/os/Parcelable->writeToParcel(Landroid/os/Parcel;I)V
+000a: invoke-static {v0,v1}, z/gx->dgfqxwcseg(Landroid/os/Parcel;I)V
+000d: return-void 
+
+### z/gx->dfipffbqf(Ljava/lang/Object;)Ljava/lang/String;  [insns=0x5c6b2 units=127 gap=136 bad=0]
+0000: if-nez v6, ->0005
+0002: const-string v6, 'null'
+0004: return-object v6
+0005: invoke-virtual {v6}, java/lang/Object->toString()Ljava/lang/String;
+0008: move-result-object v6
+0009: return-object v6
+000a: move-exception v0
+000b: move-object v5, v0
+000c: invoke-virtual {v6}, java/lang/Object->getClass()Ljava/lang/Class;
+000f: move-result-object v0
+0010: invoke-virtual {v0}, java/lang/Class->getName()Ljava/lang/String;
+0013: move-result-object v0
+0014: invoke-static {v6}, java/lang/System->identityHashCode(Ljava/lang/Object;)I
+0017: move-result v6
+0018: invoke-static {v6}, java/lang/Integer->toHexString(I)Ljava/lang/String;
+001b: move-result-object v6
+001c: invoke-virtual {v0}, java/lang/String->length()I
+001f: move-result v1
+0020: invoke-static {v6}, java/lang/String->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+0023: move-result-object v2
+0024: add-int/lit8 v1, v1, #1
+0026: invoke-virtual {v2}, java/lang/String->length()I
+0029: move-result v2
+002a: new-instance v3, Ljava/lang/StringBuilder;
+002c: add-int/2addr v1, v2
+002d: invoke-direct {v3,v1}, java/lang/StringBuilder-><init>(I)V
+0030: invoke-virtual {v3,v0}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0033: const-string v0, '@'
+0035: invoke-virtual {v3,v0}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0038: invoke-virtual {v3,v6}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+003b: invoke-virtual {v3}, java/lang/StringBuilder->toString()Ljava/lang/String;
+003e: move-result-object v6
+003f: const-string v0, 'com.google.common.base.Strings'
+0041: invoke-static {v0}, java/util/logging/Logger->getLogger(Ljava/lang/String;)Ljava/util/logging/Logger;
+0044: move-result-object v0
+0045: sget-object v1, java/util/logging/Level->WARNING:Ljava/util/logging/Level;
+0047: const-string v3, 'lenientToString'
+0049: const-string v2, 'Exception during lenientFormat for '
+004b: invoke-virtual {v2,v6}, java/lang/String->concat(Ljava/lang/String;)Ljava/lang/String;
+004e: move-result-object v4
+004f: const-string v2, 'com.google.common.base.Strings'
+0051: invoke-virtual/range {v0..v5}, java/util/logging/Logger->logp(Ljava/util/logging/Level;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+0054: invoke-virtual {v5}, java/lang/Object->getClass()Ljava/lang/Class;
+0057: move-result-object v0
+0058: invoke-virtual {v0}, java/lang/Class->getName()Ljava/lang/String;
+005b: move-result-object v0
+005c: invoke-virtual {v6}, java/lang/String->length()I
+005f: move-result v1
+0060: add-int/lit8 v1, v1, #8
+0062: invoke-virtual {v0}, java/lang/String->length()I
+0065: move-result v2
+0066: new-instance v3, Ljava/lang/StringBuilder;
+0068: add-int/2addr v1, v2
+0069: add-int/lit8 v1, v1, #1
+006b: invoke-direct {v3,v1}, java/lang/StringBuilder-><init>(I)V
+006e: const-string v1, '<'
+0070: const-string v2, ' threw '
+0072: invoke-static {v3,v1,v6,v2,v0}, z/rdhgeljl->ayfrdqeyh(Ljava/lang/StringBuilder;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+0075: const-string v6, '>'
+0077: invoke-virtual {v3,v6}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+007a: invoke-virtual {v3}, java/lang/StringBuilder->toString()Ljava/lang/String;
+007d: move-result-object v6
+007e: return-object v6
+
+### z/gx->ccxzei(Ljava/io/ByteArrayInputStream;[BI[Lz/O0;)[Lz/O0;  [insns=0x5c7c2 units=139 gap=139 bad=0]
+0000: invoke-virtual {v10}, java/io/InputStream->available()I
+0003: move-result v0
+0004: const/4 v1, #0
+0005: if-nez v0, ->000a
+0007: new-array v10, v1, [Lz/O0;
+0009: return-object v10
+000a: array-length v0, v13
+000b: if-ne v12, v0, ->0083
+000d: move v0, v1
+000e: if-ge v0, v12, ->0082
+0010: const/4 v2, #2
+0011: invoke-static {v10,v2}, z/Yh->bfg(Ljava/io/InputStream;I)J
+0014: invoke-static {v10,v2}, z/Yh->bfg(Ljava/io/InputStream;I)J
+0017: move-result-wide v3
+0018: long-to-int v3, v3
+0019: new-instance v4, Ljava/lang/String;
+001b: invoke-static {v10,v3}, z/Yh->bej(Ljava/io/InputStream;I)[B
+001e: move-result-object v3
+001f: sget-object v5, java/nio/charset/StandardCharsets->UTF_8:Ljava/nio/charset/Charset;
+0021: invoke-direct {v4,v3,v5}, java/lang/String-><init>([BLjava/nio/charset/Charset;)V
+0024: const/4 v3, #4
+0025: invoke-static {v10,v3}, z/Yh->bfg(Ljava/io/InputStream;I)J
+0028: move-result-wide v5
+0029: invoke-static {v10,v2}, z/Yh->bfg(Ljava/io/InputStream;I)J
+002c: move-result-wide v2
+002d: long-to-int v2, v2
+002e: array-length v3, v13
+002f: const/4 v7, #0
+0030: if-gtz v3, ->0033
+0032: goto ->005f
+0033: const-string v3, '!'
+0035: invoke-virtual {v4,v3}, java/lang/String->indexOf(Ljava/lang/String;)I
+0038: move-result v3
+0039: if-gez v3, ->0041
+003b: const-string v3, ':'
+003d: invoke-virtual {v4,v3}, java/lang/String->indexOf(Ljava/lang/String;)I
+0040: move-result v3
+0041: if-lez v3, ->004a
+0043: add-int/lit8 v3, v3, #1
+0045: invoke-virtual {v4,v3}, java/lang/String->substring(I)Ljava/lang/String;
+0048: move-result-object v3
+0049: goto ->004b
+004a: move-object v3, v4
+004b: move v8, v1
+004c: array-length v9, v13
+004d: if-ge v8, v9, ->005f
+004f: aget-object v9, v13, v8
+0051: iget-object v9, v9, z/O0->abwuff:Ljava/lang/String;
+0053: invoke-virtual {v9,v3}, java/lang/String->equals(Ljava/lang/Object;)Z
+0056: move-result v9
+0057: if-eqz v9, ->005c
+0059: aget-object v7, v13, v8
+005b: goto ->005f
+005c: add-int/lit8 v8, v8, #1
+005e: goto ->004c
+005f: if-eqz v7, ->0076
+0061: iput-wide v5, v7, z/O0->adwzbugqk:J
+0063: invoke-static {v10,v2}, z/gx->ccffgn(Ljava/io/ByteArrayInputStream;I)[I
+0066: move-result-object v3
+0067: sget-object v4, z/zkbhv->afx:[B
+0069: invoke-static {v11,v4}, java/util/Arrays->equals([B[B)Z
+006c: move-result v4
+006d: if-eqz v4, ->0073
+006f: iput v2, v7, z/O0->afiwz:I
+0071: iput-object v3, v7, z/O0->agdkcbl:[I
+0073: add-int/lit8 v0, v0, #1
+0075: goto ->000e
+0076: const-string v10, 'Missing profile key: '
+0078: invoke-virtual {v10,v4}, java/lang/String->concat(Ljava/lang/String;)Ljava/lang/String;
+007b: move-result-object v10
+007c: new-instance v11, Ljava/lang/IllegalStateException;
+007e: invoke-direct {v11,v10}, java/lang/IllegalStateException-><init>(Ljava/lang/String;)V
+0081: throw v11
+0082: return-object v13
+0083: new-instance v10, Ljava/lang/IllegalStateException;
+0085: const-string v11, 'Mismatched number of dex files found in metadata'
+0087: invoke-direct {v10,v11}, java/lang/IllegalStateException-><init>(Ljava/lang/String;)V
+008a: throw v10
+
+### z/gx->coo(Landroid/os/Parcel;ILjava/lang/String;)V  [insns=0x5c8d8 units=14 gap=14 bad=0]
+0000: if-nez v2, ->0003
+0002: return-void 
+0003: invoke-static {v0,v1}, z/gx->ddtotlpjz(Landroid/os/Parcel;I)I
+0006: move-result v1
+0007: invoke-virtual {v0,v2}, android/os/Parcel->writeString(Ljava/lang/String;)V
+000a: invoke-static {v0,v1}, z/gx->dgfqxwcseg(Landroid/os/Parcel;I)V
+000d: return-void 
+
+### z/gx->bcllp(Ljava/lang/String;Ljava/lang/String;[B)Ljava/lang/String;  [insns=0x5c8f4 units=133 gap=133 bad=0]
+0000: sget-object v0, z/zkbhv->afsjusblk:[B
+0002: sget-object v1, z/zkbhv->afx:[B
+0004: invoke-static {v8,v1}, java/util/Arrays->equals([B[B)Z
+0007: move-result v2
+0008: const-string v3, '!'
+000a: const-string v4, ':'
+000c: if-eqz v2, ->000f
+000e: goto ->0015
+000f: invoke-static {v8,v0}, java/util/Arrays->equals([B[B)Z
+0012: move-result v2
+0013: if-eqz v2, ->0017
+0015: move-object v2, v4
+0016: goto ->0018
+0017: move-object v2, v3
+0018: invoke-virtual {v6}, java/lang/String->length()I
+001b: move-result v5
+001c: if-gtz v5, ->0034
+001e: invoke-virtual {v3,v2}, java/lang/String->equals(Ljava/lang/Object;)Z
+0021: move-result v6
+0022: if-eqz v6, ->0029
+0024: invoke-virtual {v7,v4,v3}, java/lang/String->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+0027: move-result-object v6
+0028: return-object v6
+0029: invoke-virtual {v4,v2}, java/lang/String->equals(Ljava/lang/Object;)Z
+002c: move-result v6
+002d: if-eqz v6, ->0084
+002f: invoke-virtual {v7,v3,v4}, java/lang/String->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+0032: move-result-object v6
+0033: return-object v6
+0034: const-string v5, 'classes.dex'
+0036: invoke-virtual {v7,v5}, java/lang/String->equals(Ljava/lang/Object;)Z
+0039: move-result v5
+003a: if-eqz v5, ->003d
+003c: return-object v6
+003d: invoke-virtual {v7,v3}, java/lang/String->contains(Ljava/lang/CharSequence;)Z
+0040: move-result v5
+0041: if-nez v5, ->006e
+0043: invoke-virtual {v7,v4}, java/lang/String->contains(Ljava/lang/CharSequence;)Z
+0046: move-result v5
+0047: if-eqz v5, ->004a
+0049: goto ->006e
+004a: const-string v2, '.apk'
+004c: invoke-virtual {v7,v2}, java/lang/String->endsWith(Ljava/lang/String;)Z
+004f: move-result v2
+0050: if-eqz v2, ->0053
+0052: goto ->0084
+0053: new-instance v2, Ljava/lang/StringBuilder;
+0055: invoke-direct {v2}, java/lang/StringBuilder-><init>()V
+0058: invoke-virtual {v2,v6}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+005b: invoke-static {v8,v1}, java/util/Arrays->equals([B[B)Z
+005e: move-result v6
+005f: if-eqz v6, ->0062
+0061: goto ->0068
+0062: invoke-static {v8,v0}, java/util/Arrays->equals([B[B)Z
+0065: move-result v6
+0066: if-eqz v6, ->0069
+0068: move-object v3, v4
+0069: invoke-static {v2,v3,v7}, z/jj->ajlywc(Ljava/lang/StringBuilder;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+006c: move-result-object v6
+006d: return-object v6
+006e: invoke-virtual {v3,v2}, java/lang/String->equals(Ljava/lang/Object;)Z
+0071: move-result v6
+0072: if-eqz v6, ->0079
+0074: invoke-virtual {v7,v4,v3}, java/lang/String->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+0077: move-result-object v6
+0078: return-object v6
+0079: invoke-virtual {v4,v2}, java/lang/String->equals(Ljava/lang/Object;)Z
+007c: move-result v6
+007d: if-eqz v6, ->0084
+007f: invoke-virtual {v7,v3,v4}, java/lang/String->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+0082: move-result-object v6
+0083: return-object v6
+0084: return-object v7
+
+### z/gx->bej(Ljava/lang/String;)Lz/zw;  [insns=0x5c9fe units=174 gap=174 bad=0]
+0000: sget-object v0, z/vw->aatfw:Ljava/util/Hashtable;
+0002: invoke-static {v3}, org/bouncycastle/util/Strings->toLowerCase(Ljava/lang/String;)Ljava/lang/String;
+0005: move-result-object v1
+0006: invoke-virtual {v0,v1}, java/util/Hashtable->get(Ljava/lang/Object;)Ljava/lang/Object;
+0009: move-result-object v0
+000a: check-cast v0, Lz/ayfrdqeyh;
+000c: const/4 v1, #0
+000d: if-nez v0, ->0011
+000f: move-object v0, v1
+0010: goto ->0019
+0011: sget-object v2, z/vw->abwuff:Ljava/util/Hashtable;
+0013: invoke-virtual {v2,v0}, java/util/Hashtable->get(Ljava/lang/Object;)Ljava/lang/Object;
+0016: move-result-object v0
+0017: check-cast v0, Lz/zw;
+0019: if-nez v0, ->0033
+001b: sget-object v0, z/in->aatfw:Ljava/util/Hashtable;
+001d: invoke-static {v3}, org/bouncycastle/util/Strings->toLowerCase(Ljava/lang/String;)Ljava/lang/String;
+0020: move-result-object v2
+0021: invoke-virtual {v0,v2}, java/util/Hashtable->get(Ljava/lang/Object;)Ljava/lang/Object;
+0024: move-result-object v0
+0025: check-cast v0, Lz/ayfrdqeyh;
+0027: if-nez v0, ->002b
+0029: move-object v0, v1
+002a: goto ->0033
+002b: sget-object v2, z/in->abwuff:Ljava/util/Hashtable;
+002d: invoke-virtual {v2,v0}, java/util/Hashtable->get(Ljava/lang/Object;)Ljava/lang/Object;
+0030: move-result-object v0
+0031: check-cast v0, Lz/zw;
+0033: if-nez v0, ->004d
+0035: sget-object v0, z/Pf->aatfw:Ljava/util/Hashtable;
+0037: invoke-static {v3}, org/bouncycastle/util/Strings->toUpperCase(Ljava/lang/String;)Ljava/lang/String;
+003a: move-result-object v2
+003b: invoke-virtual {v0,v2}, java/util/Hashtable->get(Ljava/lang/Object;)Ljava/lang/Object;
+003e: move-result-object v0
+003f: check-cast v0, Lz/ayfrdqeyh;
+0041: if-eqz v0, ->004c
+0043: sget-object v2, z/in->abwuff:Ljava/util/Hashtable;
+0045: invoke-virtual {v2,v0}, java/util/Hashtable->get(Ljava/lang/Object;)Ljava/lang/Object;
+0048: move-result-object v0
+0049: check-cast v0, Lz/zw;
+004b: goto ->004d
+004c: move-object v0, v1
+004d: if-nez v0, ->0067
+004f: sget-object v0, z/Ar->aatfw:Ljava/util/Hashtable;
+0051: invoke-static {v3}, org/bouncycastle/util/Strings->toLowerCase(Ljava/lang/String;)Ljava/lang/String;
+0054: move-result-object v2
+0055: invoke-virtual {v0,v2}, java/util/Hashtable->get(Ljava/lang/Object;)Ljava/lang/Object;
+0058: move-result-object v0
+0059: check-cast v0, Lz/ayfrdqeyh;
+005b: if-nez v0, ->005f
+005d: move-object v0, v1
+005e: goto ->0067
+005f: sget-object v2, z/Ar->abwuff:Ljava/util/Hashtable;
+0061: invoke-virtual {v2,v0}, java/util/Hashtable->get(Ljava/lang/Object;)Ljava/lang/Object;
+0064: move-result-object v0
+0065: check-cast v0, Lz/zw;
+0067: if-nez v0, ->0081
+0069: sget-object v0, z/afx->aatfw:Ljava/util/Hashtable;
+006b: invoke-static {v3}, org/bouncycastle/util/Strings->toLowerCase(Ljava/lang/String;)Ljava/lang/String;
+006e: move-result-object v2
+006f: invoke-virtual {v0,v2}, java/util/Hashtable->get(Ljava/lang/Object;)Ljava/lang/Object;
+0072: move-result-object v0
+0073: check-cast v0, Lz/ayfrdqeyh;
+0075: if-nez v0, ->0079
+0077: move-object v0, v1
+0078: goto ->0081
+0079: sget-object v2, z/afx->abwuff:Ljava/util/Hashtable;
+007b: invoke-virtual {v2,v0}, java/util/Hashtable->get(Ljava/lang/Object;)Ljava/lang/Object;
+007e: move-result-object v0
+007f: check-cast v0, Lz/zw;
+0081: if-nez v0, ->0093
+0083: invoke-static {v3}, z/a2->afsjusblk(Ljava/lang/String;)Lz/ayfrdqeyh;
+0086: move-result-object v0
+0087: if-nez v0, ->008b
+0089: move-object v0, v1
+008a: goto ->0093
+008b: sget-object v2, z/a2->abwuff:Ljava/util/Hashtable;
+008d: invoke-virtual {v2,v0}, java/util/Hashtable->get(Ljava/lang/Object;)Ljava/lang/Object;
+0090: move-result-object v0
+0091: check-cast v0, Lz/zw;
+0093: if-nez v0, ->00ad
+0095: sget-object v0, z/K5->aatfw:Ljava/util/Hashtable;
+0097: invoke-static {v3}, org/bouncycastle/util/Strings->toLowerCase(Ljava/lang/String;)Ljava/lang/String;
+009a: move-result-object v3
+009b: invoke-virtual {v0,v3}, java/util/Hashtable->get(Ljava/lang/Object;)Ljava/lang/Object;
+009e: move-result-object v3
+009f: check-cast v3, Lz/ayfrdqeyh;
+00a1: if-nez v3, ->00a4
+00a3: return-object v1
+00a4: sget-object v0, z/K5->abwuff:Ljava/util/Hashtable;
+00a6: invoke-virtual {v0,v3}, java/util/Hashtable->get(Ljava/lang/Object;)Ljava/lang/Object;
+00a9: move-result-object v3
+00aa: check-cast v3, Lz/zw;
+00ac: return-object v3
+00ad: return-object v0
+
+### z/gx->bfg(Lz/ayfrdqeyh;)Ljava/lang/String;  [insns=0x5cb5a units=72 gap=72 bad=0]
+0000: sget-object v0, z/vw->acgpossk:Ljava/util/Hashtable;
+0002: invoke-virtual {v0,v1}, java/util/Hashtable->get(Ljava/lang/Object;)Ljava/lang/Object;
+0005: move-result-object v0
+0006: check-cast v0, Ljava/lang/String;
+0008: if-nez v0, ->0012
+000a: sget-object v0, z/in->acgpossk:Ljava/util/Hashtable;
+000c: invoke-virtual {v0,v1}, java/util/Hashtable->get(Ljava/lang/Object;)Ljava/lang/Object;
+000f: move-result-object v0
+0010: check-cast v0, Ljava/lang/String;
+0012: if-nez v0, ->001c
+0014: sget-object v0, z/Pf->abwuff:Ljava/util/Hashtable;
+0016: invoke-virtual {v0,v1}, java/util/Hashtable->get(Ljava/lang/Object;)Ljava/lang/Object;
+0019: move-result-object v0
+001a: check-cast v0, Ljava/lang/String;
+001c: if-nez v0, ->0026
+001e: sget-object v0, z/Ar->acgpossk:Ljava/util/Hashtable;
+0020: invoke-virtual {v0,v1}, java/util/Hashtable->get(Ljava/lang/Object;)Ljava/lang/Object;
+0023: move-result-object v0
+0024: check-cast v0, Ljava/lang/String;
+0026: if-nez v0, ->0030
+0028: sget-object v0, z/afx->acgpossk:Ljava/util/Hashtable;
+002a: invoke-virtual {v0,v1}, java/util/Hashtable->get(Ljava/lang/Object;)Ljava/lang/Object;
+002d: move-result-object v0
+002e: check-cast v0, Ljava/lang/String;
+0030: if-nez v0, ->0036
+0032: invoke-static {v1}, z/a2->afiwz(Lz/ayfrdqeyh;)Ljava/lang/String;
+0035: move-result-object v0
+0036: if-nez v0, ->0040
+0038: sget-object v0, z/K5->acgpossk:Ljava/util/Hashtable;
+003a: invoke-virtual {v0,v1}, java/util/Hashtable->get(Ljava/lang/Object;)Ljava/lang/Object;
+003d: move-result-object v0
+003e: check-cast v0, Ljava/lang/String;
+0040: if-nez v0, ->0047
+0042: invoke-static {v1}, org/bouncycastle/crypto/ec/CustomNamedCurves->getName(Lz/ayfrdqeyh;)Ljava/lang/String;
+0045: move-result-object v1
+0046: return-object v1
+0047: return-object v0
+
+### z/gx->aklt(ZLjava/lang/String;)V  [insns=0x5cbea units=13 gap=13 bad=0]
+0000: if-eqz v0, ->0003
+0002: return-void 
+0003: new-instance v0, Ljava/lang/IllegalArgumentException;
+0005: invoke-static {v1}, java/lang/String->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+0008: move-result-object v1
+0009: invoke-direct {v0,v1}, java/lang/IllegalArgumentException-><init>(Ljava/lang/String;)V
+000c: throw v0
+
+### z/gx->bjbfx(Ljava/lang/String;)Lz/ayfrdqeyh;  [insns=0x5cc04 units=102 gap=102 bad=0]
+0000: sget-object v0, z/vw->aatfw:Ljava/util/Hashtable;
+0002: invoke-static {v2}, org/bouncycastle/util/Strings->toLowerCase(Ljava/lang/String;)Ljava/lang/String;
+0005: move-result-object v1
+0006: invoke-virtual {v0,v1}, java/util/Hashtable->get(Ljava/lang/Object;)Ljava/lang/Object;
+0009: move-result-object v0
+000a: check-cast v0, Lz/ayfrdqeyh;
+000c: if-nez v0, ->001a
+000e: sget-object v0, z/in->aatfw:Ljava/util/Hashtable;
+0010: invoke-static {v2}, org/bouncycastle/util/Strings->toLowerCase(Ljava/lang/String;)Ljava/lang/String;
+0013: move-result-object v1
+0014: invoke-virtual {v0,v1}, java/util/Hashtable->get(Ljava/lang/Object;)Ljava/lang/Object;
+0017: move-result-object v0
+0018: check-cast v0, Lz/ayfrdqeyh;
+001a: if-nez v0, ->0028
+001c: sget-object v0, z/Pf->aatfw:Ljava/util/Hashtable;
+001e: invoke-static {v2}, org/bouncycastle/util/Strings->toUpperCase(Ljava/lang/String;)Ljava/lang/String;
+0021: move-result-object v1
+0022: invoke-virtual {v0,v1}, java/util/Hashtable->get(Ljava/lang/Object;)Ljava/lang/Object;
+0025: move-result-object v0
+0026: check-cast v0, Lz/ayfrdqeyh;
+0028: if-nez v0, ->0036
+002a: sget-object v0, z/Ar->aatfw:Ljava/util/Hashtable;
+002c: invoke-static {v2}, org/bouncycastle/util/Strings->toLowerCase(Ljava/lang/String;)Ljava/lang/String;
+002f: move-result-object v1
+0030: invoke-virtual {v0,v1}, java/util/Hashtable->get(Ljava/lang/Object;)Ljava/lang/Object;
+0033: move-result-object v0
+0034: check-cast v0, Lz/ayfrdqeyh;
+0036: if-nez v0, ->0044
+0038: sget-object v0, z/afx->aatfw:Ljava/util/Hashtable;
+003a: invoke-static {v2}, org/bouncycastle/util/Strings->toLowerCase(Ljava/lang/String;)Ljava/lang/String;
+003d: move-result-object v1
+003e: invoke-virtual {v0,v1}, java/util/Hashtable->get(Ljava/lang/Object;)Ljava/lang/Object;
+0041: move-result-object v0
+0042: check-cast v0, Lz/ayfrdqeyh;
+0044: if-nez v0, ->004a
+0046: invoke-static {v2}, z/a2->afsjusblk(Ljava/lang/String;)Lz/ayfrdqeyh;
+0049: move-result-object v0
+004a: if-nez v0, ->0058
+004c: sget-object v0, z/K5->aatfw:Ljava/util/Hashtable;
+004e: invoke-static {v2}, org/bouncycastle/util/Strings->toLowerCase(Ljava/lang/String;)Ljava/lang/String;
+0051: move-result-object v1
+0052: invoke-virtual {v0,v1}, java/util/Hashtable->get(Ljava/lang/Object;)Ljava/lang/Object;
+0055: move-result-object v0
+0056: check-cast v0, Lz/ayfrdqeyh;
+0058: if-nez v0, ->0065
+005a: const-string v1, 'curve25519'
+005c: invoke-virtual {v2,v1}, java/lang/String->equals(Ljava/lang/Object;)Z
+005f: move-result v2
+0060: if-eqz v2, ->0065
+0062: sget-object v2, z/www->aatfw:Lz/ayfrdqeyh;
+0064: return-object v2
+0065: return-object v0
+
+### z/gx->ckyvpul(Ljava/io/ByteArrayOutputStream;Lz/O0;Ljava/lang/String;)V  [insns=0x5ccd0 units=41 gap=41 bad=0]
+0000: sget-object v0, java/nio/charset/StandardCharsets->UTF_8:Ljava/nio/charset/Charset;
+0002: invoke-virtual {v6,v0}, java/lang/String->getBytes(Ljava/nio/charset/Charset;)[B
+0005: move-result-object v1
+0006: array-length v1, v1
+0007: invoke-static {v4,v1}, z/Yh->bsu(Ljava/io/ByteArrayOutputStream;I)V
+000a: iget v1, v5, z/O0->afiwz:I
+000c: invoke-static {v4,v1}, z/Yh->bsu(Ljava/io/ByteArrayOutputStream;I)V
+000f: iget v1, v5, z/O0->afsjusblk:I
+0011: int-to-long v1, v1
+0012: const/4 v3, #4
+0013: invoke-static {v4,v1,v2,v3}, z/Yh->bsocljmojg(Ljava/io/ByteArrayOutputStream;JI)V
+0016: iget-wide v1, v5, z/O0->acgpossk:J
+0018: invoke-static {v4,v1,v2,v3}, z/Yh->bsocljmojg(Ljava/io/ByteArrayOutputStream;JI)V
+001b: iget v5, v5, z/O0->afx:I
+001d: int-to-long v1, v5
+001e: invoke-static {v4,v1,v2,v3}, z/Yh->bsocljmojg(Ljava/io/ByteArrayOutputStream;JI)V
+0021: invoke-virtual {v6,v0}, java/lang/String->getBytes(Ljava/nio/charset/Charset;)[B
+0024: move-result-object v5
+0025: invoke-virtual {v4,v5}, java/io/OutputStream->write([B)V
+0028: return-void 
+
+### z/gx->chkr(Landroid/os/Parcel;ILandroid/os/IBinder;)V  [insns=0x5cd22 units=14 gap=14 bad=0]
+0000: if-nez v2, ->0003
+0002: return-void 
+0003: invoke-static {v0,v1}, z/gx->ddtotlpjz(Landroid/os/Parcel;I)I
+0006: move-result v1
+0007: invoke-virtual {v0,v2}, android/os/Parcel->writeStrongBinder(Landroid/os/IBinder;)V
+000a: invoke-static {v0,v1}, z/gx->dgfqxwcseg(Landroid/os/Parcel;I)V
+000d: return-void 
+
+### z/gx->ccudb(Ljava/io/FileInputStream;[B[B[Lz/O0;)[Lz/O0;  [insns=0x5cd3e units=165 gap=189 bad=0]
+0000: sget-object v0, z/zkbhv->agdkcbl:[B
+0002: invoke-static {v7,v0}, java/util/Arrays->equals([B[B)Z
+0005: move-result v1
+0006: const-string v2, 'Unsupported meta version'
+0008: const-string v3, 'Content found after the end of file'
+000a: const/4 v4, #4
+000b: if-eqz v1, ->0060
+000d: sget-object v1, z/zkbhv->acgpossk:[B
+000f: invoke-static {v1,v8}, java/util/Arrays->equals([B[B)Z
+0012: move-result v8
+0013: if-nez v8, ->0058
+0015: invoke-static {v7,v0}, java/util/Arrays->equals([B[B)Z
+0018: move-result v7
+0019: if-eqz v7, ->0052
+001b: const/4 v7, #1
+001c: invoke-static {v6,v7}, z/Yh->bfg(Ljava/io/InputStream;I)J
+001f: move-result-wide v7
+0020: long-to-int v7, v7
+0021: invoke-static {v6,v4}, z/Yh->bfg(Ljava/io/InputStream;I)J
+0024: move-result-wide v0
+0025: invoke-static {v6,v4}, z/Yh->bfg(Ljava/io/InputStream;I)J
+0028: move-result-wide v4
+0029: long-to-int v8, v4
+002a: long-to-int v0, v0
+002b: invoke-static {v6,v8,v0}, z/Yh->bfbyn(Ljava/io/FileInputStream;II)[B
+002e: move-result-object v8
+002f: invoke-virtual {v6}, java/io/InputStream->read()I
+0032: move-result v6
+0033: if-gtz v6, ->004c
+0035: new-instance v6, Ljava/io/ByteArrayInputStream;
+0037: invoke-direct {v6,v8}, java/io/ByteArrayInputStream-><init>([B)V
+003a: invoke-static {v6,v7,v9}, z/gx->ccuvjvbsoz(Ljava/io/ByteArrayInputStream;I[Lz/O0;)[Lz/O0;
+003d: move-result-object v7
+003e: invoke-virtual {v6}, java/io/InputStream->close()V
+0041: return-object v7
+0042: move-exception v7
+0043: invoke-virtual {v6}, java/io/InputStream->close()V
+0046: goto ->004b
+0047: move-exception v6
+0048: invoke-virtual {v7,v6}, java/lang/Throwable->addSuppressed(Ljava/lang/Throwable;)V
+004b: throw v7
+004c: new-instance v6, Ljava/lang/IllegalStateException;
+004e: invoke-direct {v6,v3}, java/lang/IllegalStateException-><init>(Ljava/lang/String;)V
+0051: throw v6
+0052: new-instance v6, Ljava/lang/IllegalStateException;
+0054: invoke-direct {v6,v2}, java/lang/IllegalStateException-><init>(Ljava/lang/String;)V
+0057: throw v6
+0058: new-instance v6, Ljava/lang/IllegalStateException;
+005a: const-string v7, 'Requires new Baseline Profile Metadata. Please rebuild the APK with Android Gradle Plugin 7.2 Canary 7 or higher'
+005c: invoke-direct {v6,v7}, java/lang/IllegalStateException-><init>(Ljava/lang/String;)V
+005f: throw v6
+0060: sget-object v0, z/zkbhv->ahdpsbxig:[B
+0062: invoke-static {v7,v0}, java/util/Arrays->equals([B[B)Z
+0065: move-result v7
+0066: if-eqz v7, ->009f
+0068: const/4 v7, #2
+0069: invoke-static {v6,v7}, z/Yh->bfg(Ljava/io/InputStream;I)J
+006c: move-result-wide v0
+006d: long-to-int v7, v0
+006e: invoke-static {v6,v4}, z/Yh->bfg(Ljava/io/InputStream;I)J
+0071: move-result-wide v0
+0072: invoke-static {v6,v4}, z/Yh->bfg(Ljava/io/InputStream;I)J
+0075: move-result-wide v4
+0076: long-to-int v2, v4
+0077: long-to-int v0, v0
+0078: invoke-static {v6,v2,v0}, z/Yh->bfbyn(Ljava/io/FileInputStream;II)[B
+007b: move-result-object v0
+007c: invoke-virtual {v6}, java/io/InputStream->read()I
+007f: move-result v6
+0080: if-gtz v6, ->0099
+0082: new-instance v6, Ljava/io/ByteArrayInputStream;
+0084: invoke-direct {v6,v0}, java/io/ByteArrayInputStream-><init>([B)V
+0087: invoke-static {v6,v8,v7,v9}, z/gx->ccxzei(Ljava/io/ByteArrayInputStream;[BI[Lz/O0;)[Lz/O0;
+008a: move-result-object v7
+008b: invoke-virtual {v6}, java/io/InputStream->close()V
+008e: return-object v7
+008f: move-exception v7
+0090: invoke-virtual {v6}, java/io/InputStream->close()V
+0093: goto ->0098
+0094: move-exception v6
+0095: invoke-virtual {v7,v6}, java/lang/Throwable->addSuppressed(Ljava/lang/Throwable;)V
+0098: throw v7
+0099: new-instance v6, Ljava/lang/IllegalStateException;
+009b: invoke-direct {v6,v3}, java/lang/IllegalStateException-><init>(Ljava/lang/String;)V
+009e: throw v6
+009f: new-instance v6, Ljava/lang/IllegalStateException;
+00a1: invoke-direct {v6,v2}, java/lang/IllegalStateException-><init>(Ljava/lang/String;)V
+00a4: throw v6
+
+### z/gx->aitdjevuve(Landroid/content/Context;Landroid/os/Looper;Lz/js;Ljava/lang/Object;Lz/ox;Lz/ox;)Lz/gmkcrjkwb;  [insns=0x5ceb8 units=8 gap=8 bad=0]
+0000: new-instance v1, Ljava/lang/UnsupportedOperationException;
+0002: const-string v2, 'buildClient must be implemented'
+0004: invoke-direct {v1,v2}, java/lang/UnsupportedOperationException-><init>(Ljava/lang/String;)V
+0007: throw v1
+
+### z/gx->cxxnsj(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;  [insns=0x5cec8 units=89 gap=89 bad=0]
+0000: array-length v0, v8
+0001: invoke-virtual {v7}, java/lang/String->length()I
+0004: move-result v1
+0005: mul-int/lit8 v0, v0, #16
+0007: new-instance v2, Ljava/lang/StringBuilder;
+0009: add-int/2addr v1, v0
+000a: invoke-direct {v2,v1}, java/lang/StringBuilder-><init>(I)V
+000d: const/4 v0, #0
+000e: move v1, v0
+000f: array-length v3, v8
+0010: if-ge v0, v3, ->0030
+0012: const-string v4, '%s'
+0014: invoke-virtual {v7,v4,v1}, java/lang/String->indexOf(Ljava/lang/String;I)I
+0017: move-result v4
+0018: const/4 v5, #-1
+0019: if-ne v4, v5, ->001c
+001b: goto ->0030
+001c: invoke-virtual {v2,v7,v1,v4}, java/lang/StringBuilder->append(Ljava/lang/CharSequence;II)Ljava/lang/StringBuilder;
+001f: add-int/lit8 v1, v0, #1
+0021: aget-object v0, v8, v0
+0023: invoke-static {v0}, z/gx->dfipffbqf(Ljava/lang/Object;)Ljava/lang/String;
+0026: move-result-object v0
+0027: invoke-virtual {v2,v0}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+002a: add-int/lit8 v0, v4, #2
+002c: move v6, v1
+002d: move v1, v0
+002e: move v0, v6
+002f: goto ->000f
+0030: invoke-virtual {v7}, java/lang/String->length()I
+0033: move-result v4
+0034: invoke-virtual {v2,v7,v1,v4}, java/lang/StringBuilder->append(Ljava/lang/CharSequence;II)Ljava/lang/StringBuilder;
+0037: if-ge v0, v3, ->0054
+0039: const-string v7, ' ['
+003b: array-length v1, v8
+003c: if-ge v0, v1, ->004f
+003e: invoke-virtual {v2,v7}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0041: aget-object v7, v8, v0
+0043: invoke-static {v7}, z/gx->dfipffbqf(Ljava/lang/Object;)Ljava/lang/String;
+0046: move-result-object v7
+0047: invoke-virtual {v2,v7}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+004a: add-int/lit8 v0, v0, #1
+004c: const-string v7, ', '
+004e: goto ->003b
+004f: const/16 v7, #93
+0051: invoke-virtual {v2,v7}, java/lang/StringBuilder->append(C)Ljava/lang/StringBuilder;
+0054: invoke-virtual {v2}, java/lang/StringBuilder->toString()Ljava/lang/String;
+0057: move-result-object v7
+0058: return-object v7
+
+### z/gx->ayfrdqeyh(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;)V  [insns=0x5cf7a units=19 gap=19 bad=0]
+0000: invoke-static {v2}, z/gx->bolzggiu(Ljava/lang/String;)Ljava/lang/String;
+0003: move-result-object v2
+0004: const/4 v0, #3
+0005: invoke-static {v2,v0}, android/util/Log->isLoggable(Ljava/lang/String;I)Z
+0008: move-result v2
+0009: if-eqz v2, ->0012
+000b: filled-new-array {v1}, [Ljava/lang/Object;
+000e: move-result-object v1
+000f: invoke-static {v3,v1}, java/lang/String->format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+0012: return-void 
+
+### z/gx->avhryddcoh(Ljava/lang/String;Z)V  [insns=0x5cfa0 units=13 gap=13 bad=0]
+0000: if-eqz v1, ->0003
+0002: return-void 
+0003: new-instance v1, Ljava/lang/IllegalStateException;
+0005: invoke-static {v0}, java/lang/String->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+0008: move-result-object v0
+0009: invoke-direct {v1,v0}, java/lang/IllegalStateException-><init>(Ljava/lang/String;)V
+000c: throw v1
+
+### z/gx->ccuvjvbsoz(Ljava/io/ByteArrayInputStream;I[Lz/O0;)[Lz/O0;  [insns=0x5cfba units=93 gap=93 bad=0]
+0000: invoke-virtual {v8}, java/io/InputStream->available()I
+0003: move-result v0
+0004: const/4 v1, #0
+0005: if-nez v0, ->000a
+0007: new-array v8, v1, [Lz/O0;
+0009: return-object v8
+000a: array-length v0, v10
+000b: if-ne v9, v0, ->0055
+000d: new-array v0, v9, [Ljava/lang/String;
+000f: new-array v2, v9, [I
+0011: move v3, v1
+0012: if-ge v3, v9, ->0031
+0014: const/4 v4, #2
+0015: invoke-static {v8,v4}, z/Yh->bfg(Ljava/io/InputStream;I)J
+0018: move-result-wide v5
+0019: long-to-int v5, v5
+001a: invoke-static {v8,v4}, z/Yh->bfg(Ljava/io/InputStream;I)J
+001d: move-result-wide v6
+001e: long-to-int v4, v6
+001f: aput v4, v2, v3
+0021: new-instance v4, Ljava/lang/String;
+0023: invoke-static {v8,v5}, z/Yh->bej(Ljava/io/InputStream;I)[B
+0026: move-result-object v5
+0027: sget-object v6, java/nio/charset/StandardCharsets->UTF_8:Ljava/nio/charset/Charset;
+0029: invoke-direct {v4,v5,v6}, java/lang/String-><init>([BLjava/nio/charset/Charset;)V
+002c: aput-object v4, v0, v3
+002e: add-int/lit8 v3, v3, #1
+0030: goto ->0012
+0031: if-ge v1, v9, ->0054
+0033: aget-object v3, v10, v1
+0035: iget-object v4, v3, z/O0->abwuff:Ljava/lang/String;
+0037: aget-object v5, v0, v1
+0039: invoke-virtual {v4,v5}, java/lang/String->equals(Ljava/lang/Object;)Z
+003c: move-result v4
+003d: if-eqz v4, ->004c
+003f: aget v4, v2, v1
+0041: iput v4, v3, z/O0->afiwz:I
+0043: invoke-static {v8,v4}, z/gx->ccffgn(Ljava/io/ByteArrayInputStream;I)[I
+0046: move-result-object v4
+0047: iput-object v4, v3, z/O0->agdkcbl:[I
+0049: add-int/lit8 v1, v1, #1
+004b: goto ->0031
+004c: new-instance v8, Ljava/lang/IllegalStateException;
+004e: const-string v9, 'Order of dexfiles in metadata did not match baseline'
+0050: invoke-direct {v8,v9}, java/lang/IllegalStateException-><init>(Ljava/lang/String;)V
+0053: throw v8
+0054: return-object v10
+0055: new-instance v8, Ljava/lang/IllegalStateException;
+0057: const-string v9, 'Mismatched number of dex files found in metadata'
+0059: invoke-direct {v8,v9}, java/lang/IllegalStateException-><init>(Ljava/lang/String;)V
+005c: throw v8
+
+### z/gx->agdkcbl(Ljava/util/Vector;Ljava/util/Enumeration;)V  [insns=0x5d074 units=15 gap=15 bad=0]
+0000: invoke-interface {v2}, java/util/Enumeration->hasMoreElements()Z
+0003: move-result v0
+0004: if-eqz v0, ->000e
+0006: invoke-interface {v2}, java/util/Enumeration->nextElement()Ljava/lang/Object;
+0009: move-result-object v0
+000a: invoke-virtual {v1,v0}, java/util/Vector->addElement(Ljava/lang/Object;)V
+000d: goto ->0000
+000e: return-void 
+
+### z/gx->afsjusblk()V  [insns=0x5d092 units=1 gap=1 bad=0]
+0000: return-void 
+
+### z/gx->dbbhyqtcah([Ljava/lang/Object;I)V  [insns=0x5d094 units=38 gap=38 bad=0]
+0000: const/4 v0, #0
+0001: if-ge v0, v3, ->0025
+0003: aget-object v1, v2, v0
+0005: if-eqz v1, ->000a
+0007: add-int/lit8 v0, v0, #1
+0009: goto ->0001
+000a: new-instance v2, Ljava/lang/NullPointerException;
+000c: invoke-static {v0}, java/lang/String->valueOf(I)Ljava/lang/String;
+000f: move-result-object v3
+0010: invoke-virtual {v3}, java/lang/String->length()I
+0013: move-result v3
+0014: new-instance v1, Ljava/lang/StringBuilder;
+0016: add-int/lit8 v3, v3, #9
+0018: invoke-direct {v1,v3}, java/lang/StringBuilder-><init>(I)V
+001b: const-string v3, 'at index '
+001d: invoke-static {v1,v3,v0}, z/ke->ajquo(Ljava/lang/StringBuilder;Ljava/lang/String;I)Ljava/lang/String;
+0020: move-result-object v3
+0021: invoke-direct {v2,v3}, java/lang/NullPointerException-><init>(Ljava/lang/String;)V
+0024: throw v2
+0025: return-void 
+
+### z/gx->dgfqxwcseg(Landroid/os/Parcel;I)V  [insns=0x5d0e0 units=18 gap=18 bad=0]
+0000: invoke-virtual {v2}, android/os/Parcel->dataPosition()I
+0003: move-result v0
+0004: sub-int v1, v0, v3
+0006: add-int/lit8 v3, v3, #-4
+0008: invoke-virtual {v2,v3}, android/os/Parcel->setDataPosition(I)V
+000b: invoke-virtual {v2,v1}, android/os/Parcel->writeInt(I)V
+000e: invoke-virtual {v2,v0}, android/os/Parcel->setDataPosition(I)V
+0011: return-void 
+
+### z/gx->atann(Ljava/lang/Object;Ljava/lang/String;)V  [insns=0x5d104 units=9 gap=9 bad=0]
+0000: if-eqz v0, ->0003
+0002: return-void 
+0003: new-instance v0, Ljava/lang/NullPointerException;
+0005: invoke-direct {v0,v1}, java/lang/NullPointerException-><init>(Ljava/lang/String;)V
+0008: throw v0
+
+### z/gx->cvqmcfqz(Landroid/os/Parcel;ILjava/util/List;)V  [insns=0x5d116 units=67 gap=67 bad=0]
+0000: if-nez v8, ->0003
+0002: return-void 
+0003: invoke-static {v6,v7}, z/gx->ddtotlpjz(Landroid/os/Parcel;I)I
+0006: move-result v7
+0007: invoke-interface {v8}, java/util/List->size()I
+000a: move-result v0
+000b: invoke-virtual {v6,v0}, android/os/Parcel->writeInt(I)V
+000e: const/4 v1, #0
+000f: move v2, v1
+0010: if-ge v2, v0, ->003f
+0012: invoke-interface {v8,v2}, java/util/List->get(I)Ljava/lang/Object;
+0015: move-result-object v3
+0016: check-cast v3, Landroid/os/Parcelable;
+0018: if-nez v3, ->001e
+001a: invoke-virtual {v6,v1}, android/os/Parcel->writeInt(I)V
+001d: goto ->003c
+001e: invoke-virtual {v6}, android/os/Parcel->dataPosition()I
+0021: move-result v4
+0022: const/4 v5, #1
+0023: invoke-virtual {v6,v5}, android/os/Parcel->writeInt(I)V
+0026: invoke-virtual {v6}, android/os/Parcel->dataPosition()I
+0029: move-result v5
+002a: invoke-interface {v3,v6,v1}, android/os/Parcelable->writeToParcel(Landroid/os/Parcel;I)V
+002d: invoke-virtual {v6}, android/os/Parcel->dataPosition()I
+0030: move-result v3
+0031: invoke-virtual {v6,v4}, android/os/Parcel->setDataPosition(I)V
+0034: sub-int v4, v3, v5
+0036: invoke-virtual {v6,v4}, android/os/Parcel->writeInt(I)V
+0039: invoke-virtual {v6,v3}, android/os/Parcel->setDataPosition(I)V
+003c: add-int/lit8 v2, v2, #1
+003e: goto ->0010
+003f: invoke-static {v6,v7}, z/gx->dgfqxwcseg(Landroid/os/Parcel;I)V
+0042: return-void 
+
+### z/gx->cgr(Landroid/os/Parcel;ILandroid/os/Bundle;)V  [insns=0x5d19c units=14 gap=14 bad=0]
+0000: if-nez v2, ->0003
+0002: return-void 
+0003: invoke-static {v0,v1}, z/gx->ddtotlpjz(Landroid/os/Parcel;I)I
+0006: move-result v1
+0007: invoke-virtual {v0,v2}, android/os/Parcel->writeBundle(Landroid/os/Bundle;)V
+000a: invoke-static {v0,v1}, z/gx->dgfqxwcseg(Landroid/os/Parcel;I)V
+000d: return-void 
+
+### z/gx->afx(Ljava/lang/String;Ljava/lang/Exception;)Ljava/lang/StackTraceElement;  [insns=0x5d1b8 units=29 gap=29 bad=0]
+0000: invoke-virtual {v4}, java/lang/Throwable->getStackTrace()[Ljava/lang/StackTraceElement;
+0003: move-result-object v4
+0004: const/4 v0, #0
+0005: aget-object v4, v4, v0
+0007: new-instance v0, Ljava/lang/StackTraceElement;
+0009: const-string v1, '_COROUTINE.'
+000b: invoke-virtual {v1,v3}, java/lang/String->concat(Ljava/lang/String;)Ljava/lang/String;
+000e: move-result-object v3
+000f: invoke-virtual {v4}, java/lang/StackTraceElement->getFileName()Ljava/lang/String;
+0012: move-result-object v1
+0013: invoke-virtual {v4}, java/lang/StackTraceElement->getLineNumber()I
+0016: move-result v4
+0017: const-string v2, '_'
+0019: invoke-direct {v0,v3,v2,v1,v4}, java/lang/StackTraceElement-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)V
+001c: return-object v0
+
+### z/gx->cvgpnki(Landroid/os/Parcel;I[Landroid/os/Parcelable;I)V  [insns=0x5d1f2 units=60 gap=60 bad=0]
+0000: if-nez v8, ->0003
+0002: return-void 
+0003: invoke-static {v6,v7}, z/gx->ddtotlpjz(Landroid/os/Parcel;I)I
+0006: move-result v7
+0007: array-length v0, v8
+0008: invoke-virtual {v6,v0}, android/os/Parcel->writeInt(I)V
+000b: const/4 v1, #0
+000c: move v2, v1
+000d: if-ge v2, v0, ->0038
+000f: aget-object v3, v8, v2
+0011: if-nez v3, ->0017
+0013: invoke-virtual {v6,v1}, android/os/Parcel->writeInt(I)V
+0016: goto ->0035
+0017: invoke-virtual {v6}, android/os/Parcel->dataPosition()I
+001a: move-result v4
+001b: const/4 v5, #1
+001c: invoke-virtual {v6,v5}, android/os/Parcel->writeInt(I)V
+001f: invoke-virtual {v6}, android/os/Parcel->dataPosition()I
+0022: move-result v5
+0023: invoke-interface {v3,v6,v9}, android/os/Parcelable->writeToParcel(Landroid/os/Parcel;I)V
+0026: invoke-virtual {v6}, android/os/Parcel->dataPosition()I
+0029: move-result v3
+002a: invoke-virtual {v6,v4}, android/os/Parcel->setDataPosition(I)V
+002d: sub-int v4, v3, v5
+002f: invoke-virtual {v6,v4}, android/os/Parcel->writeInt(I)V
+0032: invoke-virtual {v6,v3}, android/os/Parcel->setDataPosition(I)V
+0035: add-int/lit8 v2, v2, #1
+0037: goto ->000d
+0038: invoke-static {v6,v7}, z/gx->dgfqxwcseg(Landroid/os/Parcel;I)V
+003b: return-void 
+
+### z/gx->cfqzbizuf(Lcom/google/android/gms/common/api/Status;Ljava/lang/Object;Lz/er;)V  [insns=0x5d26a units=29 gap=29 bad=0]
+0000: iget v0, v1, com/google/android/gms/common/api/Status->ffxhxfettt:I
+0002: if-gtz v0, ->0008
+0004: invoke-virtual {v3,v2}, z/er->aatfw(Ljava/lang/Object;)V
+0007: return-void 
+0008: iget-object v2, v1, com/google/android/gms/common/api/Status->fpekqu:Landroid/app/PendingIntent;
+000a: if-eqz v2, ->0012
+000c: new-instance v2, Lz/Hl;
+000e: invoke-direct {v2,v1}, z/grcptdj-><init>(Lcom/google/android/gms/common/api/Status;)V
+0011: goto ->0017
+0012: new-instance v2, Lz/grcptdj;
+0014: invoke-direct {v2,v1}, z/grcptdj-><init>(Lcom/google/android/gms/common/api/Status;)V
+0017: iget-object v1, v3, z/er->aatfw:Lz/uz;
+0019: invoke-virtual {v1,v2}, z/uz->ajdxikfuw(Ljava/lang/Exception;)V
+001c: return-void 
+
+### z/gx->ces(Ljava/io/FileInputStream;[BLjava/lang/String;)[Lz/O0;  [insns=0x5d2a4 units=74 gap=87 bad=0]
+0000: sget-object v0, z/zkbhv->adwzbugqk:[B
+0002: invoke-static {v6,v0}, java/util/Arrays->equals([B[B)Z
+0005: move-result v6
+0006: if-eqz v6, ->0042
+0008: const/4 v6, #1
+0009: invoke-static {v5,v6}, z/Yh->bfg(Ljava/io/InputStream;I)J
+000c: move-result-wide v0
+000d: long-to-int v6, v0
+000e: const/4 v0, #4
+000f: invoke-static {v5,v0}, z/Yh->bfg(Ljava/io/InputStream;I)J
+0012: move-result-wide v1
+0013: invoke-static {v5,v0}, z/Yh->bfg(Ljava/io/InputStream;I)J
+0016: move-result-wide v3
+0017: long-to-int v0, v3
+0018: long-to-int v1, v1
+0019: invoke-static {v5,v0,v1}, z/Yh->bfbyn(Ljava/io/FileInputStream;II)[B
+001c: move-result-object v0
+001d: invoke-virtual {v5}, java/io/InputStream->read()I
+0020: move-result v5
+0021: if-gtz v5, ->003a
+0023: new-instance v5, Ljava/io/ByteArrayInputStream;
+0025: invoke-direct {v5,v0}, java/io/ByteArrayInputStream-><init>([B)V
+0028: invoke-static {v5,v7,v6}, z/gx->cffijftn(Ljava/io/ByteArrayInputStream;Ljava/lang/String;I)[Lz/O0;
+002b: move-result-object v6
+002c: invoke-virtual {v5}, java/io/InputStream->close()V
+002f: return-object v6
+0030: move-exception v6
+0031: invoke-virtual {v5}, java/io/InputStream->close()V
+0034: goto ->0039
+0035: move-exception v5
+0036: invoke-virtual {v6,v5}, java/lang/Throwable->addSuppressed(Ljava/lang/Throwable;)V
+0039: throw v6
+003a: new-instance v5, Ljava/lang/IllegalStateException;
+003c: const-string v6, 'Content found after the end of file'
+003e: invoke-direct {v5,v6}, java/lang/IllegalStateException-><init>(Ljava/lang/String;)V
+0041: throw v5
+0042: new-instance v5, Ljava/lang/IllegalStateException;
+0044: const-string v6, 'Unsupported version'
+0046: invoke-direct {v5,v6}, java/lang/IllegalStateException-><init>(Ljava/lang/String;)V
+0049: throw v5
+
+### z/gx->ap(Ljava/lang/String;)V  [insns=0x5d352 units=15 gap=15 bad=0]
+0000: invoke-static {v1}, android/text/TextUtils->isEmpty(Ljava/lang/CharSequence;)Z
+0003: move-result v1
+0004: if-nez v1, ->0007
+0006: return-void 
+0007: new-instance v1, Ljava/lang/IllegalArgumentException;
+0009: const-string v0, 'Given String is empty or null'
+000b: invoke-direct {v1,v0}, java/lang/IllegalArgumentException-><init>(Ljava/lang/String;)V
+000e: throw v1
+
+### z/gx->cvcu(Landroid/os/Parcel;ILjava/util/List;)V  [insns=0x5d370 units=14 gap=14 bad=0]
+0000: if-nez v2, ->0003
+0002: return-void 
+0003: invoke-static {v0,v1}, z/gx->ddtotlpjz(Landroid/os/Parcel;I)I
+0006: move-result v1
+0007: invoke-virtual {v0,v2}, android/os/Parcel->writeStringList(Ljava/util/List;)V
+000a: invoke-static {v0,v1}, z/gx->dgfqxwcseg(Landroid/os/Parcel;I)V
+000d: return-void 
+
+### z/gx->awabjxeyau([Lz/O0;[B)[B  [insns=0x5d38c units=201 gap=201 bad=0]
+0000: array-length v0, v11
+0001: const/4 v1, #0
+0002: move v2, v1
+0003: move v3, v2
+0004: if-ge v2, v0, ->0030
+0006: aget-object v4, v11, v2
+0008: iget-object v5, v4, z/O0->aatfw:Ljava/lang/String;
+000a: iget-object v6, v4, z/O0->abwuff:Ljava/lang/String;
+000c: invoke-static {v5,v6,v12}, z/gx->bcllp(Ljava/lang/String;Ljava/lang/String;[B)Ljava/lang/String;
+000f: move-result-object v5
+0010: sget-object v6, java/nio/charset/StandardCharsets->UTF_8:Ljava/nio/charset/Charset;
+0012: invoke-virtual {v5,v6}, java/lang/String->getBytes(Ljava/nio/charset/Charset;)[B
+0015: move-result-object v5
+0016: array-length v5, v5
+0017: add-int/lit8 v5, v5, #16
+0019: iget v6, v4, z/O0->afiwz:I
+001b: mul-int/lit8 v6, v6, #2
+001d: add-int/2addr v6, v5
+001e: iget v5, v4, z/O0->afsjusblk:I
+0020: add-int/2addr v6, v5
+0021: iget v4, v4, z/O0->afx:I
+0023: mul-int/lit8 v4, v4, #2
+0025: add-int/lit8 v4, v4, #7
+0027: and-int/lit8 v4, v4, #-8
+0029: div-int/lit8 v4, v4, #8
+002b: add-int/2addr v4, v6
+002c: add-int/2addr v3, v4
+002d: add-int/lit8 v2, v2, #1
+002f: goto ->0004
+0030: new-instance v0, Ljava/io/ByteArrayOutputStream;
+0032: invoke-direct {v0,v3}, java/io/ByteArrayOutputStream-><init>(I)V
+0035: sget-object v2, z/zkbhv->afiwz:[B
+0037: invoke-static {v12,v2}, java/util/Arrays->equals([B[B)Z
+003a: move-result v2
+003b: if-eqz v2, ->0069
+003d: array-length v2, v11
+003e: move v4, v1
+003f: if-ge v4, v2, ->009e
+0041: aget-object v5, v11, v4
+0043: iget-object v6, v5, z/O0->aatfw:Ljava/lang/String;
+0045: iget-object v7, v5, z/O0->abwuff:Ljava/lang/String;
+0047: invoke-static {v6,v7,v12}, z/gx->bcllp(Ljava/lang/String;Ljava/lang/String;[B)Ljava/lang/String;
+004a: move-result-object v6
+004b: invoke-static {v0,v5,v6}, z/gx->ckyvpul(Ljava/io/ByteArrayOutputStream;Lz/O0;Ljava/lang/String;)V
+004e: invoke-static {v0,v5}, z/gx->cnuu(Ljava/io/ByteArrayOutputStream;Lz/O0;)V
+0051: iget-object v6, v5, z/O0->agdkcbl:[I
+0053: array-length v7, v6
+0054: move v8, v1
+0055: move v9, v8
+0056: if-ge v8, v7, ->0063
+0058: aget v10, v6, v8
+005a: sub-int v9, v10, v9
+005c: invoke-static {v0,v9}, z/Yh->bsu(Ljava/io/ByteArrayOutputStream;I)V
+005f: add-int/lit8 v8, v8, #1
+0061: move v9, v10
+0062: goto ->0056
+0063: invoke-static {v0,v5}, z/gx->cl(Ljava/io/ByteArrayOutputStream;Lz/O0;)V
+0066: add-int/lit8 v4, v4, #1
+0068: goto ->003f
+0069: array-length v2, v11
+006a: move v4, v1
+006b: if-ge v4, v2, ->007d
+006d: aget-object v5, v11, v4
+006f: iget-object v6, v5, z/O0->aatfw:Ljava/lang/String;
+0071: iget-object v7, v5, z/O0->abwuff:Ljava/lang/String;
+0073: invoke-static {v6,v7,v12}, z/gx->bcllp(Ljava/lang/String;Ljava/lang/String;[B)Ljava/lang/String;
+0076: move-result-object v6
+0077: invoke-static {v0,v5,v6}, z/gx->ckyvpul(Ljava/io/ByteArrayOutputStream;Lz/O0;Ljava/lang/String;)V
+007a: add-int/lit8 v4, v4, #1
+007c: goto ->006b
+007d: array-length v12, v11
+007e: move v2, v1
+007f: if-ge v2, v12, ->009e
+0081: aget-object v4, v11, v2
+0083: invoke-static {v0,v4}, z/gx->cnuu(Ljava/io/ByteArrayOutputStream;Lz/O0;)V
+0086: iget-object v5, v4, z/O0->agdkcbl:[I
+0088: array-length v6, v5
+0089: move v7, v1
+008a: move v8, v7
+008b: if-ge v7, v6, ->0098
+008d: aget v9, v5, v7
+008f: sub-int v8, v9, v8
+0091: invoke-static {v0,v8}, z/Yh->bsu(Ljava/io/ByteArrayOutputStream;I)V
+0094: add-int/lit8 v7, v7, #1
+0096: move v8, v9
+0097: goto ->008b
+0098: invoke-static {v0,v4}, z/gx->cl(Ljava/io/ByteArrayOutputStream;Lz/O0;)V
+009b: add-int/lit8 v2, v2, #1
+009d: goto ->007f
+009e: invoke-virtual {v0}, java/io/ByteArrayOutputStream->size()I
+00a1: move-result v11
+00a2: if-ne v11, v3, ->00a9
+00a4: invoke-virtual {v0}, java/io/ByteArrayOutputStream->toByteArray()[B
+00a7: move-result-object v11
+00a8: return-object v11
+00a9: new-instance v11, Ljava/lang/StringBuilder;
+00ab: const-string v12, 'The bytes saved do not match expectation. actual='
+00ad: invoke-direct {v11,v12}, java/lang/StringBuilder-><init>(Ljava/lang/String;)V
+00b0: invoke-virtual {v0}, java/io/ByteArrayOutputStream->size()I
+00b3: move-result v12
+00b4: invoke-virtual {v11,v12}, java/lang/StringBuilder->append(I)Ljava/lang/StringBuilder;
+00b7: const-string v12, ' expected='
+00b9: invoke-virtual {v11,v12}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+00bc: invoke-virtual {v11,v3}, java/lang/StringBuilder->append(I)Ljava/lang/StringBuilder;
+00bf: invoke-virtual {v11}, java/lang/StringBuilder->toString()Ljava/lang/String;
+00c2: move-result-object v11
+00c3: new-instance v12, Ljava/lang/IllegalStateException;
+00c5: invoke-direct {v12,v11}, java/lang/IllegalStateException-><init>(Ljava/lang/String;)V
+00c8: throw v12
+
+### z/gx->ayvgesiiaw(Landroid/view/View;Landroid/view/KeyEvent;)Z  [insns=0x5d51e units=159 gap=159 bad=0]
+0000: sget-object v0, z/hu->aatfw:Ljava/util/WeakHashMap;
+0002: sget v0, android/os/Build$VERSION->SDK_INT:I
+0004: const/16 v1, #28
+0006: if-lt v0, v1, ->000a
+0008: goto/16 ->009d
+000a: sget-object v0, z/gu->adwzbugqk:Ljava/util/ArrayList;
+000c: sget v0, androidx/core/R$id->tag_unhandled_key_event_manager:I
+000e: invoke-virtual {v3,v0}, android/view/View->getTag(I)Ljava/lang/Object;
+0011: move-result-object v0
+0012: check-cast v0, Lz/gu;
+0014: const/4 v1, #0
+0015: if-nez v0, ->0027
+0017: new-instance v0, Lz/gu;
+0019: invoke-direct {v0}, java/lang/Object-><init>()V
+001c: iput-object v1, v0, z/gu->aatfw:Ljava/util/WeakHashMap;
+001e: iput-object v1, v0, z/gu->abwuff:Landroid/util/SparseArray;
+0020: iput-object v1, v0, z/gu->acgpossk:Ljava/lang/ref/WeakReference;
+0022: sget v2, androidx/core/R$id->tag_unhandled_key_event_manager:I
+0024: invoke-virtual {v3,v2,v0}, android/view/View->setTag(ILjava/lang/Object;)V
+0027: iget-object v3, v0, z/gu->acgpossk:Ljava/lang/ref/WeakReference;
+0029: if-eqz v3, ->0032
+002b: invoke-virtual {v3}, java/lang/ref/Reference->get()Ljava/lang/Object;
+002e: move-result-object v3
+002f: if-ne v3, v4, ->0032
+0031: goto ->009d
+0032: new-instance v3, Ljava/lang/ref/WeakReference;
+0034: invoke-direct {v3,v4}, java/lang/ref/WeakReference-><init>(Ljava/lang/Object;)V
+0037: iput-object v3, v0, z/gu->acgpossk:Ljava/lang/ref/WeakReference;
+0039: iget-object v3, v0, z/gu->abwuff:Landroid/util/SparseArray;
+003b: if-nez v3, ->0044
+003d: new-instance v3, Landroid/util/SparseArray;
+003f: invoke-direct {v3}, android/util/SparseArray-><init>()V
+0042: iput-object v3, v0, z/gu->abwuff:Landroid/util/SparseArray;
+0044: iget-object v3, v0, z/gu->abwuff:Landroid/util/SparseArray;
+0046: invoke-virtual {v4}, android/view/KeyEvent->getAction()I
+0049: move-result v0
+004a: const/4 v2, #1
+004b: if-ne v0, v2, ->0060
+004d: invoke-virtual {v4}, android/view/KeyEvent->getKeyCode()I
+0050: move-result v0
+0051: invoke-virtual {v3,v0}, android/util/SparseArray->indexOfKey(I)I
+0054: move-result v0
+0055: if-ltz v0, ->0060
+0057: invoke-virtual {v3,v0}, android/util/SparseArray->valueAt(I)Ljava/lang/Object;
+005a: move-result-object v1
+005b: check-cast v1, Ljava/lang/ref/WeakReference;
+005d: invoke-virtual {v3,v0}, android/util/SparseArray->removeAt(I)V
+0060: if-nez v1, ->006d
+0062: invoke-virtual {v4}, android/view/KeyEvent->getKeyCode()I
+0065: move-result v4
+0066: invoke-virtual {v3,v4}, android/util/SparseArray->get(I)Ljava/lang/Object;
+0069: move-result-object v3
+006a: move-object v1, v3
+006b: check-cast v1, Ljava/lang/ref/WeakReference;
+006d: if-eqz v1, ->009d
+006f: invoke-virtual {v1}, java/lang/ref/Reference->get()Ljava/lang/Object;
+0072: move-result-object v3
+0073: check-cast v3, Landroid/view/View;
+0075: if-eqz v3, ->009c
+0077: invoke-static {v3}, z/St->abwuff(Landroid/view/View;)Z
+007a: move-result v4
+007b: if-eqz v4, ->009c
+007d: sget v4, androidx/core/R$id->tag_unhandled_key_listeners:I
+007f: invoke-virtual {v3,v4}, android/view/View->getTag(I)Ljava/lang/Object;
+0082: move-result-object v3
+0083: check-cast v3, Ljava/util/ArrayList;
+0085: if-eqz v3, ->009c
+0087: invoke-virtual {v3}, java/util/ArrayList->size()I
+008a: move-result v4
+008b: sub-int/2addr v4, v2
+008c: if-gez v4, ->008f
+008e: goto ->009c
+008f: invoke-virtual {v3,v4}, java/util/ArrayList->get(I)Ljava/lang/Object;
+0092: move-result-object v3
+0093: invoke-virtual {v3}, java/lang/Object->getClass()Ljava/lang/Class;
+0096: new-instance v3, Ljava/lang/ClassCastException;
+0098: invoke-direct {v3}, java/lang/ClassCastException-><init>()V
+009b: throw v3
+009c: return v2
+009d: const/4 v3, #0
+009e: return v3
+
+### z/gx->bbsaicu(Lz/K9;Landroid/view/View;Landroid/view/Window$Callback;Landroid/view/KeyEvent;)Z  [insns=0x5d65c units=229 gap=258 bad=0]
+0000: const/4 v0, #0
+0001: if-nez v6, ->0005
+0003: goto/16 ->00e4
+0005: sget v1, android/os/Build$VERSION->SDK_INT:I
+0007: const/16 v2, #28
+0009: if-lt v1, v2, ->0010
+000b: invoke-interface {v6,v9}, z/K9->abwuff(Landroid/view/KeyEvent;)Z
+000e: move-result v6
+000f: return v6
+0010: instance-of v1, v8, Landroid/app/Activity;
+0012: const/4 v2, #0
+0013: const/4 v3, #1
+0014: if-eqz v1, ->0082
+0016: check-cast v8, Landroid/app/Activity;
+0018: invoke-virtual {v8}, android/app/Activity->onUserInteraction()V
+001b: invoke-virtual {v8}, android/app/Activity->getWindow()Landroid/view/Window;
+001e: move-result-object v6
+001f: const/16 v7, #8
+0021: invoke-virtual {v6,v7}, android/view/Window->hasFeature(I)Z
+0024: move-result v7
+0025: if-eqz v7, ->0065
+0027: invoke-virtual {v8}, android/app/Activity->getActionBar()Landroid/app/ActionBar;
+002a: move-result-object v7
+002b: invoke-virtual {v9}, android/view/KeyEvent->getKeyCode()I
+002e: move-result v1
+002f: const/16 v4, #82
+0031: if-ne v1, v4, ->0065
+0033: if-eqz v7, ->0065
+0035: sget-boolean v1, z/gx->fubqnfu:Z
+0037: if-nez v1, ->004d
+0039: invoke-virtual {v7}, java/lang/Object->getClass()Ljava/lang/Class;
+003c: move-result-object v1
+003d: const-string v4, 'onMenuKeyEvent'
+003f: const-class v5, Landroid/view/KeyEvent;
+0041: filled-new-array {v5}, [Ljava/lang/Class;
+0044: move-result-object v5
+0045: invoke-virtual {v1,v4,v5}, java/lang/Class->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+0048: move-result-object v1
+0049: sput-object v1, z/gx->futhmnkn:Ljava/lang/reflect/Method;
+004b: sput-boolean v3, z/gx->fubqnfu:Z
+004d: sget-object v1, z/gx->futhmnkn:Ljava/lang/reflect/Method;
+004f: if-eqz v1, ->0062
+0051: filled-new-array {v9}, [Ljava/lang/Object;
+0054: move-result-object v4
+0055: invoke-virtual {v1,v7,v4}, java/lang/reflect/Method->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+0058: move-result-object v7
+0059: if-nez v7, ->005c
+005b: goto ->0062
+005c: check-cast v7, Ljava/lang/Boolean;
+005e: invoke-virtual {v7}, java/lang/Boolean->booleanValue()Z
+0061: move-result v0
+0062: if-eqz v0, ->0065
+0064: goto ->0081
+0065: invoke-virtual {v6,v9}, android/view/Window->superDispatchKeyEvent(Landroid/view/KeyEvent;)Z
+0068: move-result v7
+0069: if-eqz v7, ->006c
+006b: goto ->0081
+006c: invoke-virtual {v6}, android/view/Window->getDecorView()Landroid/view/View;
+006f: move-result-object v6
+0070: invoke-static {v6,v9}, z/hu->abwuff(Landroid/view/View;Landroid/view/KeyEvent;)Z
+0073: move-result v7
+0074: if-eqz v7, ->0077
+0076: goto ->0081
+0077: if-eqz v6, ->007d
+0079: invoke-virtual {v6}, android/view/View->getKeyDispatcherState()Landroid/view/KeyEvent$DispatcherState;
+007c: move-result-object v2
+007d: invoke-virtual {v9,v8,v2,v8}, android/view/KeyEvent->dispatch(Landroid/view/KeyEvent$Callback;Landroid/view/KeyEvent$DispatcherState;Ljava/lang/Object;)Z
+0080: move-result v3
+0081: return v3
+0082: instance-of v1, v8, Landroid/app/Dialog;
+0084: if-eqz v1, ->00d5
+0086: check-cast v8, Landroid/app/Dialog;
+0088: sget-boolean v6, z/gx->fxjvw:Z
+008a: if-nez v6, ->009b
+008c: const-class v6, Landroid/app/Dialog;
+008e: const-string v7, 'mOnKeyListener'
+0090: invoke-virtual {v6,v7}, java/lang/Class->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+0093: move-result-object v6
+0094: sput-object v6, z/gx->fxwdeqg:Ljava/lang/reflect/Field;
+0096: invoke-virtual {v6,v3}, java/lang/reflect/AccessibleObject->setAccessible(Z)V
+0099: sput-boolean v3, z/gx->fxjvw:Z
+009b: sget-object v6, z/gx->fxwdeqg:Ljava/lang/reflect/Field;
+009d: if-eqz v6, ->00a6
+009f: invoke-virtual {v6,v8}, java/lang/reflect/Field->get(Ljava/lang/Object;)Ljava/lang/Object;
+00a2: move-result-object v6
+00a3: check-cast v6, Landroid/content/DialogInterface$OnKeyListener;
+00a5: goto ->00a7
+00a6: move-object v6, v2
+00a7: if-eqz v6, ->00b4
+00a9: invoke-virtual {v9}, android/view/KeyEvent->getKeyCode()I
+00ac: move-result v7
+00ad: invoke-interface {v6,v8,v7,v9}, android/content/DialogInterface$OnKeyListener->onKey(Landroid/content/DialogInterface;ILandroid/view/KeyEvent;)Z
+00b0: move-result v6
+00b1: if-eqz v6, ->00b4
+00b3: goto ->00d4
+00b4: invoke-virtual {v8}, android/app/Dialog->getWindow()Landroid/view/Window;
+00b7: move-result-object v6
+00b8: invoke-virtual {v6,v9}, android/view/Window->superDispatchKeyEvent(Landroid/view/KeyEvent;)Z
+00bb: move-result v7
+00bc: if-eqz v7, ->00bf
+00be: goto ->00d4
+00bf: invoke-virtual {v6}, android/view/Window->getDecorView()Landroid/view/View;
+00c2: move-result-object v6
+00c3: invoke-static {v6,v9}, z/hu->abwuff(Landroid/view/View;Landroid/view/KeyEvent;)Z
+00c6: move-result v7
+00c7: if-eqz v7, ->00ca
+00c9: goto ->00d4
+00ca: if-eqz v6, ->00d0
+00cc: invoke-virtual {v6}, android/view/View->getKeyDispatcherState()Landroid/view/KeyEvent$DispatcherState;
+00cf: move-result-object v2
+00d0: invoke-virtual {v9,v8,v2,v8}, android/view/KeyEvent->dispatch(Landroid/view/KeyEvent$Callback;Landroid/view/KeyEvent$DispatcherState;Ljava/lang/Object;)Z
+00d3: move-result v3
+00d4: return v3
+00d5: if-eqz v7, ->00dd
+00d7: invoke-static {v7,v9}, z/hu->abwuff(Landroid/view/View;Landroid/view/KeyEvent;)Z
+00da: move-result v7
+00db: if-nez v7, ->00e3
+00dd: invoke-interface {v6,v9}, z/K9->abwuff(Landroid/view/KeyEvent;)Z
+00e0: move-result v6
+00e1: if-eqz v6, ->00e4
+00e3: return v3
+00e4: return v0
+
+### z/gx->bolzggiu(Ljava/lang/String;)Ljava/lang/String;  [insns=0x5d860 units=31 gap=31 bad=0]
+0000: sget v0, android/os/Build$VERSION->SDK_INT:I
+0002: const/16 v1, #26
+0004: const-string v2, 'TRuntime.'
+0006: if-ge v0, v1, ->001a
+0008: invoke-virtual {v2,v3}, java/lang/String->concat(Ljava/lang/String;)Ljava/lang/String;
+000b: move-result-object v3
+000c: invoke-virtual {v3}, java/lang/String->length()I
+000f: move-result v0
+0010: const/16 v1, #23
+0012: if-le v0, v1, ->0019
+0014: const/4 v0, #0
+0015: invoke-virtual {v3,v0,v1}, java/lang/String->substring(II)Ljava/lang/String;
+0018: move-result-object v3
+0019: return-object v3
+001a: invoke-virtual {v2,v3}, java/lang/String->concat(Ljava/lang/String;)Ljava/lang/String;
+001d: move-result-object v3
+001e: return-object v3
+
+### z/gx->cio(Landroid/os/Parcel;I[I)V  [insns=0x5d89e units=14 gap=14 bad=0]
+0000: if-nez v2, ->0003
+0002: return-void 
+0003: invoke-static {v0,v1}, z/gx->ddtotlpjz(Landroid/os/Parcel;I)I
+0006: move-result v1
+0007: invoke-virtual {v0,v2}, android/os/Parcel->writeIntArray([I)V
+000a: invoke-static {v0,v1}, z/gx->dgfqxwcseg(Landroid/os/Parcel;I)V
+000d: return-void 
+
+### z/gx->bd(Ljava/lang/String;)Lz/yw;  [insns=0x5d8ba units=211 gap=211 bad=0]
+0000: sget-object v0, z/vw->aatfw:Ljava/util/Hashtable;
+0002: invoke-static {v3}, org/bouncycastle/util/Strings->toLowerCase(Ljava/lang/String;)Ljava/lang/String;
+0005: move-result-object v1
+0006: invoke-virtual {v0,v1}, java/util/Hashtable->get(Ljava/lang/Object;)Ljava/lang/Object;
+0009: move-result-object v0
+000a: check-cast v0, Lz/ayfrdqeyh;
+000c: const/4 v1, #0
+000d: if-nez v0, ->0011
+000f: move-object v0, v1
+0010: goto ->0020
+0011: sget-object v2, z/vw->abwuff:Ljava/util/Hashtable;
+0013: invoke-virtual {v2,v0}, java/util/Hashtable->get(Ljava/lang/Object;)Ljava/lang/Object;
+0016: move-result-object v0
+0017: check-cast v0, Lz/zw;
+0019: if-nez v0, ->001c
+001b: goto ->000f
+001c: invoke-virtual {v0}, z/zw->getParameters()Lz/yw;
+001f: move-result-object v0
+0020: if-nez v0, ->0041
+0022: sget-object v0, z/in->aatfw:Ljava/util/Hashtable;
+0024: invoke-static {v3}, org/bouncycastle/util/Strings->toLowerCase(Ljava/lang/String;)Ljava/lang/String;
+0027: move-result-object v2
+0028: invoke-virtual {v0,v2}, java/util/Hashtable->get(Ljava/lang/Object;)Ljava/lang/Object;
+002b: move-result-object v0
+002c: check-cast v0, Lz/ayfrdqeyh;
+002e: if-nez v0, ->0031
+0030: goto ->003b
+0031: sget-object v2, z/in->abwuff:Ljava/util/Hashtable;
+0033: invoke-virtual {v2,v0}, java/util/Hashtable->get(Ljava/lang/Object;)Ljava/lang/Object;
+0036: move-result-object v0
+0037: check-cast v0, Lz/zw;
+0039: if-nez v0, ->003d
+003b: move-object v0, v1
+003c: goto ->0041
+003d: invoke-virtual {v0}, z/zw->getParameters()Lz/yw;
+0040: move-result-object v0
+0041: if-nez v0, ->0061
+0043: sget-object v0, z/Pf->aatfw:Ljava/util/Hashtable;
+0045: invoke-static {v3}, org/bouncycastle/util/Strings->toUpperCase(Ljava/lang/String;)Ljava/lang/String;
+0048: move-result-object v2
+0049: invoke-virtual {v0,v2}, java/util/Hashtable->get(Ljava/lang/Object;)Ljava/lang/Object;
+004c: move-result-object v0
+004d: check-cast v0, Lz/ayfrdqeyh;
+004f: if-eqz v0, ->005b
+0051: sget-object v2, z/in->abwuff:Ljava/util/Hashtable;
+0053: invoke-virtual {v2,v0}, java/util/Hashtable->get(Ljava/lang/Object;)Ljava/lang/Object;
+0056: move-result-object v0
+0057: check-cast v0, Lz/zw;
+0059: if-nez v0, ->005d
+005b: move-object v0, v1
+005c: goto ->0061
+005d: invoke-virtual {v0}, z/zw->getParameters()Lz/yw;
+0060: move-result-object v0
+0061: if-nez v0, ->0082
+0063: sget-object v0, z/Ar->aatfw:Ljava/util/Hashtable;
+0065: invoke-static {v3}, org/bouncycastle/util/Strings->toLowerCase(Ljava/lang/String;)Ljava/lang/String;
+0068: move-result-object v2
+0069: invoke-virtual {v0,v2}, java/util/Hashtable->get(Ljava/lang/Object;)Ljava/lang/Object;
+006c: move-result-object v0
+006d: check-cast v0, Lz/ayfrdqeyh;
+006f: if-nez v0, ->0072
+0071: goto ->007c
+0072: sget-object v2, z/Ar->abwuff:Ljava/util/Hashtable;
+0074: invoke-virtual {v2,v0}, java/util/Hashtable->get(Ljava/lang/Object;)Ljava/lang/Object;
+0077: move-result-object v0
+0078: check-cast v0, Lz/zw;
+007a: if-nez v0, ->007e
+007c: move-object v0, v1
+007d: goto ->0082
+007e: invoke-virtual {v0}, z/zw->getParameters()Lz/yw;
+0081: move-result-object v0
+0082: if-nez v0, ->00a3
+0084: sget-object v0, z/afx->aatfw:Ljava/util/Hashtable;
+0086: invoke-static {v3}, org/bouncycastle/util/Strings->toLowerCase(Ljava/lang/String;)Ljava/lang/String;
+0089: move-result-object v2
+008a: invoke-virtual {v0,v2}, java/util/Hashtable->get(Ljava/lang/Object;)Ljava/lang/Object;
+008d: move-result-object v0
+008e: check-cast v0, Lz/ayfrdqeyh;
+0090: if-nez v0, ->0093
+0092: goto ->009d
+0093: sget-object v2, z/afx->abwuff:Ljava/util/Hashtable;
+0095: invoke-virtual {v2,v0}, java/util/Hashtable->get(Ljava/lang/Object;)Ljava/lang/Object;
+0098: move-result-object v0
+0099: check-cast v0, Lz/zw;
+009b: if-nez v0, ->009f
+009d: move-object v0, v1
+009e: goto ->00a3
+009f: invoke-virtual {v0}, z/zw->getParameters()Lz/yw;
+00a2: move-result-object v0
+00a3: if-nez v0, ->00b1
+00a5: invoke-static {v3}, z/a2->afsjusblk(Ljava/lang/String;)Lz/ayfrdqeyh;
+00a8: move-result-object v0
+00a9: if-nez v0, ->00ad
+00ab: move-object v0, v1
+00ac: goto ->00b1
+00ad: invoke-static {v0}, z/a2->adwzbugqk(Lz/ayfrdqeyh;)Lz/yw;
+00b0: move-result-object v0
+00b1: if-nez v0, ->00d2
+00b3: sget-object v0, z/K5->aatfw:Ljava/util/Hashtable;
+00b5: invoke-static {v3}, org/bouncycastle/util/Strings->toLowerCase(Ljava/lang/String;)Ljava/lang/String;
+00b8: move-result-object v3
+00b9: invoke-virtual {v0,v3}, java/util/Hashtable->get(Ljava/lang/Object;)Ljava/lang/Object;
+00bc: move-result-object v3
+00bd: check-cast v3, Lz/ayfrdqeyh;
+00bf: if-nez v3, ->00c2
+00c1: return-object v1
+00c2: sget-object v0, z/K5->abwuff:Ljava/util/Hashtable;
+00c4: invoke-virtual {v0,v3}, java/util/Hashtable->get(Ljava/lang/Object;)Ljava/lang/Object;
+00c7: move-result-object v3
+00c8: check-cast v3, Lz/zw;
+00ca: if-nez v3, ->00cd
+00cc: return-object v1
+00cd: invoke-virtual {v3}, z/zw->getParameters()Lz/yw;
+00d0: move-result-object v3
+00d1: return-object v3
+00d2: return-object v0
+
+### z/gx->bqyxran()Z  [insns=0x5da60 units=89 gap=105 bad=0]
+0000: sget-object v0, z/gx->gbvwwj:Ljava/lang/reflect/Method;
+0002: if-nez v0, ->0009
+0004: invoke-static {}, z/cfqzbizuf->aqgh()Z
+0007: move-result v0
+0008: return v0
+0009: const-class v0, Landroid/os/Trace;
+000b: sget-object v1, z/gx->gbvwwj:Ljava/lang/reflect/Method;
+000d: const/4 v2, #0
+000e: if-nez v1, ->002a
+0010: const-string v1, 'TRACE_TAG_APP'
+0012: invoke-virtual {v0,v1}, java/lang/Class->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+0015: move-result-object v1
+0016: invoke-virtual {v1,v2}, java/lang/reflect/Field->getLong(Ljava/lang/Object;)J
+0019: move-result-wide v3
+001a: sput-wide v3, z/gx->gb:J
+001c: const-string v1, 'isTagEnabled'
+001e: sget-object v3, java/lang/Long->TYPE:Ljava/lang/Class;
+0020: filled-new-array {v3}, [Ljava/lang/Class;
+0023: move-result-object v3
+0024: invoke-virtual {v0,v1,v3}, java/lang/Class->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+0027: move-result-object v0
+0028: sput-object v0, z/gx->gbvwwj:Ljava/lang/reflect/Method;
+002a: sget-object v0, z/gx->gbvwwj:Ljava/lang/reflect/Method;
+002c: sget-wide v3, z/gx->gb:J
+002e: invoke-static {v3,v4}, java/lang/Long->valueOf(J)Ljava/lang/Long;
+0031: move-result-object v1
+0032: filled-new-array {v1}, [Ljava/lang/Object;
+0035: move-result-object v1
+0036: invoke-virtual {v0,v2,v1}, java/lang/reflect/Method->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+0039: move-result-object v0
+003a: check-cast v0, Ljava/lang/Boolean;
+003c: invoke-virtual {v0}, java/lang/Boolean->booleanValue()Z
+003f: move-result v0
+0040: goto ->0058
+0041: move-exception v0
+0042: instance-of v1, v0, Ljava/lang/reflect/InvocationTargetException;
+0044: if-eqz v1, ->0057
+0046: invoke-virtual {v0}, java/lang/Throwable->getCause()Ljava/lang/Throwable;
+0049: move-result-object v0
+004a: instance-of v1, v0, Ljava/lang/RuntimeException;
+004c: if-eqz v1, ->0051
+004e: check-cast v0, Ljava/lang/RuntimeException;
+0050: throw v0
+0051: new-instance v1, Ljava/lang/RuntimeException;
+0053: invoke-direct {v1,v0}, java/lang/RuntimeException-><init>(Ljava/lang/Throwable;)V
+0056: throw v1
+0057: const/4 v0, #0
+0058: return v0
+
+### z/gx->ay(Lorg/bouncycastle/crypto/params/AsymmetricKeyParameter;Lz/bidzel;)Lz/oj;  [insns=0x5db32 units=3393 gap=3444 bad=0]
+0000: move-object/from16 v0, v46
+0002: move-object/from16 v1, v47
+0004: instance-of v2, v0, Lz/Uj;
+0006: const/4 v3, #0
+0007: if-eqz v2, ->0022
+0009: check-cast v0, Lz/Uj;
+000b: iget v2, v0, z/Uj->ffxhxfettt:I
+000d: invoke-static {v2}, z/ut->adwzbugqk(I)Lz/gfwbnhvti;
+0010: move-result-object v2
+0011: new-instance v4, Lz/oj;
+0013: new-instance v5, Lz/xvi;
+0015: iget-object v0, v0, z/Uj->fgxivodr:[B
+0017: invoke-static {v0}, org/bouncycastle/util/Arrays->clone([B)[B
+001a: move-result-object v0
+001b: invoke-direct {v5,v0}, z/ayvgesiiaw-><init>([B)V
+001e: invoke-direct {v4,v2,v5,v1,v3}, z/oj-><init>(Lz/gfwbnhvti;Lz/avhryddcoh;Lz/bidzel;[B)V
+0021: return-object v4
+0022: instance-of v2, v0, Lz/Ln;
+0024: if-eqz v2, ->004b
+0026: check-cast v0, Lz/Ln;
+0028: new-instance v1, Lz/gfwbnhvti;
+002a: sget-object v2, z/Sh->abwuff:Lz/ayfrdqeyh;
+002c: new-instance v4, Lz/En;
+002e: iget-object v5, v0, z/Dc->ffxhxfettt:Ljava/lang/String;
+0030: invoke-static {v5}, z/ut->afsjusblk(Ljava/lang/String;)Lz/gfwbnhvti;
+0033: move-result-object v5
+0034: invoke-direct {v4,v5}, z/En-><init>(Lz/gfwbnhvti;)V
+0037: invoke-direct {v1,v2,v4}, z/gfwbnhvti-><init>(Lz/ayfrdqeyh;Lz/ajquo;)V
+003a: new-instance v2, Lz/oj;
+003c: new-instance v4, Lz/xvi;
+003e: iget-object v0, v0, z/Ln->fgxivodr:[B
+0040: invoke-static {v0}, org/bouncycastle/util/Arrays->clone([B)[B
+0043: move-result-object v0
+0044: invoke-direct {v4,v0}, z/ayvgesiiaw-><init>([B)V
+0047: invoke-direct {v2,v1,v4,v3,v3}, z/oj-><init>(Lz/gfwbnhvti;Lz/avhryddcoh;Lz/bidzel;[B)V
+004a: return-object v2
+004b: instance-of v2, v0, Lz/Nf;
+004d: const/4 v4, #2
+004e: const/4 v5, #0
+004f: if-eqz v2, ->007c
+0051: check-cast v0, Lz/Nf;
+0053: new-instance v1, Lz/gfwbnhvti;
+0055: sget-object v2, z/Sh->acgpossk:Lz/ayfrdqeyh;
+0057: invoke-direct {v1,v2}, z/gfwbnhvti-><init>(Lz/ayfrdqeyh;)V
+005a: iget-object v0, v0, z/Nf->ffxhxfettt:[S
+005c: invoke-static {v0}, org/bouncycastle/util/Arrays->clone([S)[S
+005f: move-result-object v0
+0060: array-length v2, v0
+0061: mul-int/2addr v2, v4
+0062: new-array v2, v2, [B
+0064: array-length v4, v0
+0065: if-eq v5, v4, ->0071
+0067: aget-short v4, v0, v5
+0069: mul-int/lit8 v6, v5, #2
+006b: invoke-static {v4,v2,v6}, org/bouncycastle/util/Pack->shortToLittleEndian(S[BI)V
+006e: add-int/lit8 v5, v5, #1
+0070: goto ->0064
+0071: new-instance v0, Lz/oj;
+0073: new-instance v4, Lz/xvi;
+0075: invoke-direct {v4,v2}, z/ayvgesiiaw-><init>([B)V
+0078: invoke-direct {v0,v1,v4,v3,v3}, z/oj-><init>(Lz/gfwbnhvti;Lz/avhryddcoh;Lz/bidzel;[B)V
+007b: return-object v0
+007c: instance-of v2, v0, Lz/da;
+007e: const/4 v6, #1
+007f: if-eqz v2, ->00eb
+0081: check-cast v0, Lz/da;
+0083: new-instance v2, Ljava/io/ByteArrayOutputStream;
+0085: invoke-direct {v2}, java/io/ByteArrayOutputStream-><init>()V
+0088: int-to-byte v3, v5
+0089: invoke-virtual {v2,v3}, java/io/ByteArrayOutputStream->write(I)V
+008c: int-to-byte v4, v5
+008d: invoke-virtual {v2,v4}, java/io/ByteArrayOutputStream->write(I)V
+0090: int-to-byte v5, v5
+0091: invoke-virtual {v2,v5}, java/io/ByteArrayOutputStream->write(I)V
+0094: int-to-byte v6, v6
+0095: invoke-virtual {v2,v6}, java/io/ByteArrayOutputStream->write(I)V
+0098: invoke-virtual {v0}, z/da->getEncoded()[B
+009b: move-result-object v7
+009c: invoke-virtual {v2,v7}, java/io/OutputStream->write([B)V
+009f: invoke-virtual {v2}, java/io/ByteArrayOutputStream->toByteArray()[B
+00a2: move-result-object v2
+00a3: new-instance v7, Ljava/io/ByteArrayOutputStream;
+00a5: invoke-direct {v7}, java/io/ByteArrayOutputStream-><init>()V
+00a8: invoke-virtual {v7,v3}, java/io/ByteArrayOutputStream->write(I)V
+00ab: invoke-virtual {v7,v4}, java/io/ByteArrayOutputStream->write(I)V
+00ae: invoke-virtual {v7,v5}, java/io/ByteArrayOutputStream->write(I)V
+00b1: invoke-virtual {v7,v6}, java/io/ByteArrayOutputStream->write(I)V
+00b4: invoke-virtual {v0}, z/da->afsjusblk()Lz/ea;
+00b7: move-result-object v0
+00b8: invoke-virtual {v0}, z/ea->abwuff()[B
+00bb: move-result-object v0
+00bc: invoke-virtual {v7,v0}, java/io/OutputStream->write([B)V
+00bf: invoke-virtual {v7}, java/io/ByteArrayOutputStream->toByteArray()[B
+00c2: move-result-object v0
+00c3: new-instance v3, Lz/gfwbnhvti;
+00c5: sget-object v4, z/Rh->cgr:Lz/ayfrdqeyh;
+00c7: invoke-direct {v3,v4}, z/gfwbnhvti-><init>(Lz/ayfrdqeyh;)V
+00ca: new-instance v4, Lz/oj;
+00cc: new-instance v5, Lz/xvi;
+00ce: invoke-direct {v5,v2}, z/ayvgesiiaw-><init>([B)V
+00d1: invoke-direct {v4,v3,v5,v1,v0}, z/oj-><init>(Lz/gfwbnhvti;Lz/avhryddcoh;Lz/bidzel;[B)V
+00d4: return-object v4
+00d5: move-exception v0
+00d6: new-instance v1, Ljava/lang/RuntimeException;
+00d8: invoke-virtual {v0}, java/lang/Throwable->getMessage()Ljava/lang/String;
+00db: move-result-object v2
+00dc: invoke-direct {v1,v2,v0}, java/lang/RuntimeException-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+00df: throw v1
+00e0: move-exception v0
+00e1: new-instance v1, Ljava/lang/RuntimeException;
+00e3: invoke-virtual {v0}, java/lang/Throwable->getMessage()Ljava/lang/String;
+00e6: move-result-object v2
+00e7: invoke-direct {v1,v2,v0}, java/lang/RuntimeException-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+00ea: throw v1
+00eb: instance-of v2, v0, Lz/R6;
+00ed: if-eqz v2, ->0184
+00ef: move-object v2, v0
+00f0: check-cast v2, Lz/R6;
+00f2: new-instance v0, Ljava/io/ByteArrayOutputStream;
+00f4: invoke-direct {v0}, java/io/ByteArrayOutputStream-><init>()V
+00f7: iget v3, v2, z/R6->ffxhxfettt:I
+00f9: ushr-int/lit8 v4, v3, #24
+00fb: int-to-byte v4, v4
+00fc: invoke-virtual {v0,v4}, java/io/ByteArrayOutputStream->write(I)V
+00ff: ushr-int/lit8 v4, v3, #16
+0101: int-to-byte v4, v4
+0102: invoke-virtual {v0,v4}, java/io/ByteArrayOutputStream->write(I)V
+0105: ushr-int/lit8 v4, v3, #8
+0107: int-to-byte v4, v4
+0108: invoke-virtual {v0,v4}, java/io/ByteArrayOutputStream->write(I)V
+010b: int-to-byte v3, v3
+010c: invoke-virtual {v0,v3}, java/io/ByteArrayOutputStream->write(I)V
+010f: invoke-virtual {v2}, z/R6->getEncoded()[B
+0112: move-result-object v3
+0113: invoke-virtual {v0,v3}, java/io/OutputStream->write([B)V
+0116: invoke-virtual {v0}, java/io/ByteArrayOutputStream->toByteArray()[B
+0119: move-result-object v0
+011a: new-instance v3, Ljava/io/ByteArrayOutputStream;
+011c: invoke-direct {v3}, java/io/ByteArrayOutputStream-><init>()V
+011f: iget v4, v2, z/R6->ffxhxfettt:I
+0121: ushr-int/lit8 v6, v4, #24
+0123: int-to-byte v6, v6
+0124: invoke-virtual {v3,v6}, java/io/ByteArrayOutputStream->write(I)V
+0127: ushr-int/lit8 v6, v4, #16
+0129: int-to-byte v6, v6
+012a: invoke-virtual {v3,v6}, java/io/ByteArrayOutputStream->write(I)V
+012d: ushr-int/lit8 v6, v4, #8
+012f: int-to-byte v6, v6
+0130: invoke-virtual {v3,v6}, java/io/ByteArrayOutputStream->write(I)V
+0133: int-to-byte v4, v4
+0134: invoke-virtual {v3,v4}, java/io/ByteArrayOutputStream->write(I)V
+0137: monitor-enter v2
+0138: new-instance v4, Lz/S6;
+013a: iget v6, v2, z/R6->ffxhxfettt:I
+013c: iget-object v7, v2, z/R6->fpekqu:Ljava/util/List;
+013e: invoke-interface {v7,v5}, java/util/List->get(I)Ljava/lang/Object;
+0141: move-result-object v5
+0142: check-cast v5, Lz/da;
+0144: invoke-virtual {v5}, z/da->afsjusblk()Lz/ea;
+0147: move-result-object v5
+0148: invoke-direct {v4,v6,v5}, z/S6-><init>(ILz/ea;)V
+014b: monitor-exit v2
+014c: iget-object v2, v4, z/S6->fgxivodr:Lz/ea;
+014e: invoke-virtual {v2}, z/ea->abwuff()[B
+0151: move-result-object v2
+0152: invoke-virtual {v3,v2}, java/io/OutputStream->write([B)V
+0155: invoke-virtual {v3}, java/io/ByteArrayOutputStream->toByteArray()[B
+0158: move-result-object v2
+0159: new-instance v3, Lz/gfwbnhvti;
+015b: sget-object v4, z/Rh->cgr:Lz/ayfrdqeyh;
+015d: invoke-direct {v3,v4}, z/gfwbnhvti-><init>(Lz/ayfrdqeyh;)V
+0160: new-instance v4, Lz/oj;
+0162: new-instance v5, Lz/xvi;
+0164: invoke-direct {v5,v0}, z/ayvgesiiaw-><init>([B)V
+0167: invoke-direct {v4,v3,v5,v1,v2}, z/oj-><init>(Lz/gfwbnhvti;Lz/avhryddcoh;Lz/bidzel;[B)V
+016a: return-object v4
+016b: move-exception v0
+016c: new-instance v1, Ljava/lang/RuntimeException;
+016e: invoke-virtual {v0}, java/lang/Throwable->getMessage()Ljava/lang/String;
+0171: move-result-object v2
+0172: invoke-direct {v1,v2,v0}, java/lang/RuntimeException-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+0175: throw v1
+0176: move-exception v0
+0177: monitor-exit v2
+0178: throw v0
+0179: move-exception v0
+017a: new-instance v1, Ljava/lang/RuntimeException;
+017c: invoke-virtual {v0}, java/lang/Throwable->getMessage()Ljava/lang/String;
+017f: move-result-object v2
+0180: invoke-direct {v1,v2,v0}, java/lang/RuntimeException-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+0183: throw v1
+0184: instance-of v2, v0, Lz/Jn;
+0186: if-eqz v2, ->01b4
+0188: check-cast v0, Lz/Jn;
+018a: new-instance v2, Lz/gfwbnhvti;
+018c: iget-object v3, v0, z/oowr->ffxhxfettt:Ljava/lang/Object;
+018e: check-cast v3, Lz/In;
+0190: sget-object v4, z/ut->ap:Ljava/util/HashMap;
+0192: invoke-virtual {v4,v3}, java/util/HashMap->get(Ljava/lang/Object;)Ljava/lang/Object;
+0195: move-result-object v3
+0196: check-cast v3, Lz/ayfrdqeyh;
+0198: invoke-direct {v2,v3}, z/gfwbnhvti-><init>(Lz/ayfrdqeyh;)V
+019b: new-instance v3, Lz/oj;
+019d: new-instance v4, Lz/xvi;
+019f: invoke-virtual {v0}, z/Jn->getEncoded()[B
+01a2: move-result-object v5
+01a3: invoke-direct {v4,v5}, z/ayvgesiiaw-><init>([B)V
+01a6: iget-object v0, v0, z/Jn->fpekqu:Lz/Mh;
+01a8: iget-object v5, v0, z/Mh->aatfw:[B
+01aa: iget-object v0, v0, z/Mh->abwuff:[B
+01ac: invoke-static {v5,v0}, org/bouncycastle/util/Arrays->concatenate([B[B)[B
+01af: move-result-object v0
+01b0: invoke-direct {v3,v2,v4,v1,v0}, z/oj-><init>(Lz/gfwbnhvti;Lz/avhryddcoh;Lz/bidzel;[B)V
+01b3: return-object v3
+01b4: instance-of v2, v0, Lz/wn;
+01b6: if-eqz v2, ->01df
+01b8: check-cast v0, Lz/wn;
+01ba: new-instance v2, Lz/gfwbnhvti;
+01bc: iget-object v3, v0, z/oowr->ffxhxfettt:Ljava/lang/Object;
+01be: check-cast v3, Lz/un;
+01c0: sget-object v4, z/ut->btzcnjle:Ljava/util/HashMap;
+01c2: invoke-virtual {v4,v3}, java/util/HashMap->get(Ljava/lang/Object;)Ljava/lang/Object;
+01c5: move-result-object v3
+01c6: check-cast v3, Lz/ayfrdqeyh;
+01c8: invoke-direct {v2,v3}, z/gfwbnhvti-><init>(Lz/ayfrdqeyh;)V
+01cb: new-instance v3, Lz/oj;
+01cd: invoke-virtual {v0}, z/wn->getEncoded()[B
+01d0: move-result-object v4
+01d1: iget-object v0, v0, z/wn->fpekqu:Lz/Mh;
+01d3: iget-object v5, v0, z/Mh->aatfw:[B
+01d5: iget-object v0, v0, z/Mh->abwuff:[B
+01d7: invoke-static {v5,v0}, org/bouncycastle/util/Arrays->concatenate([B[B)[B
+01da: move-result-object v0
+01db: invoke-direct {v3,v2,v4,v1,v0}, z/oj-><init>(Lz/gfwbnhvti;[BLz/bidzel;[B)V
+01de: return-object v3
+01df: instance-of v2, v0, Lz/wi;
+01e1: if-eqz v2, ->0207
+01e3: check-cast v0, Lz/wi;
+01e5: iget-object v2, v0, z/wi->fgxivodr:[B
+01e7: invoke-static {v2}, org/bouncycastle/util/Arrays->clone([B)[B
+01ea: move-result-object v2
+01eb: new-instance v4, Lz/gfwbnhvti;
+01ed: iget-object v0, v0, z/oowr->ffxhxfettt:Ljava/lang/Object;
+01ef: check-cast v0, Lz/vi;
+01f1: sget-object v5, z/ut->ahf:Ljava/util/HashMap;
+01f3: invoke-virtual {v5,v0}, java/util/HashMap->get(Ljava/lang/Object;)Ljava/lang/Object;
+01f6: move-result-object v0
+01f7: check-cast v0, Lz/ayfrdqeyh;
+01f9: invoke-direct {v4,v0}, z/gfwbnhvti-><init>(Lz/ayfrdqeyh;)V
+01fc: new-instance v0, Lz/oj;
+01fe: new-instance v5, Lz/xvi;
+0200: invoke-direct {v5,v2}, z/ayvgesiiaw-><init>([B)V
+0203: invoke-direct {v0,v4,v5,v1,v3}, z/oj-><init>(Lz/gfwbnhvti;Lz/avhryddcoh;Lz/bidzel;[B)V
+0206: return-object v0
+0207: instance-of v2, v0, Lz/rpunn;
+0209: if-eqz v2, ->0869
+020b: check-cast v0, Lz/rpunn;
+020d: new-instance v2, Lz/gfwbnhvti;
+020f: iget-object v11, v0, z/oowr->ffxhxfettt:Ljava/lang/Object;
+0211: check-cast v11, Lz/rlhzwcjj;
+0213: sget-object v12, z/ut->aklt:Ljava/util/HashMap;
+0215: invoke-virtual {v12,v11}, java/util/HashMap->get(Ljava/lang/Object;)Ljava/lang/Object;
+0218: move-result-object v11
+0219: check-cast v11, Lz/ayfrdqeyh;
+021b: invoke-direct {v2,v11}, z/gfwbnhvti-><init>(Lz/ayfrdqeyh;)V
+021e: new-instance v11, Lz/rqmuc;
+0220: iget-object v12, v0, z/oowr->ffxhxfettt:Ljava/lang/Object;
+0222: check-cast v12, Lz/rlhzwcjj;
+0224: iget-object v12, v12, z/rlhzwcjj->fpekqu:Lz/rkwykxb;
+0226: invoke-virtual {v12}, z/rkwykxb->aatfw()I
+0229: move-result v13
+022a: new-array v13, v13, [B
+022c: iget-object v14, v0, z/rpunn->fgxivodr:[B
+022e: invoke-virtual {v12}, z/rkwykxb->aatfw()I
+0231: move-result v15
+0232: new-array v15, v15, [B
+0234: const-wide/16 v16, #1
+0236: iget v7, v12, z/rkwykxb->acgpossk:I
+0238: shl-int v8, v6, v7
+023a: const/16 v18, #4
+023c: new-array v9, v8, [S
+023e: new-array v3, v8, [I
+0240: move/from16 v19, v6
+0242: iget v6, v12, z/rkwykxb->aatfw:I
+0244: const/16 v20, #8
+0246: div-int/lit8 v10, v6, #8
+0248: mul-int/lit8 v21, v8, #4
+024a: add-int v4, v21, v10
+024c: new-array v5, v4, [B
+024e: add-int/lit8 v24, v4, #-32
+0250: move-object/from16 v46, v3
+0252: iget v3, v12, z/rkwykxb->adwzbugqk:I
+0254: sub-int v24, v24, v3
+0256: sub-int v24, v24, v21
+0258: new-instance v3, Lorg/bouncycastle/crypto/digests/SHAKEDigest;
+025a: move-object/from16 v21, v9
+025c: const/16 v9, #256
+025e: invoke-direct {v3,v9}, org/bouncycastle/crypto/digests/SHAKEDigest-><init>(I)V
+0261: const/16 v9, #64
+0263: invoke-interface {v3,v9}, org/bouncycastle/crypto/Digest->update(B)V
+0266: const/16 v9, #32
+0268: const/4 v1, #0
+0269: invoke-interface {v3,v14,v1,v9}, org/bouncycastle/crypto/Digest->update([BII)V
+026c: invoke-interface {v3,v5,v1,v4}, org/bouncycastle/crypto/Xof->doFinal([BII)I
+026f: const/4 v1, #0
+0270: if-ge v1, v8, ->027f
+0272: mul-int/lit8 v3, v1, #4
+0274: add-int v3, v3, v24
+0276: invoke-static {v5,v3}, org/bouncycastle/util/Pack->littleEndianToInt([BI)I
+0279: move-result v3
+027a: aput v3, v46, v1
+027c: add-int/lit8 v1, v1, #1
+027e: goto ->0270
+027f: iget-boolean v1, v12, z/rkwykxb->ahdpsbxig:Z
+0281: iget v3, v12, z/rkwykxb->afx:I
+0283: iget-object v4, v12, z/rkwykxb->agdkcbl:Lz/Q8;
+0285: iget v5, v12, z/rkwykxb->afiwz:I
+0287: iget v9, v12, z/rkwykxb->abwuff:I
+0289: move/from16 v26, v1
+028b: add-int/lit8 v1, v9, #1
+028d: new-array v1, v1, [S
+028f: aput-short v19, v1, v9
+0291: move-object/from16 v27, v1
+0293: move-object/from16 v28, v2
+0295: const/4 v1, #0
+0296: const/16 v2, #40
+0298: if-ge v1, v9, ->02a9
+029a: mul-int/lit8 v29, v1, #2
+029c: add-int/lit8 v2, v29, #40
+029e: invoke-static {v14,v2}, org/bouncycastle/util/Pack->littleEndianToShort([BI)S
+02a1: move-result v2
+02a2: and-int/2addr v2, v3
+02a3: int-to-short v2, v2
+02a4: aput-short v2, v27, v1
+02a6: add-int/lit8 v1, v1, #1
+02a8: goto ->0296
+02a9: new-array v1, v8, [J
+02ab: const/4 v14, #0
+02ac: const/16 v29, #31
+02ae: if-ge v14, v8, ->02d2
+02b0: aget v2, v46, v14
+02b2: move-object/from16 v30, v1
+02b4: int-to-long v1, v2
+02b5: aput-wide v1, v30, v14
+02b7: shl-long v1, v1, v29
+02b9: aput-wide v1, v30, v14
+02bb: move-wide/from16 v31, v1
+02bd: int-to-long v1, v14
+02be: or-long v1, v31, v1
+02c0: aput-wide v1, v30, v14
+02c2: const-wide v31, #9223372036854775807
+02c7: and-long v1, v1, v31
+02c9: aput-wide v1, v30, v14
+02cb: add-int/lit8 v14, v14, #1
+02cd: move-object/from16 v1, v30
+02cf: const/16 v2, #40
+02d1: goto ->02ac
+02d2: move-object/from16 v30, v1
+02d4: const/4 v2, #2
+02d5: if-ge v8, v2, ->02db
+02d7: const/16 v46, #63
+02d9: goto/16 ->035f
+02db: move/from16 v2, v19
+02dd: sub-int v14, v8, v2
+02df: if-ge v2, v14, ->02e3
+02e1: add-int/2addr v2, v2
+02e2: goto ->02dd
+02e3: move v14, v2
+02e4: if-lez v14, ->02d7
+02e6: move/from16 v31, v2
+02e8: const/16 v46, #63
+02ea: const/4 v1, #0
+02eb: sub-int v2, v8, v14
+02ed: if-ge v1, v2, ->0316
+02ef: and-int v2, v1, v14
+02f1: if-nez v2, ->0311
+02f3: add-int v2, v1, v14
+02f5: aget-wide v32, v30, v2
+02f7: aget-wide v34, v30, v1
+02f9: sub-long v36, v32, v34
+02fb: move/from16 v38, v1
+02fd: move/from16 v39, v2
+02ff: ushr-long v1, v36, v46
+0301: neg-long v1, v1
+0302: xor-long v32, v34, v32
+0304: and-long v1, v1, v32
+0306: xor-long v32, v34, v1
+0308: aput-wide v32, v30, v38
+030a: aget-wide v32, v30, v39
+030c: xor-long v1, v32, v1
+030e: aput-wide v1, v30, v39
+0310: goto ->0313
+0311: move/from16 v38, v1
+0313: add-int/lit8 v1, v38, #1
+0315: goto ->02eb
+0316: move/from16 v2, v31
+0318: const/4 v1, #0
+0319: if-le v2, v14, ->035a
+031b: move/from16 v32, v2
+031d: sub-int v2, v8, v32
+031f: if-ge v1, v2, ->0355
+0321: and-int v2, v1, v14
+0323: if-nez v2, ->0350
+0325: add-int v2, v1, v14
+0327: aget-wide v33, v30, v2
+0329: move/from16 v35, v1
+032b: move/from16 v1, v32
+032d: if-le v1, v14, ->034b
+032f: add-int v36, v35, v1
+0331: aget-wide v37, v30, v36
+0333: sub-long v39, v37, v33
+0335: move/from16 v42, v1
+0337: move/from16 v41, v2
+0339: ushr-long v1, v39, v46
+033b: neg-long v1, v1
+033c: xor-long v39, v33, v37
+033e: and-long v1, v1, v39
+0340: xor-long v33, v33, v1
+0342: xor-long v1, v37, v1
+0344: aput-wide v1, v30, v36
+0346: ushr-int/lit8 v1, v42, #1
+0348: move/from16 v2, v41
+034a: goto ->032d
+034b: move/from16 v41, v2
+034d: aput-wide v33, v30, v41
+034f: goto ->0352
+0350: move/from16 v35, v1
+0352: add-int/lit8 v1, v35, #1
+0354: goto ->031d
+0355: move/from16 v35, v1
+0357: ushr-int/lit8 v2, v32, #1
+0359: goto ->0319
+035a: ushr-int/lit8 v14, v14, #1
+035c: move/from16 v2, v31
+035e: goto ->02e4
+035f: move/from16 v1, v19
+0361: if-ge v1, v8, ->0376
+0363: add-int/lit8 v2, v1, #-1
+0365: aget-wide v31, v30, v2
+0367: shr-long v31, v31, v29
+0369: aget-wide v33, v30, v1
+036b: shr-long v33, v33, v29
+036d: cmp-long v2, v31, v33
+036f: if-nez v2, ->0373
+0371: goto/16 ->07f3
+0373: add-int/lit8 v1, v1, #1
+0375: goto ->0361
+0376: new-array v1, v6, [S
+0378: const/4 v2, #0
+0379: if-ge v2, v8, ->038b
+037b: aget-wide v31, v30, v2
+037d: move-object v14, v1
+037e: move/from16 v29, v2
+0380: int-to-long v1, v3
+0381: and-long v1, v31, v1
+0383: long-to-int v1, v1
+0384: int-to-short v1, v1
+0385: aput-short v1, v21, v29
+0387: add-int/lit8 v2, v29, #1
+0389: move-object v1, v14
+038a: goto ->0379
+038b: move-object v14, v1
+038c: const/4 v1, #0
+038d: if-ge v1, v6, ->03d3
+038f: aget-short v2, v21, v1
+0391: and-int/lit16 v3, v2, #255
+0393: shl-int/lit8 v3, v3, #8
+0395: const v8, #65280
+0398: and-int/2addr v2, v8
+0399: shr-int/lit8 v2, v2, #8
+039b: or-int/2addr v2, v3
+039c: int-to-short v2, v2
+039d: and-int/lit16 v3, v2, #3855
+039f: shl-int/lit8 v3, v3, #4
+03a1: const v8, #61680
+03a4: and-int/2addr v2, v8
+03a5: shr-int/lit8 v2, v2, #4
+03a7: or-int/2addr v2, v3
+03a8: int-to-short v2, v2
+03a9: and-int/lit16 v3, v2, #13107
+03ab: const/16 v22, #2
+03ad: shl-int/lit8 v3, v3, #2
+03af: const v8, #52428
+03b2: and-int/2addr v2, v8
+03b3: shr-int/lit8 v2, v2, #2
+03b5: or-int/2addr v2, v3
+03b6: int-to-short v2, v2
+03b7: and-int/lit16 v3, v2, #21845
+03b9: shl-int/lit8 v3, v3, #1
+03bb: const v8, #43690
+03be: and-int/2addr v2, v8
+03bf: shr-int/lit8 v2, v2, #1
+03c1: or-int/2addr v2, v3
+03c2: int-to-short v2, v2
+03c3: const/16 v3, #12
+03c5: if-ne v7, v3, ->03cb
+03c7: shr-int/lit8 v2, v2, #4
+03c9: int-to-short v2, v2
+03ca: goto ->03ce
+03cb: shr-int/lit8 v2, v2, #3
+03cd: goto ->03c9
+03ce: aput-short v2, v14, v1
+03d0: add-int/lit8 v1, v1, #1
+03d2: goto ->038d
+03d3: new-array v1, v6, [S
+03d5: const/4 v2, #0
+03d6: if-ge v2, v6, ->03f1
+03d8: aget-short v3, v14, v2
+03da: aget-short v8, v27, v9
+03dc: add-int/lit8 v18, v9, #-1
+03de: if-ltz v18, ->03ec
+03e0: invoke-virtual {v4,v8,v3}, z/Q8->aqgh(SS)S
+03e3: move-result v8
+03e4: aget-short v29, v27, v18
+03e6: xor-int v8, v8, v29
+03e8: int-to-short v8, v8
+03e9: add-int/lit8 v18, v18, #-1
+03eb: goto ->03de
+03ec: aput-short v8, v1, v2
+03ee: add-int/lit8 v2, v2, #1
+03f0: goto ->03d6
+03f1: const/4 v2, #0
+03f2: if-ge v2, v6, ->03ff
+03f4: aget-short v3, v1, v2
+03f6: invoke-virtual {v4,v3}, z/Q8->apnge(S)S
+03f9: move-result v3
+03fa: aput-short v3, v1, v2
+03fc: add-int/lit8 v2, v2, #1
+03fe: goto ->03f2
+03ff: const/4 v2, #2
+0400: new-array v3, v2, [I
+0402: aput v10, v3, v19
+0404: const/16 v23, #0
+0406: aput v5, v3, v23
+0408: sget-object v2, java/lang/Byte->TYPE:Ljava/lang/Class;
+040a: invoke-static {v2,v3}, java/lang/reflect/Array->newInstance(Ljava/lang/Class;[I)Ljava/lang/Object;
+040d: move-result-object v2
+040e: check-cast v2, [[B
+0410: move/from16 v3, v23
+0412: if-ge v3, v5, ->0426
+0414: move/from16 v8, v23
+0416: if-ge v8, v10, ->0421
+0418: aget-object v18, v2, v3
+041a: aput-byte v23, v18, v8
+041c: add-int/lit8 v8, v8, #1
+041e: const/16 v23, #0
+0420: goto ->0416
+0421: add-int/lit8 v3, v3, #1
+0423: const/16 v23, #0
+0425: goto ->0412
+0426: const/4 v3, #0
+0427: if-ge v3, v9, ->04c6
+0429: const/4 v8, #0
+042a: move-object/from16 v18, v1
+042c: const/4 v1, #0
+042d: if-ge v8, v6, ->04af
+042f: if-ge v1, v7, ->04a9
+0431: add-int/lit8 v27, v8, #7
+0433: aget-short v27, v18, v27
+0435: ushr-int v27, v27, v1
+0437: move/from16 v29, v1
+0439: and-int/lit8 v1, v27, #1
+043b: int-to-byte v1, v1
+043c: shl-int/lit8 v1, v1, #1
+043e: int-to-byte v1, v1
+043f: add-int/lit8 v27, v8, #6
+0441: aget-short v27, v18, v27
+0443: ushr-int v27, v27, v29
+0445: and-int/lit8 v27, v27, #1
+0447: or-int v1, v1, v27
+0449: int-to-byte v1, v1
+044a: shl-int/lit8 v1, v1, #1
+044c: int-to-byte v1, v1
+044d: add-int/lit8 v27, v8, #5
+044f: aget-short v27, v18, v27
+0451: ushr-int v27, v27, v29
+0453: and-int/lit8 v27, v27, #1
+0455: or-int v1, v1, v27
+0457: int-to-byte v1, v1
+0458: shl-int/lit8 v1, v1, #1
+045a: int-to-byte v1, v1
+045b: add-int/lit8 v27, v8, #4
+045d: aget-short v27, v18, v27
+045f: ushr-int v27, v27, v29
+0461: and-int/lit8 v27, v27, #1
+0463: or-int v1, v1, v27
+0465: int-to-byte v1, v1
+0466: shl-int/lit8 v1, v1, #1
+0468: int-to-byte v1, v1
+0469: add-int/lit8 v27, v8, #3
+046b: aget-short v27, v18, v27
+046d: ushr-int v27, v27, v29
+046f: and-int/lit8 v27, v27, #1
+0471: or-int v1, v1, v27
+0473: int-to-byte v1, v1
+0474: shl-int/lit8 v1, v1, #1
+0476: int-to-byte v1, v1
+0477: add-int/lit8 v27, v8, #2
+0479: aget-short v27, v18, v27
+047b: ushr-int v27, v27, v29
+047d: and-int/lit8 v27, v27, #1
+047f: or-int v1, v1, v27
+0481: int-to-byte v1, v1
+0482: shl-int/lit8 v1, v1, #1
+0484: int-to-byte v1, v1
+0485: add-int/lit8 v27, v8, #1
+0487: aget-short v27, v18, v27
+0489: ushr-int v27, v27, v29
+048b: and-int/lit8 v27, v27, #1
+048d: or-int v1, v1, v27
+048f: int-to-byte v1, v1
+0490: shl-int/lit8 v1, v1, #1
+0492: int-to-byte v1, v1
+0493: aget-short v27, v18, v8
+0495: ushr-int v27, v27, v29
+0497: and-int/lit8 v27, v27, #1
+0499: or-int v1, v1, v27
+049b: int-to-byte v1, v1
+049c: mul-int v27, v3, v7
+049e: add-int v27, v27, v29
+04a0: aget-object v27, v2, v27
+04a2: div-int/lit8 v30, v8, #8
+04a4: aput-byte v1, v27, v30
+04a6: add-int/lit8 v1, v29, #1
+04a8: goto ->042f
+04a9: add-int/lit8 v8, v8, #8
+04ab: move-object/from16 v1, v18
+04ad: goto/16 ->042a
+04af: if-ge v1, v6, ->04c0
+04b1: aget-short v8, v18, v1
+04b3: move/from16 v27, v1
+04b5: aget-short v1, v14, v27
+04b7: invoke-virtual {v4,v8,v1}, z/Q8->aqgh(SS)S
+04ba: move-result v1
+04bb: aput-short v1, v18, v27
+04bd: add-int/lit8 v1, v27, #1
+04bf: goto ->04af
+04c0: add-int/lit8 v3, v3, #1
+04c2: move-object/from16 v1, v18
+04c4: goto/16 ->0427
+04c6: const/4 v1, #0
+04c7: if-ge v1, v5, ->0789
+04c9: ushr-int/lit8 v3, v1, #3
+04cb: and-int/lit8 v7, v1, #7
+04cd: iget-boolean v8, v12, z/rkwykxb->ahf:Z
+04cf: if-eqz v8, ->070e
+04d1: add-int/lit8 v8, v5, #-32
+04d3: if-ne v1, v8, ->070e
+04d5: const/16 v9, #64
+04d7: new-array v14, v9, [J
+04d9: const/16 v9, #32
+04db: const/16 v18, #7
+04dd: new-array v4, v9, [J
+04df: const/16 v9, #9
+04e1: move-object/from16 v27, v2
+04e3: new-array v2, v9, [B
+04e5: div-int/lit8 v9, v8, #8
+04e7: rem-int/lit8 v30, v8, #8
+04e9: if-eqz v26, ->0531
+04eb: move/from16 v31, v3
+04ed: move-object/from16 v32, v4
+04ef: const/4 v3, #0
+04f0: const/16 v4, #32
+04f2: if-ge v3, v4, ->0547
+04f4: move/from16 v33, v3
+04f6: const/4 v4, #0
+04f7: const/16 v3, #9
+04f9: if-ge v4, v3, ->0508
+04fb: add-int v3, v8, v33
+04fd: aget-object v3, v27, v3
+04ff: add-int v34, v9, v4
+0501: aget-byte v3, v3, v34
+0503: aput-byte v3, v2, v4
+0505: add-int/lit8 v4, v4, #1
+0507: goto ->04f7
+0508: move/from16 v4, v20
+050a: const/4 v3, #0
+050b: if-ge v3, v4, ->0525
+050d: aget-byte v4, v2, v3
+050f: and-int/lit16 v4, v4, #255
+0511: shr-int v4, v4, v30
+0513: add-int/lit8 v34, v3, #1
+0515: aget-byte v35, v2, v34
+0517: rsub-int/lit8 v36, v30, #8
+0519: shl-int v35, v35, v36
+051b: or-int v4, v4, v35
+051d: int-to-byte v4, v4
+051e: aput-byte v4, v2, v3
+0520: move/from16 v3, v34
+0522: const/16 v4, #8
+0524: goto ->050b
+0525: const/4 v3, #0
+0526: invoke-static {v2,v3}, org/bouncycastle/util/Pack->littleEndianToLong([BI)J
+0529: move-result-wide v34
+052a: aput-wide v34, v14, v33
+052c: add-int/lit8 v3, v33, #1
+052e: const/16 v20, #8
+0530: goto ->04f0
+0531: move/from16 v31, v3
+0533: move-object/from16 v32, v4
+0535: const/4 v3, #0
+0536: const/16 v4, #32
+0538: if-ge v3, v4, ->0547
+053a: add-int v24, v8, v3
+053c: aget-object v4, v27, v24
+053e: invoke-static {v4,v9}, org/bouncycastle/util/Pack->littleEndianToLong([BI)J
+0541: move-result-wide v34
+0542: aput-wide v34, v14, v3
+0544: add-int/lit8 v3, v3, #1
+0546: goto ->0536
+0547: const/4 v3, #0
+0548: const/16 v4, #32
+054a: if-ge v3, v4, ->05f9
+054c: aget-wide v33, v14, v3
+054e: add-int/lit8 v35, v3, #1
+0550: move/from16 v36, v6
+0552: move/from16 v37, v7
+0554: move-wide/from16 v6, v33
+0556: move/from16 v33, v3
+0558: move/from16 v3, v35
+055a: if-ge v3, v4, ->0565
+055c: aget-wide v38, v14, v3
+055e: or-long v6, v6, v38
+0560: add-int/lit8 v3, v3, #1
+0562: const/16 v4, #32
+0564: goto ->055a
+0565: const-wide/16 v3, #0
+0567: cmp-long v34, v6, v3
+0569: if-nez v34, ->056d
+056b: goto/16 ->07f3
+056d: not-long v6, v6
+056e: const-wide v38, #72340172838076673
+0573: move-wide/from16 v40, v38
+0575: move-wide/from16 v38, v3
+0577: const/4 v3, #0
+0578: const/16 v4, #8
+057a: if-ge v3, v4, ->0585
+057c: ushr-long v42, v6, v3
+057e: and-long v40, v40, v42
+0580: add-long v38, v38, v40
+0582: add-int/lit8 v3, v3, #1
+0584: goto ->0578
+0585: const-wide v3, #578721382704613384
+058a: and-long v3, v38, v3
+058c: ushr-long v6, v3, v19
+058e: or-long/2addr v3, v6
+058f: const/16 v22, #2
+0591: ushr-long v6, v3, v22
+0593: or-long/2addr v3, v6
+0594: const/16 v6, #8
+0596: ushr-long v40, v38, v6
+0598: and-long v42, v40, v3
+059a: add-long v38, v38, v42
+059c: move-wide/from16 v44, v38
+059e: move-wide/from16 v38, v3
+05a0: move-wide/from16 v3, v44
+05a2: const/4 v7, #2
+05a3: if-ge v7, v6, ->05b4
+05a5: ushr-long v42, v38, v6
+05a7: and-long v38, v38, v42
+05a9: ushr-long v40, v40, v6
+05ab: and-long v42, v40, v38
+05ad: add-long v3, v3, v42
+05af: add-int/lit8 v7, v7, #1
+05b1: const/16 v6, #8
+05b3: goto ->05a3
+05b4: long-to-int v3, v3
+05b5: and-int/lit16 v3, v3, #255
+05b7: int-to-long v6, v3
+05b8: aput-wide v6, v32, v33
+05ba: move/from16 v4, v35
+05bc: const/16 v6, #32
+05be: if-ge v4, v6, ->05d3
+05c0: aget-wide v6, v14, v33
+05c2: shr-long v38, v6, v3
+05c4: and-long v38, v38, v16
+05c6: sub-long v38, v38, v16
+05c8: aget-wide v40, v14, v4
+05ca: and-long v38, v40, v38
+05cc: xor-long v6, v6, v38
+05ce: aput-wide v6, v14, v33
+05d0: add-int/lit8 v4, v4, #1
+05d2: goto ->05bc
+05d3: move/from16 v4, v35
+05d5: if-ge v4, v6, ->05f0
+05d7: aget-wide v6, v14, v4
+05d9: shr-long v38, v6, v3
+05db: move/from16 v34, v3
+05dd: move/from16 v40, v4
+05df: and-long v3, v38, v16
+05e1: neg-long v3, v3
+05e2: aget-wide v38, v14, v33
+05e4: and-long v3, v38, v3
+05e6: xor-long/2addr v3, v6
+05e7: aput-wide v3, v14, v40
+05e9: add-int/lit8 v4, v40, #1
+05eb: move/from16 v3, v34
+05ed: const/16 v6, #32
+05ef: goto ->05d5
+05f0: move v4, v6
+05f1: move/from16 v3, v35
+05f3: move/from16 v6, v36
+05f5: move/from16 v7, v37
+05f7: goto/16 ->054a
+05f9: move/from16 v36, v6
+05fb: move/from16 v37, v7
+05fd: const/4 v3, #0
+05fe: if-ge v3, v4, ->0649
+0600: add-int/lit8 v4, v3, #1
+0602: move v6, v4
+0603: const/16 v7, #64
+0605: if-ge v6, v7, ->0642
+0607: add-int v14, v8, v3
+0609: aget-short v7, v21, v14
+060b: add-int v33, v8, v6
+060d: aget-short v34, v21, v33
+060f: move/from16 v35, v3
+0611: xor-int v3, v7, v34
+0613: move/from16 v34, v4
+0615: int-to-long v3, v3
+0616: move-wide/from16 v38, v3
+0618: int-to-short v3, v6
+0619: move/from16 v40, v3
+061b: aget-wide v3, v32, v35
+061d: long-to-int v3, v3
+061e: int-to-short v3, v3
+061f: xor-int v3, v40, v3
+0621: int-to-long v3, v3
+0622: sub-long v3, v3, v16
+0624: ushr-long v3, v3, v46
+0626: neg-long v3, v3
+0627: and-long v3, v38, v3
+0629: move-wide/from16 v38, v3
+062b: int-to-long v3, v7
+062c: xor-long v3, v3, v38
+062e: long-to-int v3, v3
+062f: int-to-short v3, v3
+0630: aput-short v3, v21, v14
+0632: aget-short v3, v21, v33
+0634: int-to-long v3, v3
+0635: xor-long v3, v3, v38
+0637: long-to-int v3, v3
+0638: int-to-short v3, v3
+0639: aput-short v3, v21, v33
+063b: add-int/lit8 v6, v6, #1
+063d: move/from16 v4, v34
+063f: move/from16 v3, v35
+0641: goto ->0603
+0642: move/from16 v34, v4
+0644: move/from16 v3, v34
+0646: const/16 v4, #32
+0648: goto ->05fe
+0649: const/4 v3, #0
+064a: if-ge v3, v5, ->0716
+064c: if-eqz v26, ->067d
+064e: const/4 v4, #0
+064f: const/16 v6, #9
+0651: if-ge v4, v6, ->065e
+0653: aget-object v7, v27, v3
+0655: add-int v8, v9, v4
+0657: aget-byte v7, v7, v8
+0659: aput-byte v7, v2, v4
+065b: add-int/lit8 v4, v4, #1
+065d: goto ->0651
+065e: const/4 v4, #0
+065f: const/16 v7, #8
+0661: if-ge v4, v7, ->0677
+0663: aget-byte v7, v2, v4
+0665: and-int/lit16 v7, v7, #255
+0667: shr-int v7, v7, v30
+0669: add-int/lit8 v8, v4, #1
+066b: aget-byte v14, v2, v8
+066d: rsub-int/lit8 v29, v30, #8
+066f: shl-int v14, v14, v29
+0671: or-int/2addr v7, v14
+0672: int-to-byte v7, v7
+0673: aput-byte v7, v2, v4
+0675: move v4, v8
+0676: goto ->065f
+0677: const/4 v4, #0
+0678: invoke-static {v2,v4}, org/bouncycastle/util/Pack->littleEndianToLong([BI)J
+067b: move-result-wide v7
+067c: goto ->0685
+067d: const/16 v6, #9
+067f: aget-object v4, v27, v3
+0681: invoke-static {v4,v9}, org/bouncycastle/util/Pack->littleEndianToLong([BI)J
+0684: move-result-wide v7
+0685: const/4 v4, #0
+0686: const/16 v14, #32
+0688: if-ge v4, v14, ->06a4
+068a: shr-long v33, v7, v4
+068c: move-wide/from16 v38, v7
+068e: aget-wide v6, v32, v4
+0690: long-to-int v6, v6
+0691: shr-long v7, v38, v6
+0693: xor-long v7, v33, v7
+0695: and-long v7, v7, v16
+0697: shl-long v33, v7, v6
+0699: xor-long v33, v38, v33
+069b: shl-long v6, v7, v4
+069d: xor-long v7, v33, v6
+069f: add-int/lit8 v4, v4, #1
+06a1: const/16 v6, #9
+06a3: goto ->0686
+06a4: move-wide/from16 v38, v7
+06a6: if-eqz v26, ->06fd
+06a8: move-wide/from16 v7, v38
+06aa: const/4 v4, #0
+06ab: invoke-static {v7,v8,v2,v4}, z/fx->ddtotlpjz(J[BI)V
+06ae: aget-object v4, v27, v3
+06b0: add-int/lit8 v6, v9, #8
+06b2: aget-byte v7, v4, v6
+06b4: and-int/lit16 v7, v7, #255
+06b6: ushr-int v7, v7, v30
+06b8: shl-int v7, v7, v30
+06ba: aget-byte v8, v2, v18
+06bc: and-int/lit16 v8, v8, #255
+06be: rsub-int/lit8 v14, v30, #8
+06c0: ushr-int/2addr v8, v14
+06c1: or-int/2addr v7, v8
+06c2: int-to-byte v7, v7
+06c3: aput-byte v7, v4, v6
+06c5: const/16 v23, #0
+06c7: aget-byte v6, v2, v23
+06c9: and-int/lit16 v6, v6, #255
+06cb: shl-int v6, v6, v30
+06cd: aget-byte v7, v4, v9
+06cf: and-int/lit16 v7, v7, #255
+06d1: shl-int/2addr v7, v14
+06d2: ushr-int/2addr v7, v14
+06d3: or-int/2addr v6, v7
+06d4: int-to-byte v6, v6
+06d5: aput-byte v6, v4, v9
+06d7: move/from16 v4, v18
+06d9: move/from16 v6, v19
+06db: if-lt v4, v6, ->06fa
+06dd: aget-object v6, v27, v3
+06df: add-int v7, v9, v4
+06e1: aget-byte v8, v2, v4
+06e3: and-int/lit16 v8, v8, #255
+06e5: shl-int v8, v8, v30
+06e7: add-int/lit8 v33, v4, #-1
+06e9: move-object/from16 v34, v2
+06eb: aget-byte v2, v34, v33
+06ed: and-int/lit16 v2, v2, #255
+06ef: ushr-int/2addr v2, v14
+06f0: or-int/2addr v2, v8
+06f1: int-to-byte v2, v2
+06f2: aput-byte v2, v6, v7
+06f4: add-int/lit8 v4, v4, #-1
+06f6: move-object/from16 v2, v34
+06f8: const/4 v6, #1
+06f9: goto ->06db
+06fa: move-object/from16 v34, v2
+06fc: goto ->0706
+06fd: move-object/from16 v34, v2
+06ff: move-wide/from16 v7, v38
+0701: aget-object v2, v27, v3
+0703: invoke-static {v7,v8,v2,v9}, z/fx->ddtotlpjz(J[BI)V
+0706: add-int/lit8 v3, v3, #1
+0708: move-object/from16 v2, v34
+070a: const/16 v19, #1
+070c: goto/16 ->064a
+070e: move-object/from16 v27, v2
+0710: move/from16 v31, v3
+0712: move/from16 v36, v6
+0714: move/from16 v37, v7
+0716: add-int/lit8 v2, v1, #1
+0718: move v3, v2
+0719: if-ge v3, v5, ->0745
+071b: aget-object v4, v27, v1
+071d: aget-byte v4, v4, v31
+071f: aget-object v6, v27, v3
+0721: aget-byte v6, v6, v31
+0723: xor-int/2addr v4, v6
+0724: int-to-byte v4, v4
+0725: shr-int v4, v4, v37
+0727: int-to-byte v4, v4
+0728: const/16 v19, #1
+072a: and-int/lit8 v4, v4, #1
+072c: int-to-byte v4, v4
+072d: neg-int v4, v4
+072e: int-to-byte v4, v4
+072f: const/4 v6, #0
+0730: if-ge v6, v10, ->0742
+0732: aget-object v7, v27, v1
+0734: aget-byte v8, v7, v6
+0736: aget-object v9, v27, v3
+0738: aget-byte v9, v9, v6
+073a: and-int/2addr v9, v4
+073b: xor-int/2addr v8, v9
+073c: int-to-byte v8, v8
+073d: aput-byte v8, v7, v6
+073f: add-int/lit8 v6, v6, #1
+0741: goto ->0730
+0742: add-int/lit8 v3, v3, #1
+0744: goto ->0719
+0745: aget-object v3, v27, v1
+0747: aget-byte v3, v3, v31
+0749: shr-int v3, v3, v37
+074b: const/16 v19, #1
+074d: and-int/lit8 v3, v3, #1
+074f: if-nez v3, ->0753
+0751: goto/16 ->07f3
+0753: const/4 v3, #0
+0754: if-ge v3, v5, ->077c
+0756: if-eq v3, v1, ->0777
+0758: aget-object v4, v27, v3
+075a: aget-byte v4, v4, v31
+075c: shr-int v4, v4, v37
+075e: int-to-byte v4, v4
+075f: and-int/lit8 v4, v4, #1
+0761: int-to-byte v4, v4
+0762: neg-int v4, v4
+0763: int-to-byte v4, v4
+0764: const/4 v6, #0
+0765: if-ge v6, v10, ->0777
+0767: aget-object v7, v27, v3
+0769: aget-byte v8, v7, v6
+076b: aget-object v9, v27, v1
+076d: aget-byte v9, v9, v6
+076f: and-int/2addr v9, v4
+0770: xor-int/2addr v8, v9
+0771: int-to-byte v8, v8
+0772: aput-byte v8, v7, v6
+0774: add-int/lit8 v6, v6, #1
+0776: goto ->0765
+0777: add-int/lit8 v3, v3, #1
+0779: const/16 v19, #1
+077b: goto ->0754
+077c: move v1, v2
+077d: move-object/from16 v2, v27
+077f: move/from16 v3, v31
+0781: move/from16 v6, v36
+0783: const/16 v19, #1
+0785: const/16 v20, #8
+0787: goto/16 ->04c7
+0789: move-object/from16 v27, v2
+078b: move/from16 v36, v6
+078d: const/16 v18, #7
+078f: if-eqz v26, ->07dc
+0791: rem-int/lit8 v1, v5, #8
+0793: if-nez v1, ->07a4
+0795: aget-object v1, v27, v3
+0797: const/16 v19, #1
+0799: add-int/lit8 v5, v5, #-1
+079b: const/16 v20, #8
+079d: div-int/lit8 v5, v5, #8
+079f: const/4 v4, #0
+07a0: invoke-static {v1,v5,v15,v4,v10}, java/lang/System->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
+07a3: goto ->07f3
+07a4: const/4 v2, #0
+07a5: const/4 v3, #0
+07a6: const/16 v19, #1
+07a8: const/16 v20, #8
+07aa: if-ge v2, v5, ->07f3
+07ac: add-int/lit8 v4, v5, #-1
+07ae: div-int/lit8 v4, v4, #8
+07b0: add-int/lit8 v6, v10, #-1
+07b2: if-ge v4, v6, ->07cc
+07b4: add-int/lit8 v6, v3, #1
+07b6: aget-object v7, v27, v2
+07b8: aget-byte v8, v7, v4
+07ba: and-int/lit16 v8, v8, #255
+07bc: ushr-int/2addr v8, v1
+07bd: add-int/lit8 v4, v4, #1
+07bf: aget-byte v7, v7, v4
+07c1: rsub-int/lit8 v9, v1, #8
+07c3: shl-int/2addr v7, v9
+07c4: or-int/2addr v7, v8
+07c5: int-to-byte v7, v7
+07c6: aput-byte v7, v15, v3
+07c8: move v3, v6
+07c9: const/16 v19, #1
+07cb: goto ->07b0
+07cc: add-int/lit8 v6, v3, #1
+07ce: aget-object v7, v27, v2
+07d0: aget-byte v4, v7, v4
+07d2: and-int/lit16 v4, v4, #255
+07d4: ushr-int/2addr v4, v1
+07d5: int-to-byte v4, v4
+07d6: aput-byte v4, v15, v3
+07d8: add-int/lit8 v2, v2, #1
+07da: move v3, v6
+07db: goto ->07a6
+07dc: sub-int v6, v36, v5
+07de: add-int/lit8 v6, v6, #7
+07e0: const/16 v20, #8
+07e2: div-int/lit8 v6, v6, #8
+07e4: const/4 v1, #0
+07e5: if-ge v1, v5, ->07f3
+07e7: aget-object v2, v27, v1
+07e9: div-int/lit8 v3, v5, #8
+07eb: mul-int v4, v6, v1
+07ed: invoke-static {v2,v3,v15,v4,v6}, java/lang/System->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
+07f0: add-int/lit8 v1, v1, #1
+07f2: goto ->07e5
+07f3: invoke-direct {v11,v13}, z/rqmuc-><init>([B)V
+07f6: new-instance v1, Lz/roym;
+07f8: iget-object v2, v0, z/rpunn->fgxivodr:[B
+07fa: const/4 v3, #0
+07fb: const/16 v4, #32
+07fd: invoke-static {v2,v3,v4}, org/bouncycastle/util/Arrays->copyOfRange([BII)[B
+0800: move-result-object v2
+0801: iget-object v3, v0, z/rpunn->fgxivodr:[B
+0803: const/16 v5, #40
+0805: invoke-static {v3,v4,v5}, org/bouncycastle/util/Arrays->copyOfRange([BII)[B
+0808: move-result-object v3
+0809: iget-object v4, v0, z/rpunn->fgxivodr:[B
+080b: iget-object v6, v0, z/oowr->ffxhxfettt:Ljava/lang/Object;
+080d: check-cast v6, Lz/rlhzwcjj;
+080f: iget v6, v6, z/rlhzwcjj->fgxivodr:I
+0811: const/16 v22, #2
+0813: mul-int/lit8 v6, v6, #2
+0815: add-int/2addr v6, v5
+0816: invoke-static {v4,v5,v6}, org/bouncycastle/util/Arrays->copyOfRange([BII)[B
+0819: move-result-object v4
+081a: iget-object v6, v0, z/rpunn->fgxivodr:[B
+081c: iget-object v7, v0, z/oowr->ffxhxfettt:Ljava/lang/Object;
+081e: check-cast v7, Lz/rlhzwcjj;
+0820: iget v7, v7, z/rlhzwcjj->fgxivodr:I
+0822: mul-int/lit8 v7, v7, #2
+0824: add-int/2addr v7, v5
+0825: array-length v5, v6
+0826: const/16 v24, #32
+0828: add-int/lit8 v5, v5, #-32
+082a: invoke-static {v6,v7,v5}, org/bouncycastle/util/Arrays->copyOfRange([BII)[B
+082d: move-result-object v5
+082e: iget-object v0, v0, z/rpunn->fgxivodr:[B
+0830: array-length v6, v0
+0831: add-int/lit8 v6, v6, #-32
+0833: array-length v7, v0
+0834: invoke-static {v0,v6,v7}, org/bouncycastle/util/Arrays->copyOfRange([BII)[B
+0837: move-result-object v0
+0838: invoke-direct {v1}, java/lang/Object-><init>()V
+083b: const/4 v6, #0
+083c: iput v6, v1, z/roym->ffxhxfettt:I
+083e: invoke-static {v2}, org/bouncycastle/util/Arrays->clone([B)[B
+0841: move-result-object v2
+0842: iput-object v2, v1, z/roym->fgxivodr:[B
+0844: invoke-static {v3}, org/bouncycastle/util/Arrays->clone([B)[B
+0847: move-result-object v2
+0848: iput-object v2, v1, z/roym->fpekqu:[B
+084a: invoke-static {v4}, org/bouncycastle/util/Arrays->clone([B)[B
+084d: move-result-object v2
+084e: iput-object v2, v1, z/roym->fpistwzdj:[B
+0850: invoke-static {v5}, org/bouncycastle/util/Arrays->clone([B)[B
+0853: move-result-object v2
+0854: iput-object v2, v1, z/roym->frw:[B
+0856: invoke-static {v0}, org/bouncycastle/util/Arrays->clone([B)[B
+0859: move-result-object v0
+085a: iput-object v0, v1, z/roym->ftrwp:[B
+085c: iput-object v11, v1, z/roym->fubqnfu:Lz/rqmuc;
+085e: new-instance v0, Lz/oj;
+0860: move-object/from16 v2, v47
+0862: move-object/from16 v3, v28
+0864: const/4 v4, #0
+0865: invoke-direct {v0,v3,v1,v2,v4}, z/oj-><init>(Lz/gfwbnhvti;Lz/avhryddcoh;Lz/bidzel;[B)V
+0868: return-object v0
+0869: move-object v2, v1
+086a: const-wide/16 v16, #1
+086c: const/16 v18, #4
+086e: instance-of v1, v0, Lz/Sw;
+0870: if-eqz v1, ->0903
+0872: check-cast v0, Lz/Sw;
+0874: new-instance v1, Lz/gfwbnhvti;
+0876: sget-object v3, z/Sh->adwzbugqk:Lz/ayfrdqeyh;
+0878: new-instance v4, Lz/Hw;
+087a: iget-object v5, v0, z/Sw->fgxivodr:Lz/Qw;
+087c: iget v5, v5, z/Qw->abwuff:I
+087e: iget-object v6, v0, z/Dc->ffxhxfettt:Ljava/lang/String;
+0880: invoke-static {v6}, z/ut->agdkcbl(Ljava/lang/String;)Lz/gfwbnhvti;
+0883: move-result-object v6
+0884: invoke-direct {v4,v5,v6}, z/Hw-><init>(ILz/gfwbnhvti;)V
+0887: invoke-direct {v1,v3,v4}, z/gfwbnhvti-><init>(Lz/ayfrdqeyh;Lz/ajquo;)V
+088a: new-instance v3, Lz/oj;
+088c: invoke-virtual {v0}, z/Sw->getEncoded()[B
+088f: move-result-object v4
+0890: iget-object v0, v0, z/Sw->fgxivodr:Lz/Qw;
+0892: iget v5, v0, z/Qw->afsjusblk:I
+0894: iget v0, v0, z/Qw->abwuff:I
+0896: move/from16 v6, v18
+0898: invoke-static {v6,v4}, z/fx->afiwz(I[B)J
+089b: move-result-wide v7
+089c: long-to-int v10, v7
+089d: int-to-long v7, v10
+089e: invoke-static {v0,v7,v8}, z/fx->bjszptugg(IJ)Z
+08a1: move-result v7
+08a2: if-eqz v7, ->08fb
+08a4: invoke-static {v6,v5,v4}, z/fx->ayvgesiiaw(II[B)[B
+08a7: move-result-object v11
+08a8: add-int v9, v6, v5
+08aa: invoke-static {v9,v5,v4}, z/fx->ayvgesiiaw(II[B)[B
+08ad: move-result-object v12
+08ae: add-int/2addr v9, v5
+08af: invoke-static {v9,v5,v4}, z/fx->ayvgesiiaw(II[B)[B
+08b2: move-result-object v13
+08b3: add-int/2addr v9, v5
+08b4: invoke-static {v9,v5,v4}, z/fx->ayvgesiiaw(II[B)[B
+08b7: move-result-object v14
+08b8: add-int/2addr v9, v5
+08b9: array-length v5, v4
+08ba: sub-int/2addr v5, v9
+08bb: invoke-static {v9,v5,v4}, z/fx->ayvgesiiaw(II[B)[B
+08be: move-result-object v15
+08bf: const-class v4, Lz/nxvgvmu;
+08c1: invoke-static {v15,v4}, z/fx->ay([BLjava/lang/Class;)Ljava/lang/Object;
+08c4: move-result-object v4
+08c5: check-cast v4, Lz/nxvgvmu;
+08c7: iget v4, v4, z/nxvgvmu->gb:I
+08c9: const/16 v19, #1
+08cb: shl-int v0, v19, v0
+08cd: add-int/lit8 v0, v0, #-1
+08cf: new-instance v9, Lz/Rw;
+08d1: if-eq v4, v0, ->08da
+08d3: move/from16 v16, v4
+08d5: invoke-direct/range {v9..v16}, z/Rw-><init>(I[B[B[B[B[BI)V
+08d8: const/4 v4, #0
+08d9: goto ->08de
+08da: invoke-direct/range {v9..v15}, z/Rw-><init>(I[B[B[B[B[B)V
+08dd: goto ->08d8
+08de: invoke-direct {v3,v1,v9,v2,v4}, z/oj-><init>(Lz/gfwbnhvti;Lz/avhryddcoh;Lz/bidzel;[B)V
+08e1: return-object v3
+08e2: move-exception v0
+08e3: new-instance v1, Ljava/io/IOException;
+08e5: new-instance v2, Ljava/lang/StringBuilder;
+08e7: const-string v3, 'cannot parse BDS: '
+08e9: invoke-direct {v2,v3}, java/lang/StringBuilder-><init>(Ljava/lang/String;)V
+08ec: invoke-virtual {v0}, java/lang/Throwable->getMessage()Ljava/lang/String;
+08ef: move-result-object v0
+08f0: invoke-virtual {v2,v0}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+08f3: invoke-virtual {v2}, java/lang/StringBuilder->toString()Ljava/lang/String;
+08f6: move-result-object v0
+08f7: invoke-direct {v1,v0}, java/io/IOException-><init>(Ljava/lang/String;)V
+08fa: throw v1
+08fb: new-instance v0, Ljava/lang/IllegalArgumentException;
+08fd: const-string v1, 'index out of bounds'
+08ff: invoke-direct {v0,v1}, java/lang/IllegalArgumentException-><init>(Ljava/lang/String;)V
+0902: throw v0
+0903: instance-of v1, v0, Lz/Mw;
+0905: if-eqz v1, ->09b1
+0907: check-cast v0, Lz/Mw;
+0909: new-instance v1, Lz/gfwbnhvti;
+090b: sget-object v3, z/Sh->afiwz:Lz/ayfrdqeyh;
+090d: new-instance v4, Lz/Iw;
+090f: iget-object v5, v0, z/Mw->fgxivodr:Lz/Jw;
+0911: iget v6, v5, z/Jw->acgpossk:I
+0913: iget v5, v5, z/Jw->adwzbugqk:I
+0915: iget-object v7, v0, z/Dc->ffxhxfettt:Ljava/lang/String;
+0917: invoke-static {v7}, z/ut->agdkcbl(Ljava/lang/String;)Lz/gfwbnhvti;
+091a: move-result-object v7
+091b: invoke-direct {v4,v6,v5,v7}, z/Iw-><init>(IILz/gfwbnhvti;)V
+091e: invoke-direct {v1,v3,v4}, z/gfwbnhvti-><init>(Lz/ayfrdqeyh;Lz/ajquo;)V
+0921: new-instance v3, Lz/oj;
+0923: invoke-virtual {v0}, z/Mw->getEncoded()[B
+0926: move-result-object v4
+0927: iget-object v0, v0, z/Mw->fgxivodr:Lz/Jw;
+0929: iget-object v5, v0, z/Jw->abwuff:Lz/Qw;
+092b: iget v5, v5, z/Qw->afsjusblk:I
+092d: iget v0, v0, z/Jw->acgpossk:I
+092f: add-int/lit8 v6, v0, #7
+0931: const/16 v20, #8
+0933: div-int/lit8 v6, v6, #8
+0935: invoke-static {v6,v4}, z/fx->afiwz(I[B)J
+0938: move-result-wide v7
+0939: long-to-int v7, v7
+093a: int-to-long v9, v7
+093b: invoke-static {v0,v9,v10}, z/fx->bjszptugg(IJ)Z
+093e: move-result v7
+093f: if-eqz v7, ->09a9
+0941: invoke-static {v6,v5,v4}, z/fx->ayvgesiiaw(II[B)[B
+0944: move-result-object v22
+0945: add-int/2addr v6, v5
+0946: invoke-static {v6,v5,v4}, z/fx->ayvgesiiaw(II[B)[B
+0949: move-result-object v23
+094a: add-int/2addr v6, v5
+094b: invoke-static {v6,v5,v4}, z/fx->ayvgesiiaw(II[B)[B
+094e: move-result-object v24
+094f: add-int/2addr v6, v5
+0950: invoke-static {v6,v5,v4}, z/fx->ayvgesiiaw(II[B)[B
+0953: move-result-object v14
+0954: add-int/2addr v6, v5
+0955: array-length v5, v4
+0956: sub-int/2addr v5, v6
+0957: invoke-static {v6,v5,v4}, z/fx->ayvgesiiaw(II[B)[B
+095a: move-result-object v15
+095b: const-class v4, Lz/nzokmqzgau;
+095d: invoke-static {v15,v4}, z/fx->ay([BLjava/lang/Class;)Ljava/lang/Object;
+0960: move-result-object v4
+0961: check-cast v4, Lz/nzokmqzgau;
+0963: iget-wide v4, v4, z/nzokmqzgau->fgxivodr:J
+0965: shl-long v6, v16, v0
+0967: sub-long v6, v6, v16
+0969: cmp-long v0, v4, v6
+096b: if-eqz v0, ->097e
+096d: new-instance v19, Lz/Kw;
+096f: move-wide/from16 v27, v4
+0971: move-wide/from16 v20, v9
+0973: move-object/from16 v25, v14
+0975: move-object/from16 v26, v15
+0977: invoke-direct/range {v19..v28}, z/Kw-><init>(J[B[B[B[B[BJ)V
+097a: move-object/from16 v8, v19
+097c: const/4 v4, #0
+097d: goto ->098c
+097e: move-wide/from16 v20, v9
+0980: new-instance v8, Lz/Kw;
+0982: move-object/from16 v11, v22
+0984: move-object/from16 v12, v23
+0986: move-object/from16 v13, v24
+0988: invoke-direct/range {v8..v15}, z/Kw-><init>(J[B[B[B[B[B)V
+098b: goto ->097c
+098c: invoke-direct {v3,v1,v8,v2,v4}, z/oj-><init>(Lz/gfwbnhvti;Lz/avhryddcoh;Lz/bidzel;[B)V
+098f: return-object v3
+0990: move-exception v0
+0991: new-instance v1, Ljava/io/IOException;
+0993: new-instance v2, Ljava/lang/StringBuilder;
+0995: const-string v3, 'cannot parse BDSStateMap: '
+0997: invoke-direct {v2,v3}, java/lang/StringBuilder-><init>(Ljava/lang/String;)V
+099a: invoke-virtual {v0}, java/lang/Throwable->getMessage()Ljava/lang/String;
+099d: move-result-object v0
+099e: invoke-virtual {v2,v0}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+09a1: invoke-virtual {v2}, java/lang/StringBuilder->toString()Ljava/lang/String;
+09a4: move-result-object v0
+09a5: invoke-direct {v1,v0}, java/io/IOException-><init>(Ljava/lang/String;)V
+09a8: throw v1
+09a9: new-instance v0, Ljava/lang/IllegalArgumentException;
+09ab: const-string v1, 'index out of bounds'
+09ad: invoke-direct {v0,v1}, java/lang/IllegalArgumentException-><init>(Ljava/lang/String;)V
+09b0: throw v0
+09b1: const/16 v20, #8
+09b3: instance-of v1, v0, Lz/Fc;
+09b5: if-eqz v1, ->0a76
+09b7: check-cast v0, Lz/Fc;
+09b9: new-instance v1, Lz/Ec;
+09bb: iget v2, v0, z/Fc->fgxivodr:I
+09bd: iget v3, v0, z/Fc->fpekqu:I
+09bf: iget-object v4, v0, z/Fc->fpistwzdj:Lz/H5;
+09c1: iget-object v5, v0, z/Fc->frw:Lz/Pi;
+09c3: iget-object v6, v0, z/Fc->ftrwp:Lz/ri;
+09c5: iget-object v0, v0, z/Dc->ffxhxfettt:Ljava/lang/String;
+09c7: invoke-static {v0}, z/ut->aatfw(Ljava/lang/String;)Lz/gfwbnhvti;
+09ca: move-result-object v0
+09cb: invoke-direct {v1}, java/lang/Object-><init>()V
+09ce: iput v2, v1, z/Ec->ffxhxfettt:I
+09d0: iput v3, v1, z/Ec->fgxivodr:I
+09d2: iget v2, v4, z/H5->abwuff:I
+09d4: int-to-byte v3, v2
+09d5: ushr-int/lit8 v4, v2, #8
+09d7: int-to-byte v4, v4
+09d8: ushr-int/lit8 v7, v2, #16
+09da: int-to-byte v7, v7
+09db: ushr-int/lit8 v2, v2, #24
+09dd: int-to-byte v2, v2
+09de: const/4 v8, #4
+09df: new-array v9, v8, [B
+09e1: const/16 v23, #0
+09e3: aput-byte v3, v9, v23
+09e5: const/16 v19, #1
+09e7: aput-byte v4, v9, v19
+09e9: const/16 v22, #2
+09eb: aput-byte v7, v9, v22
+09ed: const/4 v3, #3
+09ee: aput-byte v2, v9, v3
+09f0: iput-object v9, v1, z/Ec->fpekqu:[B
+09f2: move/from16 v10, v20
+09f4: const/4 v2, #1
+09f5: iget-object v3, v5, z/Pi->aatfw:Lz/H5;
+09f7: iget v3, v3, z/H5->aatfw:I
+09f9: if-le v3, v10, ->0a00
+09fb: add-int/lit8 v2, v2, #1
+09fd: add-int/lit8 v10, v10, #8
+09ff: goto ->09f5
+0a00: iget-object v3, v5, z/Pi->acgpossk:[I
+0a02: array-length v3, v3
+0a03: mul-int/2addr v3, v2
+0a04: new-array v2, v3, [B
+0a06: const/4 v3, #0
+0a07: const/4 v4, #0
+0a08: iget-object v7, v5, z/Pi->acgpossk:[I
+0a0a: array-length v7, v7
+0a0b: if-ge v3, v7, ->0a21
+0a0d: const/4 v7, #0
+0a0e: if-ge v7, v10, ->0a1e
+0a10: add-int/lit8 v8, v4, #1
+0a12: iget-object v9, v5, z/Pi->acgpossk:[I
+0a14: aget v9, v9, v3
+0a16: ushr-int/2addr v9, v7
+0a17: int-to-byte v9, v9
+0a18: aput-byte v9, v2, v4
+0a1a: add-int/lit8 v7, v7, #8
+0a1c: move v4, v8
+0a1d: goto ->0a0e
+0a1e: add-int/lit8 v3, v3, #1
+0a20: goto ->0a08
+0a21: iput-object v2, v1, z/Ec->fpistwzdj:[B
+0a23: iget-object v2, v6, z/ri->aatfw:[I
+0a25: array-length v3, v2
+0a26: add-int/lit8 v4, v3, #-1
+0a28: sget v5, z/R8->aatfw:I
+0a2a: if-nez v4, ->0a2e
+0a2c: const/4 v6, #1
+0a2d: goto ->0a3a
+0a2e: if-gez v4, ->0a31
+0a30: neg-int v4, v4
+0a31: const/4 v5, #0
+0a32: if-lez v4, ->0a39
+0a34: add-int/lit8 v5, v5, #1
+0a36: ushr-int/lit8 v4, v4, #8
+0a38: goto ->0a32
+0a39: move v6, v5
+0a3a: mul-int v4, v3, v6
+0a3c: const/16 v18, #4
+0a3e: add-int/lit8 v4, v4, #4
+0a40: new-array v4, v4, [B
+0a42: const/4 v5, #0
+0a43: invoke-static {v3,v5,v4}, z/Yh->aatfw(II[B)V
+0a46: const/4 v5, #0
+0a47: if-ge v5, v3, ->0a64
+0a49: aget v7, v2, v5
+0a4b: mul-int v8, v5, v6
+0a4d: add-int/lit8 v8, v8, #4
+0a4f: const/16 v19, #1
+0a51: add-int/lit8 v9, v6, #-1
+0a53: if-ltz v9, ->0a61
+0a55: add-int v10, v8, v9
+0a57: mul-int/lit8 v11, v9, #8
+0a59: ushr-int v11, v7, v11
+0a5b: int-to-byte v11, v11
+0a5c: aput-byte v11, v4, v10
+0a5e: add-int/lit8 v9, v9, #-1
+0a60: goto ->0a53
+0a61: add-int/lit8 v5, v5, #1
+0a63: goto ->0a47
+0a64: iput-object v4, v1, z/Ec->frw:[B
+0a66: iput-object v0, v1, z/Ec->ftrwp:Lz/gfwbnhvti;
+0a68: new-instance v0, Lz/gfwbnhvti;
+0a6a: sget-object v2, z/Sh->aatfw:Lz/ayfrdqeyh;
+0a6c: invoke-direct {v0,v2}, z/gfwbnhvti-><init>(Lz/ayfrdqeyh;)V
+0a6f: new-instance v2, Lz/oj;
+0a71: const/4 v4, #0
+0a72: invoke-direct {v2,v0,v1,v4,v4}, z/oj-><init>(Lz/gfwbnhvti;Lz/avhryddcoh;Lz/bidzel;[B)V
+0a75: return-object v2
+0a76: instance-of v1, v0, Lz/x5;
+0a78: if-eqz v1, ->0a9f
+0a7a: check-cast v0, Lz/x5;
+0a7c: iget-object v1, v0, z/x5->fgxivodr:[B
+0a7e: invoke-static {v1}, org/bouncycastle/util/Arrays->clone([B)[B
+0a81: move-result-object v1
+0a82: new-instance v3, Lz/gfwbnhvti;
+0a84: iget-object v0, v0, z/oowr->ffxhxfettt:Ljava/lang/Object;
+0a86: check-cast v0, Lz/w5;
+0a88: sget-object v4, z/ut->ajdxikfuw:Ljava/util/HashMap;
+0a8a: invoke-virtual {v4,v0}, java/util/HashMap->get(Ljava/lang/Object;)Ljava/lang/Object;
+0a8d: move-result-object v0
+0a8e: check-cast v0, Lz/ayfrdqeyh;
+0a90: invoke-direct {v3,v0}, z/gfwbnhvti-><init>(Lz/ayfrdqeyh;)V
+0a93: new-instance v0, Lz/oj;
+0a95: new-instance v4, Lz/xvi;
+0a97: invoke-direct {v4,v1}, z/ayvgesiiaw-><init>([B)V
+0a9a: const/4 v1, #0
+0a9b: invoke-direct {v0,v3,v4,v2,v1}, z/oj-><init>(Lz/gfwbnhvti;Lz/avhryddcoh;Lz/bidzel;[B)V
+0a9e: return-object v0
+0a9f: instance-of v1, v0, Lz/ym;
+0aa1: if-eqz v1, ->0ac8
+0aa3: check-cast v0, Lz/ym;
+0aa5: iget-object v1, v0, z/ym->fgxivodr:[B
+0aa7: invoke-static {v1}, org/bouncycastle/util/Arrays->clone([B)[B
+0aaa: move-result-object v1
+0aab: new-instance v3, Lz/gfwbnhvti;
+0aad: iget-object v0, v0, z/oowr->ffxhxfettt:Ljava/lang/Object;
+0aaf: check-cast v0, Lz/wm;
+0ab1: sget-object v4, z/ut->ajquo:Ljava/util/HashMap;
+0ab3: invoke-virtual {v4,v0}, java/util/HashMap->get(Ljava/lang/Object;)Ljava/lang/Object;
+0ab6: move-result-object v0
+0ab7: check-cast v0, Lz/ayfrdqeyh;
+0ab9: invoke-direct {v3,v0}, z/gfwbnhvti-><init>(Lz/ayfrdqeyh;)V
+0abc: new-instance v0, Lz/oj;
+0abe: new-instance v4, Lz/xvi;
+0ac0: invoke-direct {v4,v1}, z/ayvgesiiaw-><init>([B)V
+0ac3: const/4 v1, #0
+0ac4: invoke-direct {v0,v3,v4,v2,v1}, z/oj-><init>(Lz/gfwbnhvti;Lz/avhryddcoh;Lz/bidzel;[B)V
+0ac7: return-object v0
+0ac8: instance-of v1, v0, Lz/Wf;
+0aca: if-eqz v1, ->0af1
+0acc: check-cast v0, Lz/Wf;
+0ace: iget-object v1, v0, z/Wf->fgxivodr:[B
+0ad0: invoke-static {v1}, org/bouncycastle/util/Arrays->clone([B)[B
+0ad3: move-result-object v1
+0ad4: new-instance v3, Lz/gfwbnhvti;
+0ad6: iget-object v0, v0, z/oowr->ffxhxfettt:Ljava/lang/Object;
+0ad8: check-cast v0, Lz/Vf;
+0ada: sget-object v4, z/ut->aqgh:Ljava/util/HashMap;
+0adc: invoke-virtual {v4,v0}, java/util/HashMap->get(Ljava/lang/Object;)Ljava/lang/Object;
+0adf: move-result-object v0
+0ae0: check-cast v0, Lz/ayfrdqeyh;
+0ae2: invoke-direct {v3,v0}, z/gfwbnhvti-><init>(Lz/ayfrdqeyh;)V
+0ae5: new-instance v0, Lz/oj;
+0ae7: new-instance v4, Lz/xvi;
+0ae9: invoke-direct {v4,v1}, z/ayvgesiiaw-><init>([B)V
+0aec: const/4 v1, #0
+0aed: invoke-direct {v0,v3,v4,v2,v1}, z/oj-><init>(Lz/gfwbnhvti;Lz/avhryddcoh;Lz/bidzel;[B)V
+0af0: return-object v0
+0af1: instance-of v1, v0, Lz/O3;
+0af3: if-eqz v1, ->0b3c
+0af5: check-cast v0, Lz/O3;
+0af7: new-instance v1, Lz/gfwbnhvti;
+0af9: iget-object v3, v0, z/oowr->ffxhxfettt:Ljava/lang/Object;
+0afb: check-cast v3, Lz/M3;
+0afd: sget-object v4, z/ut->avhryddcoh:Ljava/util/HashMap;
+0aff: invoke-virtual {v4,v3}, java/util/HashMap->get(Ljava/lang/Object;)Ljava/lang/Object;
+0b02: move-result-object v3
+0b03: check-cast v3, Lz/ayfrdqeyh;
+0b05: invoke-direct {v1,v3}, z/gfwbnhvti-><init>(Lz/ayfrdqeyh;)V
+0b08: new-instance v3, Lz/P3;
+0b0a: iget-object v4, v0, z/O3->fgxivodr:[B
+0b0c: invoke-static {v4}, org/bouncycastle/util/Arrays->clone([B)[B
+0b0f: move-result-object v4
+0b10: invoke-direct {v3,v4}, z/P3-><init>([B)V
+0b13: new-instance v4, Lz/N3;
+0b15: iget-object v5, v0, z/O3->fpekqu:[B
+0b17: invoke-static {v5}, org/bouncycastle/util/Arrays->clone([B)[B
+0b1a: move-result-object v5
+0b1b: iget-object v6, v0, z/O3->fpistwzdj:[B
+0b1d: invoke-static {v6}, org/bouncycastle/util/Arrays->clone([B)[B
+0b20: move-result-object v6
+0b21: iget-object v0, v0, z/O3->frw:[B
+0b23: invoke-static {v0}, org/bouncycastle/util/Arrays->clone([B)[B
+0b26: move-result-object v0
+0b27: invoke-direct {v4}, java/lang/Object-><init>()V
+0b2a: const/4 v7, #0
+0b2b: iput v7, v4, z/N3->ffxhxfettt:I
+0b2d: iput-object v5, v4, z/N3->fgxivodr:[B
+0b2f: iput-object v6, v4, z/N3->fpekqu:[B
+0b31: iput-object v0, v4, z/N3->fpistwzdj:[B
+0b33: iput-object v3, v4, z/N3->frw:Lz/P3;
+0b35: new-instance v0, Lz/oj;
+0b37: const/4 v3, #0
+0b38: invoke-direct {v0,v1,v4,v2,v3}, z/oj-><init>(Lz/gfwbnhvti;Lz/avhryddcoh;Lz/bidzel;[B)V
+0b3b: return-object v0
+0b3c: instance-of v1, v0, Lz/lc;
+0b3e: if-eqz v1, ->0b6d
+0b40: check-cast v0, Lz/lc;
+0b42: new-instance v1, Lz/gfwbnhvti;
+0b44: iget-object v3, v0, z/oowr->ffxhxfettt:Ljava/lang/Object;
+0b46: check-cast v3, Lz/kc;
+0b48: sget-object v4, z/ut->bolzggiu:Ljava/util/HashMap;
+0b4a: invoke-virtual {v4,v3}, java/util/HashMap->get(Ljava/lang/Object;)Ljava/lang/Object;
+0b4d: move-result-object v3
+0b4e: check-cast v3, Lz/ayfrdqeyh;
+0b50: invoke-direct {v1,v3}, z/gfwbnhvti-><init>(Lz/ayfrdqeyh;)V
+0b53: iget-object v3, v0, z/lc->fubqnfu:[B
+0b55: invoke-static {v3}, org/bouncycastle/util/Arrays->clone([B)[B
+0b58: move-result-object v3
+0b59: if-nez v3, ->0b66
+0b5b: new-instance v3, Lz/oj;
+0b5d: invoke-virtual {v0}, z/lc->getEncoded()[B
+0b60: move-result-object v0
+0b61: const/4 v4, #0
+0b62: invoke-direct {v3,v1,v0,v2,v4}, z/oj-><init>(Lz/gfwbnhvti;[BLz/bidzel;[B)V
+0b65: return-object v3
+0b66: const/4 v4, #0
+0b67: new-instance v0, Lz/oj;
+0b69: invoke-direct {v0,v1,v3,v2,v4}, z/oj-><init>(Lz/gfwbnhvti;[BLz/bidzel;[B)V
+0b6c: return-object v0
+0b6d: instance-of v1, v0, Lz/Tf;
+0b6f: if-eqz v1, ->0bd0
+0b71: check-cast v0, Lz/Tf;
+0b73: new-instance v1, Lz/ajtwyktop;
+0b75: invoke-direct {v1}, z/ajtwyktop-><init>()V
+0b78: new-instance v3, Lz/xvi;
+0b7a: iget-object v4, v0, z/Tf->fgxivodr:[B
+0b7c: invoke-static {v4}, org/bouncycastle/util/Arrays->clone([B)[B
+0b7f: move-result-object v4
+0b80: invoke-direct {v3,v4}, z/ayvgesiiaw-><init>([B)V
+0b83: invoke-virtual {v1,v3}, z/ajtwyktop->aatfw(Lz/ajquo;)V
+0b86: new-instance v3, Lz/xvi;
+0b88: iget-object v4, v0, z/Tf->fpekqu:[B
+0b8a: invoke-static {v4}, org/bouncycastle/util/Arrays->clone([B)[B
+0b8d: move-result-object v4
+0b8e: invoke-direct {v3,v4}, z/ayvgesiiaw-><init>([B)V
+0b91: invoke-virtual {v1,v3}, z/ajtwyktop->aatfw(Lz/ajquo;)V
+0b94: new-instance v3, Lz/xvi;
+0b96: iget-object v4, v0, z/Tf->fpistwzdj:[B
+0b98: invoke-static {v4}, org/bouncycastle/util/Arrays->clone([B)[B
+0b9b: move-result-object v4
+0b9c: invoke-direct {v3,v4}, z/ayvgesiiaw-><init>([B)V
+0b9f: invoke-virtual {v1,v3}, z/ajtwyktop->aatfw(Lz/ajquo;)V
+0ba2: new-instance v3, Lz/xvi;
+0ba4: iget-object v4, v0, z/Tf->frw:[B
+0ba6: invoke-static {v4}, org/bouncycastle/util/Arrays->clone([B)[B
+0ba9: move-result-object v4
+0baa: invoke-direct {v3,v4}, z/ayvgesiiaw-><init>([B)V
+0bad: invoke-virtual {v1,v3}, z/ajtwyktop->aatfw(Lz/ajquo;)V
+0bb0: new-instance v3, Lz/gfwbnhvti;
+0bb2: iget-object v0, v0, z/oowr->ffxhxfettt:Ljava/lang/Object;
+0bb4: check-cast v0, Lz/Sf;
+0bb6: sget-object v4, z/ut->ay:Ljava/util/HashMap;
+0bb8: invoke-virtual {v4,v0}, java/util/HashMap->get(Ljava/lang/Object;)Ljava/lang/Object;
+0bbb: move-result-object v0
+0bbc: check-cast v0, Lz/ayfrdqeyh;
+0bbe: invoke-direct {v3,v0}, z/gfwbnhvti-><init>(Lz/ayfrdqeyh;)V
+0bc1: new-instance v0, Lz/oj;
+0bc3: new-instance v4, Lz/xzoejdhmbl;
+0bc5: invoke-direct {v4,v1}, z/bfg-><init>(Lz/ajtwyktop;)V
+0bc8: const/4 v1, #-1
+0bc9: iput v1, v4, z/xzoejdhmbl->fpekqu:I
+0bcb: const/4 v1, #0
+0bcc: invoke-direct {v0,v3,v4,v2,v1}, z/oj-><init>(Lz/gfwbnhvti;Lz/avhryddcoh;Lz/bidzel;[B)V
+0bcf: return-object v0
+0bd0: const/4 v1, #0
+0bd1: instance-of v3, v0, Lz/Cn;
+0bd3: if-eqz v3, ->0c36
+0bd5: check-cast v0, Lz/Cn;
+0bd7: new-instance v1, Lz/ajtwyktop;
+0bd9: invoke-direct {v1}, z/ajtwyktop-><init>()V
+0bdc: new-instance v3, Lz/xvi;
+0bde: iget-object v4, v0, z/Cn->fgxivodr:[B
+0be0: invoke-static {v4}, org/bouncycastle/util/Arrays->clone([B)[B
+0be3: move-result-object v4
+0be4: invoke-direct {v3,v4}, z/xvi-><init>([B)V
+0be7: invoke-virtual {v1,v3}, z/ajtwyktop->aatfw(Lz/ajquo;)V
+0bea: new-instance v3, Lz/xvi;
+0bec: invoke-virtual {v0}, z/Cn->afx()[B
+0bef: move-result-object v4
+0bf0: invoke-direct {v3,v4}, z/xvi-><init>([B)V
+0bf3: invoke-virtual {v1,v3}, z/ajtwyktop->aatfw(Lz/ajquo;)V
+0bf6: new-instance v3, Lz/xvi;
+0bf8: invoke-virtual {v0}, z/Cn->ahdpsbxig()[B
+0bfb: move-result-object v4
+0bfc: invoke-direct {v3,v4}, z/xvi-><init>([B)V
+0bff: invoke-virtual {v1,v3}, z/ajtwyktop->aatfw(Lz/ajquo;)V
+0c02: new-instance v3, Lz/xvi;
+0c04: invoke-virtual {v0}, z/Cn->ahf()[B
+0c07: move-result-object v4
+0c08: invoke-direct {v3,v4}, z/xvi-><init>([B)V
+0c0b: invoke-virtual {v1,v3}, z/ajtwyktop->aatfw(Lz/ajquo;)V
+0c0e: new-instance v3, Lz/xvi;
+0c10: invoke-virtual {v0}, z/Cn->agdkcbl()[B
+0c13: move-result-object v4
+0c14: invoke-direct {v3,v4}, z/xvi-><init>([B)V
+0c17: invoke-virtual {v1,v3}, z/ajtwyktop->aatfw(Lz/ajquo;)V
+0c1a: new-instance v3, Lz/gfwbnhvti;
+0c1c: invoke-virtual {v0}, z/oowr->afsjusblk()Lz/Bn;
+0c1f: move-result-object v0
+0c20: sget-object v4, z/ut->ayvgesiiaw:Ljava/util/HashMap;
+0c22: invoke-virtual {v4,v0}, java/util/HashMap->get(Ljava/lang/Object;)Ljava/lang/Object;
+0c25: move-result-object v0
+0c26: check-cast v0, Lz/ayfrdqeyh;
+0c28: invoke-direct {v3,v0}, z/gfwbnhvti-><init>(Lz/ayfrdqeyh;)V
+0c2b: new-instance v0, Lz/oj;
+0c2d: new-instance v4, Lz/xzoejdhmbl;
+0c2f: invoke-direct {v4,v1}, z/xzoejdhmbl-><init>(Lz/ajtwyktop;)V
+0c32: invoke-direct {v0,v3,v4,v2}, z/oj-><init>(Lz/gfwbnhvti;Lz/bd;Lz/bidzel;)V
+0c35: return-object v0
+0c36: instance-of v3, v0, Lz/Yb;
+0c38: if-eqz v3, ->0c8f
+0c3a: check-cast v0, Lz/Yb;
+0c3c: new-instance v3, Lz/gfwbnhvti;
+0c3e: invoke-virtual {v0}, z/oowr->adwzbugqk()Lz/Xb;
+0c41: move-result-object v4
+0c42: sget-object v5, z/ut->bsocljmojg:Ljava/util/HashMap;
+0c44: invoke-virtual {v5,v4}, java/util/HashMap->get(Ljava/lang/Object;)Ljava/lang/Object;
+0c47: move-result-object v4
+0c48: check-cast v4, Lz/ayfrdqeyh;
+0c4a: invoke-direct {v3,v4}, z/gfwbnhvti-><init>(Lz/ayfrdqeyh;)V
+0c4d: iget-object v4, v0, z/Yb->fxjvw:[B
+0c4f: invoke-static {v4}, org/bouncycastle/util/Arrays->clone([B)[B
+0c52: move-result-object v4
+0c53: if-nez v4, ->0c73
+0c55: iget-object v4, v0, z/Yb->futhmnkn:[B
+0c57: if-nez v4, ->0c5a
+0c59: goto ->0c65
+0c5a: new-instance v1, Lz/bc;
+0c5c: iget-object v5, v0, z/oowr->ffxhxfettt:Ljava/lang/Object;
+0c5e: check-cast v5, Lz/Xb;
+0c60: iget-object v6, v0, z/Yb->fgxivodr:[B
+0c62: invoke-direct {v1,v5,v6,v4}, z/bc-><init>(Lz/Xb;[B[B)V
+0c65: new-instance v4, Lz/oj;
+0c67: invoke-virtual {v0}, z/Yb->getEncoded()[B
+0c6a: move-result-object v0
+0c6b: invoke-virtual {v1}, z/bc->getEncoded()[B
+0c6e: move-result-object v1
+0c6f: invoke-direct {v4,v3,v0,v2,v1}, z/oj-><init>(Lz/gfwbnhvti;[BLz/bidzel;[B)V
+0c72: return-object v4
+0c73: iget-object v1, v0, z/Yb->futhmnkn:[B
+0c75: if-nez v1, ->0c78
+0c77: goto ->0c83
+0c78: new-instance v4, Lz/bc;
+0c7a: iget-object v5, v0, z/oowr->ffxhxfettt:Ljava/lang/Object;
+0c7c: check-cast v5, Lz/Xb;
+0c7e: iget-object v6, v0, z/Yb->fgxivodr:[B
+0c80: invoke-direct {v4,v5,v6,v1}, z/bc-><init>(Lz/Xb;[B[B)V
+0c83: new-instance v1, Lz/oj;
+0c85: iget-object v0, v0, z/Yb->fxjvw:[B
+0c87: invoke-static {v0}, org/bouncycastle/util/Arrays->clone([B)[B
+0c8a: move-result-object v0
+0c8b: invoke-direct {v1,v3,v0,v2}, z/oj-><init>(Lz/gfwbnhvti;[BLz/bidzel;)V
+0c8e: return-object v1
+0c8f: instance-of v1, v0, Lz/d1;
+0c91: if-eqz v1, ->0cc1
+0c93: check-cast v0, Lz/d1;
+0c95: new-instance v1, Lz/gfwbnhvti;
+0c97: invoke-virtual {v0}, z/oowr->abwuff()Lz/c1;
+0c9a: move-result-object v3
+0c9b: sget-object v4, z/ut->bcllp:Ljava/util/HashMap;
+0c9d: invoke-virtual {v4,v3}, java/util/HashMap->get(Ljava/lang/Object;)Ljava/lang/Object;
+0ca0: move-result-object v3
+0ca1: check-cast v3, Lz/ayfrdqeyh;
+0ca3: invoke-direct {v1,v3}, z/gfwbnhvti-><init>(Lz/ayfrdqeyh;)V
+0ca6: invoke-virtual {v0}, z/d1->afx()Lz/e1;
+0ca9: move-result-object v3
+0caa: new-instance v4, Lz/oj;
+0cac: new-instance v5, Lz/xvi;
+0cae: invoke-virtual {v0}, z/d1->getEncoded()[B
+0cb1: move-result-object v0
+0cb2: invoke-direct {v5,v0}, z/xvi-><init>([B)V
+0cb5: iget-object v0, v3, z/e1->fgxivodr:[B
+0cb7: iget-object v3, v3, z/e1->fpekqu:[B
+0cb9: invoke-static {v0,v3}, org/bouncycastle/util/Arrays->concatenate([B[B)[B
+0cbc: move-result-object v0
+0cbd: invoke-direct {v4,v1,v5,v2,v0}, z/oj-><init>(Lz/gfwbnhvti;Lz/avhryddcoh;Lz/bidzel;[B)V
+0cc0: return-object v4
+0cc1: instance-of v1, v0, Lz/opzkfooe;
+0cc3: if-eqz v1, ->0ced
+0cc5: check-cast v0, Lz/opzkfooe;
+0cc7: new-instance v1, Lz/gfwbnhvti;
+0cc9: invoke-virtual {v0}, z/oowr->aatfw()Lz/opysrxn;
+0ccc: move-result-object v3
+0ccd: sget-object v4, z/ut->bej:Ljava/util/HashMap;
+0ccf: invoke-virtual {v4,v3}, java/util/HashMap->get(Ljava/lang/Object;)Ljava/lang/Object;
+0cd2: move-result-object v3
+0cd3: check-cast v3, Lz/ayfrdqeyh;
+0cd5: invoke-direct {v1,v3}, z/gfwbnhvti-><init>(Lz/ayfrdqeyh;)V
+0cd8: iget-object v3, v0, z/opzkfooe->fgxivodr:[B
+0cda: iget-object v4, v0, z/opzkfooe->fpekqu:[B
+0cdc: iget-object v0, v0, z/opzkfooe->fpistwzdj:[B
+0cde: invoke-static {v3,v4,v0}, org/bouncycastle/util/Arrays->concatenate([B[B[B)[B
+0ce1: move-result-object v0
+0ce2: new-instance v3, Lz/oj;
+0ce4: new-instance v4, Lz/xvi;
+0ce6: invoke-direct {v4,v0}, z/xvi-><init>([B)V
+0ce9: invoke-direct {v3,v1,v4,v2}, z/oj-><init>(Lz/gfwbnhvti;Lz/bd;Lz/bidzel;)V
+0cec: return-object v3
+0ced: instance-of v1, v0, Lz/P6;
+0cef: if-eqz v1, ->0d13
+0cf1: check-cast v0, Lz/P6;
+0cf3: new-instance v1, Lz/gfwbnhvti;
+0cf5: invoke-virtual {v0}, z/oowr->acgpossk()Lz/O6;
+0cf8: move-result-object v3
+0cf9: sget-object v4, z/ut->bfg:Ljava/util/HashMap;
+0cfb: invoke-virtual {v4,v3}, java/util/HashMap->get(Ljava/lang/Object;)Ljava/lang/Object;
+0cfe: move-result-object v3
+0cff: check-cast v3, Lz/ayfrdqeyh;
+0d01: invoke-direct {v1,v3}, z/gfwbnhvti-><init>(Lz/ayfrdqeyh;)V
+0d04: invoke-virtual {v0}, z/P6->getEncoded()[B
+0d07: move-result-object v0
+0d08: new-instance v3, Lz/oj;
+0d0a: new-instance v4, Lz/xvi;
+0d0c: invoke-direct {v4,v0}, z/xvi-><init>([B)V
+0d0f: invoke-direct {v3,v1,v4,v2}, z/oj-><init>(Lz/gfwbnhvti;Lz/bd;Lz/bidzel;)V
+0d12: return-object v3
+0d13: instance-of v1, v0, Lz/kk;
+0d15: if-eqz v1, ->0d39
+0d17: check-cast v0, Lz/kk;
+0d19: new-instance v1, Lz/gfwbnhvti;
+0d1b: invoke-virtual {v0}, z/oowr->afiwz()Lz/jk;
+0d1e: move-result-object v3
+0d1f: sget-object v4, z/ut->bjbfx:Ljava/util/HashMap;
+0d21: invoke-virtual {v4,v3}, java/util/HashMap->get(Ljava/lang/Object;)Ljava/lang/Object;
+0d24: move-result-object v3
+0d25: check-cast v3, Lz/ayfrdqeyh;
+0d27: invoke-direct {v1,v3}, z/gfwbnhvti-><init>(Lz/ayfrdqeyh;)V
+0d2a: invoke-virtual {v0}, z/kk->getEncoded()[B
+0d2d: move-result-object v0
+0d2e: new-instance v3, Lz/oj;
+0d30: new-instance v4, Lz/xvi;
+0d32: invoke-direct {v4,v0}, z/xvi-><init>([B)V
+0d35: invoke-direct {v3,v1,v4,v2}, z/oj-><init>(Lz/gfwbnhvti;Lz/bd;Lz/bidzel;)V
+0d38: return-object v3
+0d39: new-instance v0, Ljava/io/IOException;
+0d3b: const-string v1, 'key parameters not recognized'
+0d3d: invoke-direct {v0,v1}, java/io/IOException-><init>(Ljava/lang/String;)V
+0d40: throw v0
+
+### z/gx->bsocljmojg(I)S  [insns=0x5f61a units=12 gap=12 bad=0]
+0000: const v0, #62209
+0003: mul-int/2addr v0, v1
+0004: int-to-short v0, v0
+0005: mul-int/lit16 v0, v0, #3329
+0007: sub-int/2addr v1, v0
+0008: shr-int/lit8 v1, v1, #16
+000a: int-to-short v1, v1
+000b: return v1
+
+### z/gx->cgokpq(Ljava/io/ByteArrayOutputStream;[B[Lz/O0;)Z  [insns=0x5f632 units=899 gap=988 bad=0]
+0000: move-object/from16 v0, v19
+0002: move-object/from16 v1, v20
+0004: move-object/from16 v2, v21
+0006: sget-object v3, z/zkbhv->afx:[B
+0008: sget-object v4, z/zkbhv->afsjusblk:[B
+000a: sget-object v5, z/zkbhv->acgpossk:[B
+000c: invoke-static {v1,v5}, java/util/Arrays->equals([B[B)Z
+000f: move-result v6
+0010: const/4 v7, #4
+0011: const/4 v8, #0
+0012: const/4 v9, #1
+0013: if-eqz v6, ->025c
+0015: new-instance v1, Ljava/util/ArrayList;
+0017: const/4 v3, #3
+0018: invoke-direct {v1,v3}, java/util/ArrayList-><init>(I)V
+001b: new-instance v4, Ljava/util/ArrayList;
+001d: invoke-direct {v4,v3}, java/util/ArrayList-><init>(I)V
+0020: new-instance v6, Ljava/io/ByteArrayOutputStream;
+0022: invoke-direct {v6}, java/io/ByteArrayOutputStream-><init>()V
+0025: array-length v10, v2
+0026: invoke-static {v6,v10}, z/Yh->bsu(Ljava/io/ByteArrayOutputStream;I)V
+0029: const/4 v10, #2
+002a: move v11, v8
+002b: move v12, v10
+002c: array-length v13, v2
+002d: if-ge v11, v13, ->0065
+002f: aget-object v13, v2, v11
+0031: iget-wide v14, v13, z/O0->acgpossk:J
+0033: invoke-static {v6,v14,v15,v7}, z/Yh->bsocljmojg(Ljava/io/ByteArrayOutputStream;JI)V
+0036: iget-wide v14, v13, z/O0->adwzbugqk:J
+0038: invoke-static {v6,v14,v15,v7}, z/Yh->bsocljmojg(Ljava/io/ByteArrayOutputStream;JI)V
+003b: iget v14, v13, z/O0->afx:I
+003d: int-to-long v14, v14
+003e: invoke-static {v6,v14,v15,v7}, z/Yh->bsocljmojg(Ljava/io/ByteArrayOutputStream;JI)V
+0041: iget-object v14, v13, z/O0->aatfw:Ljava/lang/String;
+0043: iget-object v13, v13, z/O0->abwuff:Ljava/lang/String;
+0045: invoke-static {v14,v13,v5}, z/gx->bcllp(Ljava/lang/String;Ljava/lang/String;[B)Ljava/lang/String;
+0048: move-result-object v13
+0049: add-int/lit8 v12, v12, #14
+004b: sget-object v14, java/nio/charset/StandardCharsets->UTF_8:Ljava/nio/charset/Charset;
+004d: invoke-virtual {v13,v14}, java/lang/String->getBytes(Ljava/nio/charset/Charset;)[B
+0050: move-result-object v15
+0051: array-length v15, v15
+0052: invoke-static {v6,v15}, z/Yh->bsu(Ljava/io/ByteArrayOutputStream;I)V
+0055: add-int/2addr v12, v15
+0056: invoke-virtual {v13,v14}, java/lang/String->getBytes(Ljava/nio/charset/Charset;)[B
+0059: move-result-object v13
+005a: invoke-virtual {v6,v13}, java/io/OutputStream->write([B)V
+005d: add-int/lit8 v11, v11, #1
+005f: goto ->002c
+0060: move-object v1, v0
+0061: goto/16 ->0253
+0063: move-exception v0
+0064: goto ->0060
+0065: invoke-virtual {v6}, java/io/ByteArrayOutputStream->toByteArray()[B
+0068: move-result-object v5
+0069: array-length v11, v5
+006a: const-string v13, ', does not match actual size '
+006c: const-string v14, 'Expected size '
+006e: if-ne v12, v11, ->0237
+0070: new-instance v11, Lz/Rv;
+0072: invoke-direct {v11,v8,v5,v9}, z/Rv-><init>(Z[BI)V
+0075: invoke-virtual {v6}, java/io/ByteArrayOutputStream->close()V
+0078: invoke-virtual {v1,v11}, java/util/ArrayList->add(Ljava/lang/Object;)Z
+007b: new-instance v5, Ljava/io/ByteArrayOutputStream;
+007d: invoke-direct {v5}, java/io/ByteArrayOutputStream-><init>()V
+0080: move v6, v8
+0081: move v11, v6
+0082: array-length v12, v2
+0083: if-ge v6, v12, ->00b8
+0085: aget-object v12, v2, v6
+0087: invoke-static {v5,v6}, z/Yh->bsu(Ljava/io/ByteArrayOutputStream;I)V
+008a: add-int/lit8 v11, v11, #4
+008c: iget v15, v12, z/O0->afiwz:I
+008e: invoke-static {v5,v15}, z/Yh->bsu(Ljava/io/ByteArrayOutputStream;I)V
+0091: iget v15, v12, z/O0->afiwz:I
+0093: mul-int/2addr v15, v10
+0094: add-int/2addr v11, v15
+0095: iget-object v12, v12, z/O0->agdkcbl:[I
+0097: array-length v15, v12
+0098: move/from16 v16, v8
+009a: move/from16 v20, v10
+009c: move/from16 v10, v16
+009e: if-ge v10, v15, ->00ad
+00a0: aget v17, v12, v10
+00a2: sub-int v8, v17, v16
+00a4: invoke-static {v5,v8}, z/Yh->bsu(Ljava/io/ByteArrayOutputStream;I)V
+00a7: add-int/lit8 v10, v10, #1
+00a9: move/from16 v16, v17
+00ab: const/4 v8, #0
+00ac: goto ->009e
+00ad: add-int/lit8 v6, v6, #1
+00af: move/from16 v10, v20
+00b1: const/4 v8, #0
+00b2: goto ->0082
+00b3: move-object v1, v0
+00b4: goto/16 ->022e
+00b6: move-exception v0
+00b7: goto ->00b3
+00b8: move/from16 v20, v10
+00ba: invoke-virtual {v5}, java/io/ByteArrayOutputStream->toByteArray()[B
+00bd: move-result-object v6
+00be: array-length v8, v6
+00bf: if-ne v11, v8, ->0212
+00c1: new-instance v8, Lz/Rv;
+00c3: invoke-direct {v8,v9,v6,v3}, z/Rv-><init>(Z[BI)V
+00c6: invoke-virtual {v5}, java/io/ByteArrayOutputStream->close()V
+00c9: invoke-virtual {v1,v8}, java/util/ArrayList->add(Ljava/lang/Object;)Z
+00cc: new-instance v3, Ljava/io/ByteArrayOutputStream;
+00ce: invoke-direct {v3}, java/io/ByteArrayOutputStream-><init>()V
+00d1: const/4 v5, #0
+00d2: const/4 v6, #0
+00d3: array-length v8, v2
+00d4: if-ge v5, v8, ->0152
+00d6: aget-object v8, v2, v5
+00d8: iget-object v10, v8, z/O0->ahdpsbxig:Ljava/util/TreeMap;
+00da: invoke-virtual {v10}, java/util/TreeMap->entrySet()Ljava/util/Set;
+00dd: move-result-object v10
+00de: invoke-interface {v10}, java/util/Set->iterator()Ljava/util/Iterator;
+00e1: move-result-object v10
+00e2: const/4 v11, #0
+00e3: invoke-interface {v10}, java/util/Iterator->hasNext()Z
+00e6: move-result v12
+00e7: if-eqz v12, ->00fb
+00e9: invoke-interface {v10}, java/util/Iterator->next()Ljava/lang/Object;
+00ec: move-result-object v12
+00ed: check-cast v12, Ljava/util/Map$Entry;
+00ef: invoke-interface {v12}, java/util/Map$Entry->getValue()Ljava/lang/Object;
+00f2: move-result-object v12
+00f3: check-cast v12, Ljava/lang/Integer;
+00f5: invoke-virtual {v12}, java/lang/Integer->intValue()I
+00f8: move-result v12
+00f9: or-int/2addr v11, v12
+00fa: goto ->00e3
+00fb: new-instance v10, Ljava/io/ByteArrayOutputStream;
+00fd: invoke-direct {v10}, java/io/ByteArrayOutputStream-><init>()V
+0100: invoke-static {v10,v8}, z/gx->cl(Ljava/io/ByteArrayOutputStream;Lz/O0;)V
+0103: invoke-virtual {v10}, java/io/ByteArrayOutputStream->toByteArray()[B
+0106: move-result-object v12
+0107: invoke-virtual {v10}, java/io/ByteArrayOutputStream->close()V
+010a: new-instance v10, Ljava/io/ByteArrayOutputStream;
+010c: invoke-direct {v10}, java/io/ByteArrayOutputStream-><init>()V
+010f: invoke-static {v10,v8}, z/gx->cnuu(Ljava/io/ByteArrayOutputStream;Lz/O0;)V
+0112: invoke-virtual {v10}, java/io/ByteArrayOutputStream->toByteArray()[B
+0115: move-result-object v8
+0116: invoke-virtual {v10}, java/io/ByteArrayOutputStream->close()V
+0119: invoke-static {v3,v5}, z/Yh->bsu(Ljava/io/ByteArrayOutputStream;I)V
+011c: array-length v10, v12
+011d: add-int/lit8 v10, v10, #2
+011f: array-length v15, v8
+0120: add-int/2addr v10, v15
+0121: add-int/lit8 v6, v6, #6
+0123: move v15, v5
+0124: move/from16 v16, v6
+0126: int-to-long v5, v10
+0127: invoke-static {v3,v5,v6,v7}, z/Yh->bsocljmojg(Ljava/io/ByteArrayOutputStream;JI)V
+012a: invoke-static {v3,v11}, z/Yh->bsu(Ljava/io/ByteArrayOutputStream;I)V
+012d: invoke-virtual {v3,v12}, java/io/OutputStream->write([B)V
+0130: invoke-virtual {v3,v8}, java/io/OutputStream->write([B)V
+0133: add-int v6, v16, v10
+0135: add-int/lit8 v5, v15, #1
+0137: goto ->00d3
+0138: move-exception v0
+0139: move-object v1, v0
+013a: goto/16 ->0209
+013c: move-exception v0
+013d: move-object v1, v0
+013e: invoke-virtual {v10}, java/io/ByteArrayOutputStream->close()V
+0141: goto ->0146
+0142: move-exception v0
+0143: invoke-virtual {v1,v0}, java/lang/Throwable->addSuppressed(Ljava/lang/Throwable;)V
+0146: throw v1
+0147: move-exception v0
+0148: move-object v1, v0
+0149: invoke-virtual {v10}, java/io/ByteArrayOutputStream->close()V
+014c: goto ->0151
+014d: move-exception v0
+014e: invoke-virtual {v1,v0}, java/lang/Throwable->addSuppressed(Ljava/lang/Throwable;)V
+0151: throw v1
+0152: invoke-virtual {v3}, java/io/ByteArrayOutputStream->toByteArray()[B
+0155: move-result-object v2
+0156: array-length v5, v2
+0157: if-ne v6, v5, ->01ed
+0159: new-instance v5, Lz/Rv;
+015b: invoke-direct {v5,v9,v2,v7}, z/Rv-><init>(Z[BI)V
+015e: invoke-virtual {v3}, java/io/ByteArrayOutputStream->close()V
+0161: invoke-virtual {v1,v5}, java/util/ArrayList->add(Ljava/lang/Object;)Z
+0164: int-to-long v2, v7
+0165: add-long/2addr v2, v2
+0166: const-wide/16 v5, #4
+0168: add-long/2addr v2, v5
+0169: invoke-virtual {v1}, java/util/ArrayList->size()I
+016c: move-result v5
+016d: mul-int/lit8 v5, v5, #16
+016f: int-to-long v5, v5
+0170: add-long/2addr v2, v5
+0171: invoke-virtual {v1}, java/util/ArrayList->size()I
+0174: move-result v5
+0175: int-to-long v5, v5
+0176: invoke-static {v0,v5,v6,v7}, z/Yh->bsocljmojg(Ljava/io/ByteArrayOutputStream;JI)V
+0179: const/4 v5, #0
+017a: invoke-virtual {v1}, java/util/ArrayList->size()I
+017d: move-result v6
+017e: if-ge v5, v6, ->01da
+0180: invoke-virtual {v1,v5}, java/util/ArrayList->get(I)Ljava/lang/Object;
+0183: move-result-object v6
+0184: check-cast v6, Lz/Rv;
+0186: iget v8, v6, z/Rv->aatfw:I
+0188: iget-object v10, v6, z/Rv->abwuff:[B
+018a: const/4 v11, #1
+018b: if-eq v8, v11, ->01a7
+018d: const/4 v11, #2
+018e: if-eq v8, v11, ->01a4
+0190: const/4 v11, #3
+0191: if-eq v8, v11, ->01a1
+0193: const/4 v11, #4
+0194: if-eq v8, v11, ->019e
+0196: const/4 v11, #5
+0197: if-ne v8, v11, ->019c
+0199: const-wide/16 v11, #4
+019b: goto ->01a9
+019c: const/4 v0, #0
+019d: throw v0
+019e: const-wide/16 v11, #3
+01a0: goto ->01a9
+01a1: const-wide/16 v11, #2
+01a3: goto ->01a9
+01a4: const-wide/16 v11, #1
+01a6: goto ->01a9
+01a7: const-wide/16 v11, #0
+01a9: invoke-static {v0,v11,v12,v7}, z/Yh->bsocljmojg(Ljava/io/ByteArrayOutputStream;JI)V
+01ac: invoke-static {v0,v2,v3,v7}, z/Yh->bsocljmojg(Ljava/io/ByteArrayOutputStream;JI)V
+01af: iget-boolean v6, v6, z/Rv->acgpossk:Z
+01b1: if-eqz v6, ->01c8
+01b3: array-length v6, v10
+01b4: int-to-long v11, v6
+01b5: invoke-static {v10}, z/Yh->ahdpsbxig([B)[B
+01b8: move-result-object v6
+01b9: invoke-virtual {v4,v6}, java/util/ArrayList->add(Ljava/lang/Object;)Z
+01bc: array-length v8, v6
+01bd: int-to-long v13, v8
+01be: invoke-static {v0,v13,v14,v7}, z/Yh->bsocljmojg(Ljava/io/ByteArrayOutputStream;JI)V
+01c1: invoke-static {v0,v11,v12,v7}, z/Yh->bsocljmojg(Ljava/io/ByteArrayOutputStream;JI)V
+01c4: array-length v6, v6
+01c5: int-to-long v10, v6
+01c6: add-long/2addr v2, v10
+01c7: goto ->01d7
+01c8: invoke-virtual {v4,v10}, java/util/ArrayList->add(Ljava/lang/Object;)Z
+01cb: array-length v6, v10
+01cc: int-to-long v11, v6
+01cd: invoke-static {v0,v11,v12,v7}, z/Yh->bsocljmojg(Ljava/io/ByteArrayOutputStream;JI)V
+01d0: const-wide/16 v11, #0
+01d2: invoke-static {v0,v11,v12,v7}, z/Yh->bsocljmojg(Ljava/io/ByteArrayOutputStream;JI)V
+01d5: array-length v6, v10
+01d6: goto ->01c5
+01d7: add-int/lit8 v5, v5, #1
+01d9: goto ->017a
+01da: const/4 v8, #0
+01db: invoke-virtual {v4}, java/util/ArrayList->size()I
+01de: move-result v1
+01df: if-ge v8, v1, ->037f
+01e1: invoke-virtual {v4,v8}, java/util/ArrayList->get(I)Ljava/lang/Object;
+01e4: move-result-object v1
+01e5: check-cast v1, [B
+01e7: invoke-virtual {v0,v1}, java/io/OutputStream->write([B)V
+01ea: add-int/lit8 v8, v8, #1
+01ec: goto ->01db
+01ed: new-instance v0, Ljava/lang/StringBuilder;
+01ef: invoke-direct {v0}, java/lang/StringBuilder-><init>()V
+01f2: invoke-virtual {v0,v14}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+01f5: invoke-virtual {v0,v6}, java/lang/StringBuilder->append(I)Ljava/lang/StringBuilder;
+01f8: invoke-virtual {v0,v13}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+01fb: array-length v1, v2
+01fc: invoke-virtual {v0,v1}, java/lang/StringBuilder->append(I)Ljava/lang/StringBuilder;
+01ff: invoke-virtual {v0}, java/lang/StringBuilder->toString()Ljava/lang/String;
+0202: move-result-object v0
+0203: new-instance v1, Ljava/lang/IllegalStateException;
+0205: invoke-direct {v1,v0}, java/lang/IllegalStateException-><init>(Ljava/lang/String;)V
+0208: throw v1
+0209: invoke-virtual {v3}, java/io/ByteArrayOutputStream->close()V
+020c: goto ->0211
+020d: move-exception v0
+020e: invoke-virtual {v1,v0}, java/lang/Throwable->addSuppressed(Ljava/lang/Throwable;)V
+0211: throw v1
+0212: new-instance v0, Ljava/lang/StringBuilder;
+0214: invoke-direct {v0}, java/lang/StringBuilder-><init>()V
+0217: invoke-virtual {v0,v14}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+021a: invoke-virtual {v0,v11}, java/lang/StringBuilder->append(I)Ljava/lang/StringBuilder;
+021d: invoke-virtual {v0,v13}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0220: array-length v1, v6
+0221: invoke-virtual {v0,v1}, java/lang/StringBuilder->append(I)Ljava/lang/StringBuilder;
+0224: invoke-virtual {v0}, java/lang/StringBuilder->toString()Ljava/lang/String;
+0227: move-result-object v0
+0228: new-instance v1, Ljava/lang/IllegalStateException;
+022a: invoke-direct {v1,v0}, java/lang/IllegalStateException-><init>(Ljava/lang/String;)V
+022d: throw v1
+022e: invoke-virtual {v5}, java/io/ByteArrayOutputStream->close()V
+0231: goto ->0236
+0232: move-exception v0
+0233: invoke-virtual {v1,v0}, java/lang/Throwable->addSuppressed(Ljava/lang/Throwable;)V
+0236: throw v1
+0237: new-instance v0, Ljava/lang/StringBuilder;
+0239: invoke-direct {v0}, java/lang/StringBuilder-><init>()V
+023c: invoke-virtual {v0,v14}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+023f: invoke-virtual {v0,v12}, java/lang/StringBuilder->append(I)Ljava/lang/StringBuilder;
+0242: invoke-virtual {v0,v13}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0245: array-length v1, v5
+0246: invoke-virtual {v0,v1}, java/lang/StringBuilder->append(I)Ljava/lang/StringBuilder;
+0249: invoke-virtual {v0}, java/lang/StringBuilder->toString()Ljava/lang/String;
+024c: move-result-object v0
+024d: new-instance v1, Ljava/lang/IllegalStateException;
+024f: invoke-direct {v1,v0}, java/lang/IllegalStateException-><init>(Ljava/lang/String;)V
+0252: throw v1
+0253: invoke-virtual {v6}, java/io/ByteArrayOutputStream->close()V
+0256: goto ->025b
+0257: move-exception v0
+0258: invoke-virtual {v1,v0}, java/lang/Throwable->addSuppressed(Ljava/lang/Throwable;)V
+025b: throw v1
+025c: sget-object v5, z/zkbhv->adwzbugqk:[B
+025e: invoke-static {v1,v5}, java/util/Arrays->equals([B[B)Z
+0261: move-result v6
+0262: if-eqz v6, ->027f
+0264: invoke-static {v2,v5}, z/gx->awabjxeyau([Lz/O0;[B)[B
+0267: move-result-object v1
+0268: array-length v2, v2
+0269: int-to-long v2, v2
+026a: invoke-static {v0,v2,v3,v9}, z/Yh->bsocljmojg(Ljava/io/ByteArrayOutputStream;JI)V
+026d: array-length v2, v1
+026e: int-to-long v2, v2
+026f: invoke-static {v0,v2,v3,v7}, z/Yh->bsocljmojg(Ljava/io/ByteArrayOutputStream;JI)V
+0272: invoke-static {v1}, z/Yh->ahdpsbxig([B)[B
+0275: move-result-object v1
+0276: array-length v2, v1
+0277: int-to-long v2, v2
+0278: invoke-static {v0,v2,v3,v7}, z/Yh->bsocljmojg(Ljava/io/ByteArrayOutputStream;JI)V
+027b: invoke-virtual {v0,v1}, java/io/OutputStream->write([B)V
+027e: return v9
+027f: invoke-static {v1,v4}, java/util/Arrays->equals([B[B)Z
+0282: move-result v5
+0283: if-eqz v5, ->02f2
+0285: array-length v1, v2
+0286: int-to-long v5, v1
+0287: invoke-static {v0,v5,v6,v9}, z/Yh->bsocljmojg(Ljava/io/ByteArrayOutputStream;JI)V
+028a: array-length v1, v2
+028b: const/4 v3, #0
+028c: if-ge v3, v1, ->037f
+028e: aget-object v5, v2, v3
+0290: iget-object v6, v5, z/O0->ahdpsbxig:Ljava/util/TreeMap;
+0292: invoke-virtual {v6}, java/util/TreeMap->size()I
+0295: move-result v6
+0296: mul-int/2addr v6, v7
+0297: iget-object v8, v5, z/O0->aatfw:Ljava/lang/String;
+0299: iget-object v10, v5, z/O0->abwuff:Ljava/lang/String;
+029b: invoke-static {v8,v10,v4}, z/gx->bcllp(Ljava/lang/String;Ljava/lang/String;[B)Ljava/lang/String;
+029e: move-result-object v8
+029f: sget-object v10, java/nio/charset/StandardCharsets->UTF_8:Ljava/nio/charset/Charset;
+02a1: invoke-virtual {v8,v10}, java/lang/String->getBytes(Ljava/nio/charset/Charset;)[B
+02a4: move-result-object v11
+02a5: array-length v11, v11
+02a6: invoke-static {v0,v11}, z/Yh->bsu(Ljava/io/ByteArrayOutputStream;I)V
+02a9: iget-object v11, v5, z/O0->agdkcbl:[I
+02ab: array-length v11, v11
+02ac: invoke-static {v0,v11}, z/Yh->bsu(Ljava/io/ByteArrayOutputStream;I)V
+02af: int-to-long v11, v6
+02b0: invoke-static {v0,v11,v12,v7}, z/Yh->bsocljmojg(Ljava/io/ByteArrayOutputStream;JI)V
+02b3: iget-wide v11, v5, z/O0->acgpossk:J
+02b5: invoke-static {v0,v11,v12,v7}, z/Yh->bsocljmojg(Ljava/io/ByteArrayOutputStream;JI)V
+02b8: invoke-virtual {v8,v10}, java/lang/String->getBytes(Ljava/nio/charset/Charset;)[B
+02bb: move-result-object v6
+02bc: invoke-virtual {v0,v6}, java/io/OutputStream->write([B)V
+02bf: iget-object v6, v5, z/O0->ahdpsbxig:Ljava/util/TreeMap;
+02c1: invoke-virtual {v6}, java/util/TreeMap->keySet()Ljava/util/Set;
+02c4: move-result-object v6
+02c5: invoke-interface {v6}, java/util/Set->iterator()Ljava/util/Iterator;
+02c8: move-result-object v6
+02c9: invoke-interface {v6}, java/util/Iterator->hasNext()Z
+02cc: move-result v8
+02cd: if-eqz v8, ->02e1
+02cf: invoke-interface {v6}, java/util/Iterator->next()Ljava/lang/Object;
+02d2: move-result-object v8
+02d3: check-cast v8, Ljava/lang/Integer;
+02d5: invoke-virtual {v8}, java/lang/Integer->intValue()I
+02d8: move-result v8
+02d9: invoke-static {v0,v8}, z/Yh->bsu(Ljava/io/ByteArrayOutputStream;I)V
+02dc: const/4 v8, #0
+02dd: invoke-static {v0,v8}, z/Yh->bsu(Ljava/io/ByteArrayOutputStream;I)V
+02e0: goto ->02c9
+02e1: iget-object v5, v5, z/O0->agdkcbl:[I
+02e3: array-length v6, v5
+02e4: const/4 v8, #0
+02e5: if-ge v8, v6, ->02ef
+02e7: aget v10, v5, v8
+02e9: invoke-static {v0,v10}, z/Yh->bsu(Ljava/io/ByteArrayOutputStream;I)V
+02ec: add-int/lit8 v8, v8, #1
+02ee: goto ->02e5
+02ef: add-int/lit8 v3, v3, #1
+02f1: goto ->028c
+02f2: sget-object v4, z/zkbhv->afiwz:[B
+02f4: invoke-static {v1,v4}, java/util/Arrays->equals([B[B)Z
+02f7: move-result v5
+02f8: if-eqz v5, ->0315
+02fa: invoke-static {v2,v4}, z/gx->awabjxeyau([Lz/O0;[B)[B
+02fd: move-result-object v1
+02fe: array-length v2, v2
+02ff: int-to-long v2, v2
+0300: invoke-static {v0,v2,v3,v9}, z/Yh->bsocljmojg(Ljava/io/ByteArrayOutputStream;JI)V
+0303: array-length v2, v1
+0304: int-to-long v2, v2
+0305: invoke-static {v0,v2,v3,v7}, z/Yh->bsocljmojg(Ljava/io/ByteArrayOutputStream;JI)V
+0308: invoke-static {v1}, z/Yh->ahdpsbxig([B)[B
+030b: move-result-object v1
+030c: array-length v2, v1
+030d: int-to-long v2, v2
+030e: invoke-static {v0,v2,v3,v7}, z/Yh->bsocljmojg(Ljava/io/ByteArrayOutputStream;JI)V
+0311: invoke-virtual {v0,v1}, java/io/OutputStream->write([B)V
+0314: return v9
+0315: invoke-static {v1,v3}, java/util/Arrays->equals([B[B)Z
+0318: move-result v1
+0319: if-eqz v1, ->0380
+031b: array-length v1, v2
+031c: invoke-static {v0,v1}, z/Yh->bsu(Ljava/io/ByteArrayOutputStream;I)V
+031f: array-length v1, v2
+0320: const/4 v8, #0
+0321: if-ge v8, v1, ->037f
+0323: aget-object v4, v2, v8
+0325: iget-object v5, v4, z/O0->aatfw:Ljava/lang/String;
+0327: iget-object v6, v4, z/O0->ahdpsbxig:Ljava/util/TreeMap;
+0329: iget-object v10, v4, z/O0->abwuff:Ljava/lang/String;
+032b: invoke-static {v5,v10,v3}, z/gx->bcllp(Ljava/lang/String;Ljava/lang/String;[B)Ljava/lang/String;
+032e: move-result-object v5
+032f: sget-object v10, java/nio/charset/StandardCharsets->UTF_8:Ljava/nio/charset/Charset;
+0331: invoke-virtual {v5,v10}, java/lang/String->getBytes(Ljava/nio/charset/Charset;)[B
+0334: move-result-object v11
+0335: array-length v11, v11
+0336: invoke-static {v0,v11}, z/Yh->bsu(Ljava/io/ByteArrayOutputStream;I)V
+0339: invoke-virtual {v6}, java/util/TreeMap->size()I
+033c: move-result v11
+033d: invoke-static {v0,v11}, z/Yh->bsu(Ljava/io/ByteArrayOutputStream;I)V
+0340: iget-object v11, v4, z/O0->agdkcbl:[I
+0342: array-length v11, v11
+0343: invoke-static {v0,v11}, z/Yh->bsu(Ljava/io/ByteArrayOutputStream;I)V
+0346: iget-wide v11, v4, z/O0->acgpossk:J
+0348: invoke-static {v0,v11,v12,v7}, z/Yh->bsocljmojg(Ljava/io/ByteArrayOutputStream;JI)V
+034b: invoke-virtual {v5,v10}, java/lang/String->getBytes(Ljava/nio/charset/Charset;)[B
+034e: move-result-object v5
+034f: invoke-virtual {v0,v5}, java/io/OutputStream->write([B)V
+0352: invoke-virtual {v6}, java/util/TreeMap->keySet()Ljava/util/Set;
+0355: move-result-object v5
+0356: invoke-interface {v5}, java/util/Set->iterator()Ljava/util/Iterator;
+0359: move-result-object v5
+035a: invoke-interface {v5}, java/util/Iterator->hasNext()Z
+035d: move-result v6
+035e: if-eqz v6, ->036e
+0360: invoke-interface {v5}, java/util/Iterator->next()Ljava/lang/Object;
+0363: move-result-object v6
+0364: check-cast v6, Ljava/lang/Integer;
+0366: invoke-virtual {v6}, java/lang/Integer->intValue()I
+0369: move-result v6
+036a: invoke-static {v0,v6}, z/Yh->bsu(Ljava/io/ByteArrayOutputStream;I)V
+036d: goto ->035a
+036e: iget-object v4, v4, z/O0->agdkcbl:[I
+0370: array-length v5, v4
+0371: const/4 v6, #0
+0372: if-ge v6, v5, ->037c
+0374: aget v10, v4, v6
+0376: invoke-static {v0,v10}, z/Yh->bsu(Ljava/io/ByteArrayOutputStream;I)V
+0379: add-int/lit8 v6, v6, #1
+037b: goto ->0372
+037c: add-int/lit8 v8, v8, #1
+037e: goto ->0321
+037f: return v9
+0380: const/16 v18, #0
+0382: return v18
+

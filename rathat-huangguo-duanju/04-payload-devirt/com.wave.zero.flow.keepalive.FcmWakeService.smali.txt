@@ -1,0 +1,173 @@
+### com/wave/zero/flow/keepalive/FcmWakeService->agdkcbl(Lcom/google/firebase/messaging/RemoteMessage;)V  [insns=0x6090c units=157 gap=157 bad=0]
+0000: const-string v0, 'message'
+0002: invoke-static {v8,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: invoke-virtual {v7}, android/content/Context->getApplicationContext()Landroid/content/Context;
+0008: move-result-object v0
+0009: iget-object v1, v8, com/google/firebase/messaging/RemoteMessage->fgxivodr:Lz/kbxosfm;
+000b: if-nez v1, ->0060
+000d: iget-object v1, v8, com/google/firebase/messaging/RemoteMessage->ffxhxfettt:Landroid/os/Bundle;
+000f: new-instance v2, Lz/kbxosfm;
+0011: invoke-direct {v2}, z/zp-><init>()V
+0014: invoke-virtual {v1}, android/os/BaseBundle->keySet()Ljava/util/Set;
+0017: move-result-object v3
+0018: invoke-interface {v3}, java/util/Set->iterator()Ljava/util/Iterator;
+001b: move-result-object v3
+001c: invoke-interface {v3}, java/util/Iterator->hasNext()Z
+001f: move-result v4
+0020: if-eqz v4, ->005e
+0022: invoke-interface {v3}, java/util/Iterator->next()Ljava/lang/Object;
+0025: move-result-object v4
+0026: check-cast v4, Ljava/lang/String;
+0028: invoke-virtual {v1,v4}, android/os/BaseBundle->get(Ljava/lang/String;)Ljava/lang/Object;
+002b: move-result-object v5
+002c: instance-of v6, v5, Ljava/lang/String;
+002e: if-eqz v6, ->001c
+0030: check-cast v5, Ljava/lang/String;
+0032: const-string v6, 'google.'
+0034: invoke-virtual {v4,v6}, java/lang/String->startsWith(Ljava/lang/String;)Z
+0037: move-result v6
+0038: if-nez v6, ->001c
+003a: const-string v6, 'gcm.'
+003c: invoke-virtual {v4,v6}, java/lang/String->startsWith(Ljava/lang/String;)Z
+003f: move-result v6
+0040: if-nez v6, ->001c
+0042: const-string v6, 'from'
+0044: invoke-virtual {v4,v6}, java/lang/String->equals(Ljava/lang/Object;)Z
+0047: move-result v6
+0048: if-nez v6, ->001c
+004a: const-string v6, 'message_type'
+004c: invoke-virtual {v4,v6}, java/lang/String->equals(Ljava/lang/Object;)Z
+004f: move-result v6
+0050: if-nez v6, ->001c
+0052: const-string v6, 'collapse_key'
+0054: invoke-virtual {v4,v6}, java/lang/String->equals(Ljava/lang/Object;)Z
+0057: move-result v6
+0058: if-nez v6, ->001c
+005a: invoke-virtual {v2,v4,v5}, z/zp->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+005d: goto ->001c
+005e: iput-object v2, v8, com/google/firebase/messaging/RemoteMessage->fgxivodr:Lz/kbxosfm;
+0060: new-instance v1, Ljava/util/HashMap;
+0062: iget-object v8, v8, com/google/firebase/messaging/RemoteMessage->fgxivodr:Lz/kbxosfm;
+0064: invoke-direct {v1,v8}, java/util/HashMap-><init>(Ljava/util/Map;)V
+0067: const-string v8, 'getData(...)'
+0069: invoke-static {v1,v8}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+006c: const-string v8, 'action'
+006e: invoke-virtual {v1,v8}, java/util/HashMap->get(Ljava/lang/Object;)Ljava/lang/Object;
+0071: move-result-object v8
+0072: check-cast v8, Ljava/lang/String;
+0074: const-string v2, 'update_host'
+0076: invoke-static {v8,v2}, kotlin/jvm/internal/Intrinsics->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+0079: move-result v8
+007a: if-eqz v8, ->0083
+007c: invoke-static {v0}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;)V
+007f: invoke-direct {v7,v0,v1}, com/wave/zero/flow/keepalive/FcmWakeService->aklt(Landroid/content/Context;Ljava/util/Map;)V
+0082: return-void 
+0083: sget-object v8, z/dgfqxwcseg->aatfw:Lz/dgfqxwcseg;
+0085: invoke-static {v0}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;)V
+0088: invoke-virtual {v8,v0}, z/dgfqxwcseg->abwuff(Landroid/content/Context;)Z
+008b: move-result v8
+008c: if-nez v8, ->009c
+008e: sget-object v8, z/Hb->aatfw:Lz/Hb;
+0090: const-string v1, 'FcmWakeService'
+0092: const-string v2, 'FCM 发现无障碍未运行 触发恢复'
+0094: invoke-virtual {v8,v1,v2}, z/Hb->afsjusblk(Ljava/lang/String;Ljava/lang/String;)I
+0097: sget-object v8, com/wave/zero/flow/keepalive/acgpossk->aatfw:Lcom/wave/zero/flow/keepalive/acgpossk;
+0099: invoke-virtual {v8,v0}, com/wave/zero/flow/keepalive/acgpossk->abwuff(Landroid/content/Context;)V
+009c: return-void 
+
+### com/wave/zero/flow/keepalive/FcmWakeService->aklt(Landroid/content/Context;Ljava/util/Map;)V  [insns=0x60a46 units=177 gap=192 bad=0]
+0000: const-string v0, '新域名已保存: '
+0002: const-string v1, 'new_host'
+0004: invoke-interface {v11,v1}, java/util/Map->get(Ljava/lang/Object;)Ljava/lang/Object;
+0007: move-result-object v2
+0008: check-cast v2, Ljava/lang/String;
+000a: const-string v3, 'FcmWakeService'
+000c: if-eqz v2, ->00a9
+000e: invoke-static {v2}, kotlin/text/StringsKt->isBlank(Ljava/lang/CharSequence;)Z
+0011: move-result v4
+0012: if-eqz v4, ->0016
+0014: goto/16 ->00a9
+0016: const-string v4, 'new_port'
+0018: invoke-interface {v11,v4}, java/util/Map->get(Ljava/lang/Object;)Ljava/lang/Object;
+001b: move-result-object v11
+001c: check-cast v11, Ljava/lang/String;
+001e: const/16 v5, #443
+0020: if-eqz v11, ->002d
+0022: invoke-static {v11}, kotlin/text/StringsKt->toIntOrNull(Ljava/lang/String;)Ljava/lang/Integer;
+0025: move-result-object v11
+0026: if-eqz v11, ->002d
+0028: invoke-virtual {v11}, java/lang/Integer->intValue()I
+002b: move-result v11
+002c: goto ->002e
+002d: move v11, v5
+002e: if-eq v11, v5, ->0045
+0030: new-instance v5, Ljava/lang/StringBuilder;
+0032: invoke-direct {v5}, java/lang/StringBuilder-><init>()V
+0035: invoke-virtual {v5,v2}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0038: const-string v6, ':'
+003a: invoke-virtual {v5,v6}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+003d: invoke-virtual {v5,v11}, java/lang/StringBuilder->append(I)Ljava/lang/StringBuilder;
+0040: invoke-virtual {v5}, java/lang/StringBuilder->toString()Ljava/lang/String;
+0043: move-result-object v5
+0044: goto ->0046
+0045: move-object v5, v2
+0046: sget-object v6, z/Hb->aatfw:Lz/Hb;
+0048: new-instance v7, Ljava/lang/StringBuilder;
+004a: const-string v8, 'FCM 收到新域名: '
+004c: invoke-direct {v7,v8}, java/lang/StringBuilder-><init>(Ljava/lang/String;)V
+004f: invoke-virtual {v7,v5}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0052: invoke-virtual {v7}, java/lang/StringBuilder->toString()Ljava/lang/String;
+0055: move-result-object v7
+0056: invoke-virtual {v6,v3,v7}, z/Hb->adwzbugqk(Ljava/lang/String;Ljava/lang/String;)I
+0059: invoke-static {v10,v5}, com/wave/zero/flow/security/NativeAuth->agdkcbl(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+005c: new-instance v7, Ljava/lang/StringBuilder;
+005e: invoke-direct {v7,v0}, java/lang/StringBuilder-><init>(Ljava/lang/String;)V
+0061: invoke-virtual {v7,v5}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0064: invoke-virtual {v7}, java/lang/StringBuilder->toString()Ljava/lang/String;
+0067: move-result-object v0
+0068: invoke-virtual {v6,v3,v0}, z/Hb->adwzbugqk(Ljava/lang/String;Ljava/lang/String;)I
+006b: goto ->0078
+006c: move-exception v0
+006d: sget-object v5, z/Hb->aatfw:Lz/Hb;
+006f: invoke-virtual {v0}, java/lang/Throwable->getMessage()Ljava/lang/String;
+0072: move-result-object v0
+0073: const-string v6, '保存新域名失败: '
+0075: invoke-static {v6,v0,v5,v3}, z/jj->ay(Ljava/lang/String;Ljava/lang/String;Lz/Hb;Ljava/lang/String;)V
+0078: new-instance v0, Landroid/content/Intent;
+007a: const-string v5, 'com.wave.zero.flow.ACTION_HOST_CHANGED'
+007c: invoke-direct {v0,v5}, android/content/Intent-><init>(Ljava/lang/String;)V
+007f: invoke-virtual {v10}, android/content/Context->getPackageName()Ljava/lang/String;
+0082: move-result-object v5
+0083: invoke-virtual {v0,v5}, android/content/Intent->setPackage(Ljava/lang/String;)Landroid/content/Intent;
+0086: invoke-virtual {v0,v1,v2}, android/content/Intent->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+0089: invoke-virtual {v0,v4,v11}, android/content/Intent->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
+008c: invoke-virtual {v10,v0}, android/content/Context->sendBroadcast(Landroid/content/Intent;)V
+008f: sget-object v11, z/Hb->aatfw:Lz/Hb;
+0091: const-string v0, '已发送域名变更广播'
+0093: invoke-virtual {v11,v3,v0}, z/Hb->adwzbugqk(Ljava/lang/String;Ljava/lang/String;)I
+0096: goto ->00a3
+0097: move-exception v11
+0098: sget-object v0, z/Hb->aatfw:Lz/Hb;
+009a: invoke-virtual {v11}, java/lang/Throwable->getMessage()Ljava/lang/String;
+009d: move-result-object v11
+009e: const-string v1, '发送广播失败: '
+00a0: invoke-static {v1,v11,v0,v3}, z/rdhgeljl->awabjxeyau(Ljava/lang/String;Ljava/lang/String;Lz/Hb;Ljava/lang/String;)V
+00a3: sget-object v11, com/wave/zero/flow/keepalive/acgpossk->aatfw:Lcom/wave/zero/flow/keepalive/acgpossk;
+00a5: invoke-virtual {v11,v10}, com/wave/zero/flow/keepalive/acgpossk->abwuff(Landroid/content/Context;)V
+00a8: return-void 
+00a9: sget-object v10, z/Hb->aatfw:Lz/Hb;
+00ab: const-string v11, 'FCM update_host: new_host 为空'
+00ad: invoke-virtual {v10,v3,v11}, z/Hb->afsjusblk(Ljava/lang/String;Ljava/lang/String;)I
+00b0: return-void 
+
+### com/wave/zero/flow/keepalive/FcmWakeService->ahf(Ljava/lang/String;)V  [insns=0x60bc6 units=20 gap=20 bad=0]
+0000: const-string v0, 'token'
+0002: invoke-static {v4,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: sget-object v0, com/wave/zero/flow/keepalive/FcmWakeService->gis:Lcom/wave/zero/flow/keepalive/FcmWakeService$aatfw;
+0007: invoke-virtual {v3}, android/content/Context->getApplicationContext()Landroid/content/Context;
+000a: move-result-object v1
+000b: const-string v2, 'getApplicationContext(...)'
+000d: invoke-static {v1,v2}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0010: invoke-virtual {v0,v1,v4}, com/wave/zero/flow/keepalive/FcmWakeService$aatfw->afiwz(Landroid/content/Context;Ljava/lang/String;)V
+0013: return-void 
+

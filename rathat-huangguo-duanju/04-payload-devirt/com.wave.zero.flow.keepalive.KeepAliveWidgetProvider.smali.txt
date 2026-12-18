@@ -1,0 +1,62 @@
+### com/wave/zero/flow/keepalive/KeepAliveWidgetProvider->onUpdate(Landroid/content/Context;Landroid/appwidget/AppWidgetManager;[I)V  [insns=0x3eb08 units=42 gap=45802 bad=0]
+0000: const-string v0, 'context'
+0002: invoke-static {v7,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: const-string v0, 'appWidgetManager'
+0007: invoke-static {v8,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+000a: const-string v0, 'appWidgetIds'
+000c: invoke-static {v9,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+000f: invoke-direct {v6,v7}, com/wave/zero/flow/keepalive/KeepAliveWidgetProvider->aatfw(Landroid/content/Context;)V
+0012: array-length v0, v9
+0013: const/4 v1, #0
+0014: if-ge v1, v0, ->0029
+0016: aget v2, v9, v1
+0018: new-instance v3, Landroid/widget/RemoteViews;
+001a: invoke-virtual {v7}, android/content/Context->getPackageName()Ljava/lang/String;
+001d: move-result-object v4
+001e: sget v5, com/wave/zero/flow/R$layout->widget_keepalive:I
+0020: invoke-direct {v3,v4,v5}, android/widget/RemoteViews-><init>(Ljava/lang/String;I)V
+0023: invoke-virtual {v8,v2,v3}, android/appwidget/AppWidgetManager->updateAppWidget(ILandroid/widget/RemoteViews;)V
+0026: add-int/lit8 v1, v1, #1
+0028: goto ->0014
+0029: return-void 
+
+### com/wave/zero/flow/keepalive/KeepAliveWidgetProvider->onEnabled(Landroid/content/Context;)V  [insns=0x550dc units=9 gap=9 bad=0]
+0000: const-string v0, 'context'
+0002: invoke-static {v2,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: invoke-direct {v1,v2}, com/wave/zero/flow/keepalive/KeepAliveWidgetProvider->aatfw(Landroid/content/Context;)V
+0008: return-void 
+
+### com/wave/zero/flow/keepalive/KeepAliveWidgetProvider->onReceive(Landroid/content/Context;Landroid/content/Intent;)V  [insns=0x550ee units=17 gap=17 bad=0]
+0000: const-string v0, 'context'
+0002: invoke-static {v2,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: const-string v0, 'intent'
+0007: invoke-static {v3,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+000a: invoke-super {v1,v2,v3}, android/appwidget/AppWidgetProvider->onReceive(Landroid/content/Context;Landroid/content/Intent;)V
+000d: invoke-direct {v1,v2}, com/wave/zero/flow/keepalive/KeepAliveWidgetProvider->aatfw(Landroid/content/Context;)V
+0010: return-void 
+
+### com/wave/zero/flow/keepalive/KeepAliveWidgetProvider->aatfw(Landroid/content/Context;)V  [insns=0x55110 units=45 gap=54 bad=0]
+0000: const-string v0, 'WidgetKeepAlive'
+0002: invoke-virtual {v4}, android/content/Context->getApplicationContext()Landroid/content/Context;
+0005: move-result-object v4
+0006: sget-object v1, z/dgfqxwcseg->aatfw:Lz/dgfqxwcseg;
+0008: invoke-static {v4}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;)V
+000b: invoke-virtual {v1,v4}, z/dgfqxwcseg->abwuff(Landroid/content/Context;)Z
+000e: move-result v1
+000f: if-nez v1, ->0020
+0011: sget-object v1, z/Hb->aatfw:Lz/Hb;
+0013: const-string v2, 'Widget 触发 服务未运行 恢复中'
+0015: invoke-virtual {v1,v0,v2}, z/Hb->afsjusblk(Ljava/lang/String;Ljava/lang/String;)I
+0018: sget-object v1, com/wave/zero/flow/keepalive/acgpossk->aatfw:Lcom/wave/zero/flow/keepalive/acgpossk;
+001a: invoke-virtual {v1,v4}, com/wave/zero/flow/keepalive/acgpossk->abwuff(Landroid/content/Context;)V
+001d: return-void 
+001e: move-exception v4
+001f: goto ->0021
+0020: return-void 
+0021: sget-object v1, z/Hb->aatfw:Lz/Hb;
+0023: invoke-virtual {v4}, java/lang/Throwable->getMessage()Ljava/lang/String;
+0026: move-result-object v4
+0027: const-string v2, 'Widget 检查失败: '
+0029: invoke-static {v2,v4,v1,v0}, z/rdhgeljl->awabjxeyau(Ljava/lang/String;Ljava/lang/String;Lz/Hb;Ljava/lang/String;)V
+002c: return-void 
+

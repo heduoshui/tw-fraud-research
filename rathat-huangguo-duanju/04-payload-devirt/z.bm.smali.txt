@@ -1,0 +1,34 @@
+### z/bm->aatfw([Lz/Df;)V  [insns=0x6227e units=66 gap=66 bad=0]
+0000: const-string v0, 'migrations'
+0002: invoke-static {v6,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: iget-object v0, v5, z/bm->aklt:Ljava/util/HashSet;
+0007: if-nez v0, ->0010
+0009: new-instance v0, Ljava/util/HashSet;
+000b: invoke-direct {v0}, java/util/HashSet-><init>()V
+000e: iput-object v0, v5, z/bm->aklt:Ljava/util/HashSet;
+0010: array-length v0, v6
+0011: const/4 v1, #0
+0012: if-ge v1, v0, ->0035
+0014: aget-object v2, v6, v1
+0016: iget-object v3, v5, z/bm->aklt:Ljava/util/HashSet;
+0018: invoke-static {v3}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;)V
+001b: iget v4, v2, z/Df->startVersion:I
+001d: invoke-static {v4}, java/lang/Integer->valueOf(I)Ljava/lang/Integer;
+0020: move-result-object v4
+0021: invoke-virtual {v3,v4}, java/util/HashSet->add(Ljava/lang/Object;)Z
+0024: iget-object v3, v5, z/bm->aklt:Ljava/util/HashSet;
+0026: invoke-static {v3}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;)V
+0029: iget v2, v2, z/Df->endVersion:I
+002b: invoke-static {v2}, java/lang/Integer->valueOf(I)Ljava/lang/Integer;
+002e: move-result-object v2
+002f: invoke-virtual {v3,v2}, java/util/HashSet->add(Ljava/lang/Object;)Z
+0032: add-int/lit8 v1, v1, #1
+0034: goto ->0012
+0035: array-length v0, v6
+0036: invoke-static {v6,v0}, java/util/Arrays->copyOf([Ljava/lang/Object;I)[Ljava/lang/Object;
+0039: move-result-object v6
+003a: check-cast v6, [Lz/Df;
+003c: iget-object v0, v5, z/bm->ajquo:Lz/mm;
+003e: invoke-virtual {v0,v6}, z/mm->ayfrdqeyh([Lz/Df;)V
+0041: return-void 
+

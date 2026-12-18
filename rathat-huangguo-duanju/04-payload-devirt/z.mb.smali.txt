@@ -1,0 +1,12 @@
+### z/mb->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  [insns=0x8d6fa units=19 gap=19 bad=0]
+0000: check-cast v4, Ljava/lang/Boolean;
+0002: invoke-virtual {v4}, java/lang/Boolean->booleanValue()Z
+0005: move-result v4
+0006: check-cast v5, Ljava/lang/String;
+0008: iget-object v0, v3, z/mb->ffxhxfettt:Ljava/util/concurrent/atomic/AtomicReference;
+000a: iget-object v1, v3, z/mb->fgxivodr:Ljava/util/concurrent/atomic/AtomicReference;
+000c: iget-object v2, v3, z/mb->fpekqu:Ljava/util/concurrent/CountDownLatch;
+000e: invoke-static {v0,v1,v2,v4,v5}, z/nb->afsjusblk(Ljava/util/concurrent/atomic/AtomicReference;Ljava/util/concurrent/atomic/AtomicReference;Ljava/util/concurrent/CountDownLatch;ZLjava/lang/String;)Lkotlin/Unit;
+0011: move-result-object v4
+0012: return-object v4
+

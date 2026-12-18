@@ -1,0 +1,32 @@
+### z/Ao->afterTextChanged(Landroid/text/Editable;)V  [insns=0x738a4 units=1 gap=1 bad=0]
+0000: return-void 
+
+### z/Ao->beforeTextChanged(Ljava/lang/CharSequence;III)V  [insns=0x738a6 units=1 gap=1 bad=0]
+0000: return-void 
+
+### z/Ao->onTextChanged(Ljava/lang/CharSequence;III)V  [insns=0x738a8 units=52 gap=52 bad=0]
+0000: iget-object v3, v1, z/Ao->ffxhxfettt:Landroidx/appcompat/widget/SearchView;
+0002: iget-object v4, v3, androidx/appcompat/widget/SearchView->ggoctv:Landroidx/appcompat/widget/SearchView$SearchAutoComplete;
+0004: invoke-virtual {v4}, android/widget/EditText->getText()Landroid/text/Editable;
+0007: move-result-object v4
+0008: iput-object v4, v3, androidx/appcompat/widget/SearchView->hyrhorewa:Ljava/lang/CharSequence;
+000a: invoke-static {v4}, android/text/TextUtils->isEmpty(Ljava/lang/CharSequence;)Z
+000d: move-result v4
+000e: xor-int/lit8 v5, v4, #1
+0010: invoke-virtual {v3,v5}, androidx/appcompat/widget/SearchView->atann(Z)V
+0013: iget-boolean v5, v3, androidx/appcompat/widget/SearchView->hyiq:Z
+0015: const/16 v0, #8
+0017: if-eqz v5, ->0025
+0019: iget-boolean v5, v3, androidx/appcompat/widget/SearchView->hptpzvhjh:Z
+001b: if-nez v5, ->0025
+001d: if-eqz v4, ->0025
+001f: iget-object v4, v3, androidx/appcompat/widget/SearchView->gmcy:Landroid/widget/ImageView;
+0021: invoke-virtual {v4,v0}, android/widget/ImageView->setVisibility(I)V
+0024: const/4 v0, #0
+0025: iget-object v4, v3, androidx/appcompat/widget/SearchView->gmkcrjkwb:Landroid/widget/ImageView;
+0027: invoke-virtual {v4,v0}, android/widget/ImageView->setVisibility(I)V
+002a: invoke-virtual {v3}, androidx/appcompat/widget/SearchView->anhzavru()V
+002d: invoke-virtual {v3}, androidx/appcompat/widget/SearchView->aqgh()V
+0030: invoke-interface {v2}, java/lang/CharSequence->toString()Ljava/lang/String;
+0033: return-void 
+

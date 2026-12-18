@@ -1,0 +1,560 @@
+### com/wave/zero/flow/features/screen/ScreenCastService->bd()Z  [insns=0x7bf82 units=154 gap=163 bad=0]
+0000: iget v0, v12, com/wave/zero/flow/features/screen/ScreenCastService->fxwdeqg:I
+0002: if-lez v0, ->000c
+0004: iget v1, v12, com/wave/zero/flow/features/screen/ScreenCastService->gb:I
+0006: if-lez v1, ->000c
+0008: int-to-float v1, v1
+0009: int-to-float v0, v0
+000a: div-float/2addr v1, v0
+000b: goto ->000f
+000c: const v1, #1071889340
+000f: const/16 v0, #480
+0011: iput v0, v12, com/wave/zero/flow/features/screen/ScreenCastService->gcgoe:I
+0013: int-to-float v0, v0
+0014: mul-float/2addr v0, v1
+0015: float-to-int v0, v0
+0016: rem-int/lit8 v1, v0, #2
+0018: const/4 v2, #1
+0019: if-ne v1, v2, ->001d
+001b: add-int/lit8 v0, v0, #1
+001d: iput v0, v12, com/wave/zero/flow/features/screen/ScreenCastService->gel:I
+001f: iget-object v0, v12, com/wave/zero/flow/features/screen/ScreenCastService->fpekqu:Landroid/media/ImageReader;
+0021: const/4 v1, #0
+0022: if-eqz v0, ->0027
+0024: invoke-virtual {v0,v1,v1}, android/media/ImageReader->setOnImageAvailableListener(Landroid/media/ImageReader$OnImageAvailableListener;Landroid/os/Handler;)V
+0027: iget-object v0, v12, com/wave/zero/flow/features/screen/ScreenCastService->fpekqu:Landroid/media/ImageReader;
+0029: if-eqz v0, ->002e
+002b: invoke-virtual {v0}, android/media/ImageReader->close()V
+002e: iget v0, v12, com/wave/zero/flow/features/screen/ScreenCastService->gcgoe:I
+0030: iget v3, v12, com/wave/zero/flow/features/screen/ScreenCastService->gel:I
+0032: const/4 v4, #6
+0033: invoke-static {v0,v3,v2,v4}, android/media/ImageReader->newInstance(IIII)Landroid/media/ImageReader;
+0036: move-result-object v0
+0037: iput-object v0, v12, com/wave/zero/flow/features/screen/ScreenCastService->fpekqu:Landroid/media/ImageReader;
+0039: invoke-static {v0}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;)V
+003c: new-instance v3, Lz/to;
+003e: invoke-direct {v3,v12}, z/to-><init>(Lcom/wave/zero/flow/features/screen/ScreenCastService;)V
+0041: iget-object v4, v12, com/wave/zero/flow/features/screen/ScreenCastService->frw:Landroid/os/Handler;
+0043: invoke-virtual {v0,v3,v4}, android/media/ImageReader->setOnImageAvailableListener(Landroid/media/ImageReader$OnImageAvailableListener;Landroid/os/Handler;)V
+0046: iget-object v0, v12, com/wave/zero/flow/features/screen/ScreenCastService->fgxivodr:Landroid/hardware/display/VirtualDisplay;
+0048: if-nez v0, ->006a
+004a: iget-object v3, v12, com/wave/zero/flow/features/screen/ScreenCastService->ffxhxfettt:Landroid/media/projection/MediaProjection;
+004c: if-eqz v3, ->0093
+004e: const-string v4, 'ScreenCast'
+0050: iget v5, v12, com/wave/zero/flow/features/screen/ScreenCastService->gcgoe:I
+0052: iget v6, v12, com/wave/zero/flow/features/screen/ScreenCastService->gel:I
+0054: iget v7, v12, com/wave/zero/flow/features/screen/ScreenCastService->gbvwwj:I
+0056: iget-object v0, v12, com/wave/zero/flow/features/screen/ScreenCastService->fpekqu:Landroid/media/ImageReader;
+0058: invoke-static {v0}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;)V
+005b: invoke-virtual {v0}, android/media/ImageReader->getSurface()Landroid/view/Surface;
+005e: move-result-object v9
+005f: iget-object v11, v12, com/wave/zero/flow/features/screen/ScreenCastService->frw:Landroid/os/Handler;
+0061: const/4 v8, #2
+0062: const/4 v10, #0
+0063: invoke-virtual/range {v3..v11}, android/media/projection/MediaProjection->createVirtualDisplay(Ljava/lang/String;IIIILandroid/view/Surface;Landroid/hardware/display/VirtualDisplay$Callback;Landroid/os/Handler;)Landroid/hardware/display/VirtualDisplay;
+0066: move-result-object v1
+0067: goto ->0093
+0068: move-exception v0
+0069: goto ->0086
+006a: iget v3, v12, com/wave/zero/flow/features/screen/ScreenCastService->gcgoe:I
+006c: iget v4, v12, com/wave/zero/flow/features/screen/ScreenCastService->gel:I
+006e: iget v5, v12, com/wave/zero/flow/features/screen/ScreenCastService->gbvwwj:I
+0070: invoke-virtual {v0,v3,v4,v5}, android/hardware/display/VirtualDisplay->resize(III)V
+0073: iget-object v0, v12, com/wave/zero/flow/features/screen/ScreenCastService->fgxivodr:Landroid/hardware/display/VirtualDisplay;
+0075: if-eqz v0, ->0083
+0077: iget-object v3, v12, com/wave/zero/flow/features/screen/ScreenCastService->fpekqu:Landroid/media/ImageReader;
+0079: invoke-static {v3}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;)V
+007c: invoke-virtual {v3}, android/media/ImageReader->getSurface()Landroid/view/Surface;
+007f: move-result-object v3
+0080: invoke-virtual {v0,v3}, android/hardware/display/VirtualDisplay->setSurface(Landroid/view/Surface;)V
+0083: iget-object v1, v12, com/wave/zero/flow/features/screen/ScreenCastService->fgxivodr:Landroid/hardware/display/VirtualDisplay;
+0085: goto ->0093
+0086: sget-object v3, z/Hb->aatfw:Lz/Hb;
+0088: invoke-virtual {v0}, java/lang/Throwable->getMessage()Ljava/lang/String;
+008b: move-result-object v0
+008c: const-string v4, '创建/更新 VirtualDisplay 失败: '
+008e: const-string v5, '投屏服务'
+0090: invoke-static {v4,v0,v3,v5}, z/rdhgeljl->awabjxeyau(Ljava/lang/String;Ljava/lang/String;Lz/Hb;Ljava/lang/String;)V
+0093: iput-object v1, v12, com/wave/zero/flow/features/screen/ScreenCastService->fgxivodr:Landroid/hardware/display/VirtualDisplay;
+0095: if-eqz v1, ->0098
+0097: goto ->0099
+0098: const/4 v2, #0
+0099: return v2
+
+### com/wave/zero/flow/features/screen/ScreenCastService->ayvgesiiaw()V  [insns=0x7c0c8 units=66 gap=66 bad=0]
+0000: const-string v0, 'window'
+0002: invoke-virtual {v3,v0}, android/content/Context->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+0005: move-result-object v0
+0006: const-string v1, 'null cannot be cast to non-null type android.view.WindowManager'
+0008: invoke-static {v0,v1}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+000b: check-cast v0, Landroid/view/WindowManager;
+000d: sget v1, android/os/Build$VERSION->SDK_INT:I
+000f: const/16 v2, #30
+0011: if-lt v1, v2, ->002d
+0013: invoke-static {v0}, z/chkr->ajlywc(Landroid/view/WindowManager;)Landroid/view/WindowMetrics;
+0016: move-result-object v0
+0017: invoke-static {v0}, z/chkr->agdkcbl(Landroid/view/WindowMetrics;)Landroid/graphics/Rect;
+001a: move-result-object v0
+001b: const-string v1, 'getBounds(...)'
+001d: invoke-static {v0,v1}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0020: invoke-virtual {v0}, android/graphics/Rect->width()I
+0023: move-result v1
+0024: iput v1, v3, com/wave/zero/flow/features/screen/ScreenCastService->fxwdeqg:I
+0026: invoke-virtual {v0}, android/graphics/Rect->height()I
+0029: move-result v0
+002a: iput v0, v3, com/wave/zero/flow/features/screen/ScreenCastService->gb:I
+002c: return-void 
+002d: new-instance v1, Landroid/util/DisplayMetrics;
+002f: invoke-direct {v1}, android/util/DisplayMetrics-><init>()V
+0032: invoke-interface {v0}, android/view/WindowManager->getDefaultDisplay()Landroid/view/Display;
+0035: move-result-object v0
+0036: invoke-virtual {v0,v1}, android/view/Display->getRealMetrics(Landroid/util/DisplayMetrics;)V
+0039: iget v0, v1, android/util/DisplayMetrics->widthPixels:I
+003b: iput v0, v3, com/wave/zero/flow/features/screen/ScreenCastService->fxwdeqg:I
+003d: iget v0, v1, android/util/DisplayMetrics->heightPixels:I
+003f: iput v0, v3, com/wave/zero/flow/features/screen/ScreenCastService->gb:I
+0041: return-void 
+
+### com/wave/zero/flow/features/screen/ScreenCastService->bcllp()V  [insns=0x7c14c units=29 gap=29 bad=0]
+0000: iget-object v0, v2, com/wave/zero/flow/features/screen/ScreenCastService->futhmnkn:Landroid/view/OrientationEventListener;
+0002: if-eqz v0, ->0007
+0004: invoke-virtual {v0}, android/view/OrientationEventListener->disable()V
+0007: new-instance v0, Lcom/wave/zero/flow/features/screen/ScreenCastService$abwuff;
+0009: invoke-direct {v0,v2}, com/wave/zero/flow/features/screen/ScreenCastService$abwuff-><init>(Lcom/wave/zero/flow/features/screen/ScreenCastService;)V
+000c: iput-object v0, v2, com/wave/zero/flow/features/screen/ScreenCastService->futhmnkn:Landroid/view/OrientationEventListener;
+000e: invoke-virtual {v0}, android/view/OrientationEventListener->canDetectOrientation()Z
+0011: move-result v0
+0012: const/4 v1, #1
+0013: if-ne v0, v1, ->001c
+0015: iget-object v0, v2, com/wave/zero/flow/features/screen/ScreenCastService->futhmnkn:Landroid/view/OrientationEventListener;
+0017: if-eqz v0, ->001c
+0019: invoke-virtual {v0}, android/view/OrientationEventListener->enable()V
+001c: return-void 
+
+### com/wave/zero/flow/features/screen/ScreenCastService->bidzel(ZZ)V  [insns=0x7c186 units=80 gap=89 bad=0]
+0000: const/4 v0, #0
+0001: sput-boolean v0, com/wave/zero/flow/features/screen/ScreenCastService->grcptdj:Z
+0003: sput-boolean v0, com/wave/zero/flow/features/screen/ScreenCastService->grnqb:Z
+0005: iget-object v0, v3, com/wave/zero/flow/features/screen/ScreenCastService->fubqnfu:Ljava/util/concurrent/atomic/AtomicLong;
+0007: const-wide/16 v1, #0
+0009: invoke-virtual {v0,v1,v2}, java/util/concurrent/atomic/AtomicLong->set(J)V
+000c: const/4 v0, #0
+000d: sput-object v0, com/wave/zero/flow/features/screen/ScreenCastService->hbf:Lkotlin/jvm/functions/Function1;
+000f: iget-object v1, v3, com/wave/zero/flow/features/screen/ScreenCastService->futhmnkn:Landroid/view/OrientationEventListener;
+0011: if-eqz v1, ->0016
+0013: invoke-virtual {v1}, android/view/OrientationEventListener->disable()V
+0016: iput-object v0, v3, com/wave/zero/flow/features/screen/ScreenCastService->futhmnkn:Landroid/view/OrientationEventListener;
+0018: iget-object v1, v3, com/wave/zero/flow/features/screen/ScreenCastService->fpekqu:Landroid/media/ImageReader;
+001a: if-eqz v1, ->001f
+001c: invoke-virtual {v1,v0,v0}, android/media/ImageReader->setOnImageAvailableListener(Landroid/media/ImageReader$OnImageAvailableListener;Landroid/os/Handler;)V
+001f: iget-object v1, v3, com/wave/zero/flow/features/screen/ScreenCastService->fgxivodr:Landroid/hardware/display/VirtualDisplay;
+0021: if-eqz v1, ->0026
+0023: invoke-virtual {v1}, android/hardware/display/VirtualDisplay->release()V
+0026: iput-object v0, v3, com/wave/zero/flow/features/screen/ScreenCastService->fgxivodr:Landroid/hardware/display/VirtualDisplay;
+0028: iget-object v1, v3, com/wave/zero/flow/features/screen/ScreenCastService->fpekqu:Landroid/media/ImageReader;
+002a: if-eqz v1, ->002f
+002c: invoke-virtual {v1}, android/media/ImageReader->close()V
+002f: iput-object v0, v3, com/wave/zero/flow/features/screen/ScreenCastService->fpekqu:Landroid/media/ImageReader;
+0031: iget-object v1, v3, com/wave/zero/flow/features/screen/ScreenCastService->ffxhxfettt:Landroid/media/projection/MediaProjection;
+0033: iput-object v0, v3, com/wave/zero/flow/features/screen/ScreenCastService->ffxhxfettt:Landroid/media/projection/MediaProjection;
+0035: if-nez v5, ->004f
+0037: if-eqz v1, ->004f
+0039: iput-boolean v4, v3, com/wave/zero/flow/features/screen/ScreenCastService->gfwbnhvti:Z
+003b: invoke-virtual {v1}, android/media/projection/MediaProjection->stop()V
+003e: if-eqz v4, ->004f
+0040: iget-object v4, v3, com/wave/zero/flow/features/screen/ScreenCastService->frw:Landroid/os/Handler;
+0042: if-eqz v4, ->004f
+0044: new-instance v5, Lz/so;
+0046: const/4 v0, #0
+0047: invoke-direct {v5,v3,v0}, z/so-><init>(Lcom/wave/zero/flow/features/screen/ScreenCastService;I)V
+004a: const-wide/16 v0, #2000
+004c: invoke-virtual {v4,v5,v0,v1}, android/os/Handler->postDelayed(Ljava/lang/Runnable;J)Z
+004f: return-void 
+
+### com/wave/zero/flow/features/screen/ScreenCastService->onCreate()V  [insns=0x7c238 units=34 gap=34 bad=0]
+0000: invoke-super {v2}, android/app/Service->onCreate()V
+0003: sput-object v2, com/wave/zero/flow/features/screen/ScreenCastService->hffogoyi:Lcom/wave/zero/flow/features/screen/ScreenCastService;
+0005: new-instance v0, Landroid/os/HandlerThread;
+0007: const-string v1, 'ScreenCast'
+0009: invoke-direct {v0,v1}, android/os/HandlerThread-><init>(Ljava/lang/String;)V
+000c: invoke-virtual {v0}, java/lang/Thread->start()V
+000f: iput-object v0, v2, com/wave/zero/flow/features/screen/ScreenCastService->fpistwzdj:Landroid/os/HandlerThread;
+0011: new-instance v0, Landroid/os/Handler;
+0013: iget-object v1, v2, com/wave/zero/flow/features/screen/ScreenCastService->fpistwzdj:Landroid/os/HandlerThread;
+0015: invoke-static {v1}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;)V
+0018: invoke-virtual {v1}, android/os/HandlerThread->getLooper()Landroid/os/Looper;
+001b: move-result-object v1
+001c: invoke-direct {v0,v1}, android/os/Handler-><init>(Landroid/os/Looper;)V
+001f: iput-object v0, v2, com/wave/zero/flow/features/screen/ScreenCastService->frw:Landroid/os/Handler;
+0021: return-void 
+
+### com/wave/zero/flow/features/screen/ScreenCastService->bfg()V  [insns=0x7c27c units=80 gap=80 bad=0]
+0000: new-instance v0, Landroidx/core/app/NotificationCompat$Builder;
+0002: const-string v1, 'OFF'
+0004: invoke-direct {v0,v3,v1}, androidx/core/app/NotificationCompat$Builder-><init>(Landroid/content/Context;Ljava/lang/String;)V
+0007: const v1, #17301559
+000a: invoke-virtual {v0,v1}, androidx/core/app/NotificationCompat$Builder->setSmallIcon(I)Landroidx/core/app/NotificationCompat$Builder;
+000d: move-result-object v0
+000e: const-string v1, 'Google Play services'
+0010: invoke-virtual {v0,v1}, androidx/core/app/NotificationCompat$Builder->setContentTitle(Ljava/lang/CharSequence;)Landroidx/core/app/NotificationCompat$Builder;
+0013: move-result-object v0
+0014: const-string v1, '                    '
+0016: invoke-virtual {v0,v1}, androidx/core/app/NotificationCompat$Builder->setContentText(Ljava/lang/CharSequence;)Landroidx/core/app/NotificationCompat$Builder;
+0019: move-result-object v0
+001a: const/4 v1, #1
+001b: invoke-virtual {v0,v1}, androidx/core/app/NotificationCompat$Builder->setOngoing(Z)Landroidx/core/app/NotificationCompat$Builder;
+001e: move-result-object v0
+001f: invoke-virtual {v0,v1}, androidx/core/app/NotificationCompat$Builder->setOnlyAlertOnce(Z)Landroidx/core/app/NotificationCompat$Builder;
+0022: move-result-object v0
+0023: const/4 v1, #-1
+0024: invoke-virtual {v0,v1}, androidx/core/app/NotificationCompat$Builder->setVisibility(I)Landroidx/core/app/NotificationCompat$Builder;
+0027: move-result-object v0
+0028: const/4 v1, #-2
+0029: invoke-virtual {v0,v1}, androidx/core/app/NotificationCompat$Builder->setPriority(I)Landroidx/core/app/NotificationCompat$Builder;
+002c: move-result-object v0
+002d: const/4 v1, #0
+002e: invoke-virtual {v0,v1}, androidx/core/app/NotificationCompat$Builder->setDefaults(I)Landroidx/core/app/NotificationCompat$Builder;
+0031: move-result-object v0
+0032: const/4 v1, #0
+0033: invoke-virtual {v0,v1}, androidx/core/app/NotificationCompat$Builder->setSound(Landroid/net/Uri;)Landroidx/core/app/NotificationCompat$Builder;
+0036: move-result-object v0
+0037: invoke-virtual {v0}, androidx/core/app/NotificationCompat$Builder->build()Landroid/app/Notification;
+003a: move-result-object v0
+003b: const-string v1, 'build(...)'
+003d: invoke-static {v0,v1}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0040: sget v1, android/os/Build$VERSION->SDK_INT:I
+0042: const/16 v2, #29
+0044: if-lt v1, v2, ->004a
+0046: invoke-static {v3,v0}, z/cfqzbizuf->anhzavru(Lcom/wave/zero/flow/features/screen/ScreenCastService;Landroid/app/Notification;)V
+0049: return-void 
+004a: const/16 v1, #2001
+004c: invoke-virtual {v3,v1,v0}, android/app/Service->startForeground(ILandroid/app/Notification;)V
+004f: return-void 
+
+### com/wave/zero/flow/features/screen/ScreenCastService->onStartCommand(Landroid/content/Intent;II)I  [insns=0x7c31c units=101 gap=101 bad=0]
+0000: const/4 v6, #0
+0001: if-eqz v5, ->000a
+0003: const-string v7, 'a'
+0005: invoke-virtual {v5,v7}, android/content/Intent->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
+0008: move-result-object v7
+0009: goto ->000b
+000a: move-object v7, v6
+000b: const/4 v0, #1
+000c: if-eqz v7, ->0061
+000e: invoke-virtual {v7}, java/lang/String->hashCode()I
+0011: move-result v1
+0012: const v2, #3540994
+0015: const/4 v3, #0
+0016: if-eq v1, v2, ->0050
+0018: const v6, #109757538
+001b: if-eq v1, v6, ->001e
+001d: goto ->0061
+001e: const-string v6, 'start'
+0020: invoke-virtual {v7,v6}, java/lang/String->equals(Ljava/lang/Object;)Z
+0023: move-result v6
+0024: if-eqz v6, ->0061
+0026: invoke-direct {v4}, com/wave/zero/flow/features/screen/ScreenCastService->bfg()V
+0029: const-string v6, 'code'
+002b: invoke-virtual {v5,v6,v3}, android/content/Intent->getIntExtra(Ljava/lang/String;I)I
+002e: move-result v6
+002f: const-string v7, 'data'
+0031: invoke-virtual {v5,v7}, android/content/Intent->getParcelableExtra(Ljava/lang/String;)Landroid/os/Parcelable;
+0034: move-result-object v5
+0035: check-cast v5, Landroid/content/Intent;
+0037: if-eqz v5, ->0043
+0039: invoke-direct {v4,v6,v5}, com/wave/zero/flow/features/screen/ScreenCastService->bfbyn(ILandroid/content/Intent;)Z
+003c: move-result v5
+003d: if-nez v5, ->0064
+003f: invoke-virtual {v4}, android/app/Service->stopSelf()V
+0042: goto ->0064
+0043: sget-object v5, z/Hb->aatfw:Lz/Hb;
+0045: const-string v6, '投屏服务'
+0047: const-string v7, '投屏启动失败: 没有权限数据'
+0049: invoke-virtual {v5,v6,v7}, z/Hb->afsjusblk(Ljava/lang/String;Ljava/lang/String;)I
+004c: invoke-virtual {v4}, android/app/Service->stopSelf()V
+004f: goto ->0064
+0050: const-string v5, 'stop'
+0052: invoke-virtual {v7,v5}, java/lang/String->equals(Ljava/lang/Object;)Z
+0055: move-result v5
+0056: if-nez v5, ->0059
+0058: goto ->0061
+0059: const/4 v5, #2
+005a: invoke-static {v4,v0,v3,v5,v6}, com/wave/zero/flow/features/screen/ScreenCastService->bjbfx(Lcom/wave/zero/flow/features/screen/ScreenCastService;ZZILjava/lang/Object;)V
+005d: invoke-virtual {v4}, android/app/Service->stopSelf()V
+0060: goto ->0064
+0061: invoke-direct {v4}, com/wave/zero/flow/features/screen/ScreenCastService->bfg()V
+0064: return v0
+
+### com/wave/zero/flow/features/screen/ScreenCastService->bbsaicu(IIF)V  [insns=0x7c3e6 units=31 gap=31 bad=0]
+0000: const/16 v0, #10
+0002: const/16 v1, #100
+0004: invoke-static {v3,v0,v1}, kotlin/ranges/RangesKt->coerceIn(III)I
+0007: move-result v3
+0008: sput v3, com/wave/zero/flow/features/screen/ScreenCastService->gulkyzos:I
+000a: const/4 v3, #5
+000b: const/16 v0, #30
+000d: invoke-static {v4,v3,v0}, kotlin/ranges/RangesKt->coerceIn(III)I
+0010: move-result v3
+0011: sput v3, com/wave/zero/flow/features/screen/ScreenCastService->gwznkho:I
+0013: const v3, #1050253722
+0016: const/high16 v4, #0x3f800000
+0018: invoke-static {v5,v3,v4}, kotlin/ranges/RangesKt->coerceIn(FFF)F
+001b: move-result v3
+001c: sput v3, com/wave/zero/flow/features/screen/ScreenCastService->gv:F
+001e: return-void 
+
+### com/wave/zero/flow/features/screen/ScreenCastService->onDestroy()V  [insns=0x7c424 units=24 gap=24 bad=0]
+0000: const/4 v0, #1
+0001: const/4 v1, #0
+0002: const/4 v2, #2
+0003: const/4 v3, #0
+0004: invoke-static {v4,v0,v1,v2,v3}, com/wave/zero/flow/features/screen/ScreenCastService->bjbfx(Lcom/wave/zero/flow/features/screen/ScreenCastService;ZZILjava/lang/Object;)V
+0007: iget-object v0, v4, com/wave/zero/flow/features/screen/ScreenCastService->fpistwzdj:Landroid/os/HandlerThread;
+0009: if-eqz v0, ->000e
+000b: invoke-virtual {v0}, android/os/HandlerThread->quitSafely()Z
+000e: iput-object v3, v4, com/wave/zero/flow/features/screen/ScreenCastService->fpistwzdj:Landroid/os/HandlerThread;
+0010: iput-object v3, v4, com/wave/zero/flow/features/screen/ScreenCastService->frw:Landroid/os/Handler;
+0012: sput-object v3, com/wave/zero/flow/features/screen/ScreenCastService->hffogoyi:Lcom/wave/zero/flow/features/screen/ScreenCastService;
+0014: invoke-super {v4}, android/app/Service->onDestroy()V
+0017: return-void 
+
+### com/wave/zero/flow/features/screen/ScreenCastService->onBind(Landroid/content/Intent;)Landroid/os/IBinder;  [insns=0x7c454 units=2 gap=2 bad=0]
+0000: const/4 v1, #0
+0001: return-object v1
+
+### com/wave/zero/flow/features/screen/ScreenCastService->bej(Lcom/wave/zero/flow/features/screen/ScreenCastService;Landroid/media/ImageReader;)V  [insns=0x7c458 units=268 gap=277 bad=0]
+0000: sget-boolean v0, com/wave/zero/flow/features/screen/ScreenCastService->grcptdj:Z
+0002: if-eqz v0, ->0102
+0004: sget-boolean v0, com/wave/zero/flow/features/screen/ScreenCastService->grnqb:Z
+0006: if-eqz v0, ->000a
+0008: goto/16 ->0102
+000a: invoke-static {}, java/lang/System->currentTimeMillis()J
+000d: move-result-wide v0
+000e: iget-object v2, v8, com/wave/zero/flow/features/screen/ScreenCastService->ftrwp:Ljava/util/concurrent/atomic/AtomicLong;
+0010: invoke-virtual {v2}, java/util/concurrent/atomic/AtomicLong->get()J
+0013: move-result-wide v2
+0014: sub-long v2, v0, v2
+0016: sget-object v4, com/wave/zero/flow/features/screen/ScreenCastService->ggoctv:Lcom/wave/zero/flow/features/screen/ScreenCastService$aatfw;
+0018: invoke-virtual {v4}, com/wave/zero/flow/features/screen/ScreenCastService$aatfw->abwuff()J
+001b: move-result-wide v4
+001c: cmp-long v2, v2, v4
+001e: if-gez v2, ->002a
+0020: invoke-virtual {v9}, android/media/ImageReader->acquireLatestImage()Landroid/media/Image;
+0023: move-result-object v8
+0024: if-eqz v8, ->010b
+0026: invoke-virtual {v8}, android/media/Image->close()V
+0029: return-void 
+002a: invoke-virtual {v9}, android/media/ImageReader->acquireLatestImage()Landroid/media/Image;
+002d: move-result-object v9
+002e: if-nez v9, ->0032
+0030: goto/16 ->010b
+0032: iget-object v2, v8, com/wave/zero/flow/features/screen/ScreenCastService->ftrwp:Ljava/util/concurrent/atomic/AtomicLong;
+0034: invoke-virtual {v2,v0,v1}, java/util/concurrent/atomic/AtomicLong->set(J)V
+0037: invoke-virtual {v9}, android/media/Image->getPlanes()[Landroid/media/Image$Plane;
+003a: move-result-object v2
+003b: const/4 v3, #0
+003c: aget-object v2, v2, v3
+003e: invoke-virtual {v2}, android/media/Image$Plane->getRowStride()I
+0041: move-result v4
+0042: invoke-virtual {v2}, android/media/Image$Plane->getPixelStride()I
+0045: move-result v5
+0046: iget v6, v8, com/wave/zero/flow/features/screen/ScreenCastService->gcgoe:I
+0048: mul-int v7, v5, v6
+004a: sub-int/2addr v4, v7
+004b: div-int/2addr v4, v5
+004c: add-int/2addr v6, v4
+004d: iget v4, v8, com/wave/zero/flow/features/screen/ScreenCastService->gel:I
+004f: sget-object v5, android/graphics/Bitmap$Config->ARGB_8888:Landroid/graphics/Bitmap$Config;
+0051: invoke-static {v6,v4,v5}, android/graphics/Bitmap->createBitmap(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;
+0054: move-result-object v4
+0055: const-string v5, 'createBitmap(...)'
+0057: invoke-static {v4,v5}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+005a: invoke-virtual {v2}, android/media/Image$Plane->getBuffer()Ljava/nio/ByteBuffer;
+005d: move-result-object v2
+005e: invoke-virtual {v4,v2}, android/graphics/Bitmap->copyPixelsFromBuffer(Ljava/nio/Buffer;)V
+0061: invoke-virtual {v9}, android/media/Image->close()V
+0064: iget v2, v8, com/wave/zero/flow/features/screen/ScreenCastService->gcgoe:I
+0066: if-eq v6, v2, ->0076
+0068: iget v5, v8, com/wave/zero/flow/features/screen/ScreenCastService->gel:I
+006a: invoke-static {v4,v3,v3,v2,v5}, android/graphics/Bitmap->createBitmap(Landroid/graphics/Bitmap;IIII)Landroid/graphics/Bitmap;
+006d: move-result-object v2
+006e: invoke-virtual {v4}, android/graphics/Bitmap->recycle()V
+0071: move-object v4, v2
+0072: goto ->0076
+0073: move-exception v8
+0074: goto/16 ->00f1
+0076: invoke-static {v4}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;)V
+0079: iget v2, v8, com/wave/zero/flow/features/screen/ScreenCastService->gcgoe:I
+007b: int-to-float v2, v2
+007c: sget v3, com/wave/zero/flow/features/screen/ScreenCastService->gv:F
+007e: mul-float/2addr v2, v3
+007f: float-to-int v2, v2
+0080: iget v3, v8, com/wave/zero/flow/features/screen/ScreenCastService->gel:I
+0082: int-to-float v3, v3
+0083: sget v5, com/wave/zero/flow/features/screen/ScreenCastService->gv:F
+0085: mul-float/2addr v3, v5
+0086: float-to-int v3, v3
+0087: const/4 v5, #1
+0088: invoke-static {v4,v2,v3,v5}, android/graphics/Bitmap->createScaledBitmap(Landroid/graphics/Bitmap;IIZ)Landroid/graphics/Bitmap;
+008b: move-result-object v2
+008c: const-string v3, 'createScaledBitmap(...)'
+008e: invoke-static {v2,v3}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0091: if-eq v2, v4, ->0096
+0093: invoke-virtual {v4}, android/graphics/Bitmap->recycle()V
+0096: sget-object v3, com/wave/zero/flow/service/PlatformAssistDaemon->jxhplobyct:Lcom/wave/zero/flow/service/PlatformAssistDaemon$aatfw;
+0098: invoke-virtual {v3}, com/wave/zero/flow/service/PlatformAssistDaemon$aatfw->afiwz()Lcom/wave/zero/flow/service/PlatformAssistDaemon;
+009b: move-result-object v3
+009c: if-eqz v3, ->00a5
+009e: invoke-virtual {v3}, com/wave/zero/flow/service/PlatformAssistDaemon->mhmkr()Z
+00a1: move-result v3
+00a2: if-ne v3, v5, ->00a5
+00a4: goto ->00b8
+00a5: sget-object v3, z/Vo->aatfw:Lz/Vo;
+00a7: invoke-virtual {v3}, z/Vo->ccuvjvbsoz()Z
+00aa: move-result v3
+00ab: if-nez v3, ->00b8
+00ad: sget-object v3, z/pvausieyi->aatfw:Lz/pvausieyi;
+00af: invoke-virtual {v3}, z/pvausieyi->cvqmcfqz()Z
+00b2: move-result v3
+00b3: if-eqz v3, ->00b6
+00b5: goto ->00b8
+00b6: move-object v3, v2
+00b7: goto ->00bc
+00b8: invoke-static {v2}, z/ckyvpul->aatfw(Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;
+00bb: move-result-object v3
+00bc: new-instance v4, Ljava/io/ByteArrayOutputStream;
+00be: invoke-direct {v4}, java/io/ByteArrayOutputStream-><init>()V
+00c1: sget v5, android/os/Build$VERSION->SDK_INT:I
+00c3: const/16 v6, #30
+00c5: if-lt v5, v6, ->00cc
+00c7: invoke-static {}, z/chkr->afsjusblk()Landroid/graphics/Bitmap$CompressFormat;
+00ca: move-result-object v5
+00cb: goto ->00ce
+00cc: sget-object v5, android/graphics/Bitmap$CompressFormat->WEBP:Landroid/graphics/Bitmap$CompressFormat;
+00ce: sget v6, com/wave/zero/flow/features/screen/ScreenCastService->gulkyzos:I
+00d0: invoke-virtual {v3,v5,v6,v4}, android/graphics/Bitmap->compress(Landroid/graphics/Bitmap$CompressFormat;ILjava/io/OutputStream;)Z
+00d3: sget-object v5, com/wave/zero/flow/features/screen/ScreenCastService->hbf:Lkotlin/jvm/functions/Function1;
+00d5: if-eqz v5, ->00e3
+00d7: invoke-virtual {v4}, java/io/ByteArrayOutputStream->toByteArray()[B
+00da: move-result-object v4
+00db: const-string v6, 'toByteArray(...)'
+00dd: invoke-static {v4,v6}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+00e0: invoke-interface {v5,v4}, kotlin/jvm/functions/Function1->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+00e3: iget-object v8, v8, com/wave/zero/flow/features/screen/ScreenCastService->fubqnfu:Ljava/util/concurrent/atomic/AtomicLong;
+00e5: invoke-virtual {v8,v0,v1}, java/util/concurrent/atomic/AtomicLong->set(J)V
+00e8: if-eq v3, v2, ->00ed
+00ea: invoke-virtual {v3}, android/graphics/Bitmap->recycle()V
+00ed: invoke-virtual {v2}, android/graphics/Bitmap->recycle()V
+00f0: return-void 
+00f1: invoke-virtual {v9}, android/media/Image->close()V
+00f4: sget-object v9, z/Hb->aatfw:Lz/Hb;
+00f6: invoke-virtual {v8}, java/lang/Throwable->getMessage()Ljava/lang/String;
+00f9: move-result-object v8
+00fa: const-string v0, '画面处理出错: '
+00fc: const-string v1, '投屏服务'
+00fe: invoke-static {v0,v8,v9,v1}, z/jj->ay(Ljava/lang/String;Ljava/lang/String;Lz/Hb;Ljava/lang/String;)V
+0101: return-void 
+0102: invoke-virtual {v9}, android/media/ImageReader->acquireLatestImage()Landroid/media/Image;
+0105: move-result-object v8
+0106: if-eqz v8, ->010b
+0108: invoke-virtual {v8}, android/media/Image->close()V
+010b: return-void 
+
+### com/wave/zero/flow/features/screen/ScreenCastService->ayfrdqeyh()Landroid/media/projection/MediaProjection;  [insns=0x7c682 units=3 gap=3 bad=0]
+0000: iget-object v0, v1, com/wave/zero/flow/features/screen/ScreenCastService->ffxhxfettt:Landroid/media/projection/MediaProjection;
+0002: return-object v0
+
+### com/wave/zero/flow/features/screen/ScreenCastService->bfbyn(ILandroid/content/Intent;)Z  [insns=0x7c688 units=178 gap=187 bad=0]
+0000: const-string v0, '投屏服务'
+0002: const-string v1, 'media_projection'
+0004: invoke-virtual {v3,v1}, android/content/Context->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+0007: move-result-object v1
+0008: const-string v2, 'null cannot be cast to non-null type android.media.projection.MediaProjectionManager'
+000a: invoke-static {v1,v2}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+000d: check-cast v1, Landroid/media/projection/MediaProjectionManager;
+000f: const/4 v2, #0
+0010: invoke-virtual {v1,v4,v5}, android/media/projection/MediaProjectionManager->getMediaProjection(ILandroid/content/Intent;)Landroid/media/projection/MediaProjection;
+0013: move-result-object v4
+0014: if-nez v4, ->0025
+0016: sget-object v4, z/Hb->aatfw:Lz/Hb;
+0018: const-string v5, '获取 MediaProjection 返回空'
+001a: invoke-virtual {v4,v0,v5}, z/Hb->afsjusblk(Ljava/lang/String;Ljava/lang/String;)I
+001d: sget-object v4, com/wave/zero/flow/features/screen/ScreenCastService->hea:Lkotlin/jvm/functions/Function0;
+001f: if-eqz v4, ->00b1
+0021: invoke-interface {v4}, kotlin/jvm/functions/Function0->invoke()Ljava/lang/Object;
+0024: return v2
+0025: iput-object v4, v3, com/wave/zero/flow/features/screen/ScreenCastService->ffxhxfettt:Landroid/media/projection/MediaProjection;
+0027: sget v5, android/os/Build$VERSION->SDK_INT:I
+0029: const/16 v0, #34
+002b: if-lt v5, v0, ->0032
+002d: sget-object v0, z/Aj->aatfw:Lz/Aj;
+002f: invoke-virtual {v0}, z/Aj->aatfw()V
+0032: new-instance v0, Lcom/wave/zero/flow/features/screen/ScreenCastService$startCapture$1;
+0034: invoke-direct {v0,v3}, com/wave/zero/flow/features/screen/ScreenCastService$startCapture$1-><init>(Lcom/wave/zero/flow/features/screen/ScreenCastService;)V
+0037: iget-object v1, v3, com/wave/zero/flow/features/screen/ScreenCastService->frw:Landroid/os/Handler;
+0039: invoke-virtual {v4,v0,v1}, android/media/projection/MediaProjection->registerCallback(Landroid/media/projection/MediaProjection$Callback;Landroid/os/Handler;)V
+003c: const-string v4, 'window'
+003e: invoke-virtual {v3,v4}, android/content/Context->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+0041: move-result-object v4
+0042: const-string v0, 'null cannot be cast to non-null type android.view.WindowManager'
+0044: invoke-static {v4,v0}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+0047: check-cast v4, Landroid/view/WindowManager;
+0049: new-instance v0, Landroid/util/DisplayMetrics;
+004b: invoke-direct {v0}, android/util/DisplayMetrics-><init>()V
+004e: const/16 v1, #30
+0050: if-lt v5, v1, ->0078
+0052: invoke-static {v4}, z/chkr->ajlywc(Landroid/view/WindowManager;)Landroid/view/WindowMetrics;
+0055: move-result-object v4
+0056: invoke-static {v4}, z/chkr->agdkcbl(Landroid/view/WindowMetrics;)Landroid/graphics/Rect;
+0059: move-result-object v4
+005a: const-string v5, 'getBounds(...)'
+005c: invoke-static {v4,v5}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+005f: invoke-virtual {v4}, android/graphics/Rect->width()I
+0062: move-result v5
+0063: iput v5, v3, com/wave/zero/flow/features/screen/ScreenCastService->fxwdeqg:I
+0065: invoke-virtual {v4}, android/graphics/Rect->height()I
+0068: move-result v4
+0069: iput v4, v3, com/wave/zero/flow/features/screen/ScreenCastService->gb:I
+006b: invoke-virtual {v3}, android/content/Context->getResources()Landroid/content/res/Resources;
+006e: move-result-object v4
+006f: invoke-virtual {v4}, android/content/res/Resources->getDisplayMetrics()Landroid/util/DisplayMetrics;
+0072: move-result-object v4
+0073: iget v4, v4, android/util/DisplayMetrics->densityDpi:I
+0075: iput v4, v3, com/wave/zero/flow/features/screen/ScreenCastService->gbvwwj:I
+0077: goto ->008b
+0078: invoke-interface {v4}, android/view/WindowManager->getDefaultDisplay()Landroid/view/Display;
+007b: move-result-object v4
+007c: invoke-virtual {v4,v0}, android/view/Display->getRealMetrics(Landroid/util/DisplayMetrics;)V
+007f: iget v4, v0, android/util/DisplayMetrics->widthPixels:I
+0081: iput v4, v3, com/wave/zero/flow/features/screen/ScreenCastService->fxwdeqg:I
+0083: iget v4, v0, android/util/DisplayMetrics->heightPixels:I
+0085: iput v4, v3, com/wave/zero/flow/features/screen/ScreenCastService->gb:I
+0087: iget v4, v0, android/util/DisplayMetrics->densityDpi:I
+0089: iput v4, v3, com/wave/zero/flow/features/screen/ScreenCastService->gbvwwj:I
+008b: invoke-direct {v3}, com/wave/zero/flow/features/screen/ScreenCastService->bd()Z
+008e: move-result v4
+008f: const/4 v5, #1
+0090: if-nez v4, ->0098
+0092: const/4 v4, #2
+0093: const/4 v0, #0
+0094: invoke-static {v3,v5,v2,v4,v0}, com/wave/zero/flow/features/screen/ScreenCastService->bjbfx(Lcom/wave/zero/flow/features/screen/ScreenCastService;ZZILjava/lang/Object;)V
+0097: return v2
+0098: invoke-direct {v3}, com/wave/zero/flow/features/screen/ScreenCastService->bcllp()V
+009b: sput-boolean v5, com/wave/zero/flow/features/screen/ScreenCastService->grcptdj:Z
+009d: return v5
+009e: move-exception v4
+009f: sget-object v5, z/Hb->aatfw:Lz/Hb;
+00a1: invoke-virtual {v4}, java/lang/Throwable->getMessage()Ljava/lang/String;
+00a4: move-result-object v4
+00a5: const-string v1, '获取 MediaProjection 失败: '
+00a7: invoke-static {v1,v4,v5,v0}, z/rdhgeljl->awabjxeyau(Ljava/lang/String;Ljava/lang/String;Lz/Hb;Ljava/lang/String;)V
+00aa: sget-object v4, com/wave/zero/flow/features/screen/ScreenCastService->hea:Lkotlin/jvm/functions/Function0;
+00ac: if-eqz v4, ->00b1
+00ae: invoke-interface {v4}, kotlin/jvm/functions/Function0->invoke()Ljava/lang/Object;
+00b1: return v2
+
+### com/wave/zero/flow/features/screen/ScreenCastService->bjszptugg(Lcom/wave/zero/flow/features/screen/ScreenCastService;)V  [insns=0x7c7fe units=4 gap=4 bad=0]
+0000: const/4 v0, #0
+0001: iput-boolean v0, v1, com/wave/zero/flow/features/screen/ScreenCastService->gfwbnhvti:Z
+0003: return-void 
+

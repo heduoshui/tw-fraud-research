@@ -1,0 +1,27 @@
+### com/wave/zero/flow/keepalive/RecoveryWorker->doWork()Landroidx/work/ListenableWorker$Result;  [insns=0x8d720 units=54 gap=54 bad=0]
+0000: invoke-virtual {v5}, androidx/work/ListenableWorker->getApplicationContext()Landroid/content/Context;
+0003: move-result-object v0
+0004: const-string v1, 'getApplicationContext(...)'
+0006: invoke-static {v0,v1}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0009: sget-object v1, z/dgfqxwcseg->aatfw:Lz/dgfqxwcseg;
+000b: invoke-virtual {v1,v0}, z/dgfqxwcseg->abwuff(Landroid/content/Context;)Z
+000e: move-result v1
+000f: const-string v2, 'success(...)'
+0011: if-nez v1, ->0029
+0013: sget-object v1, z/Hb->aatfw:Lz/Hb;
+0015: const-string v3, 'RecoveryWorker'
+0017: const-string v4, '保活检查: 无障碍未启用 触发恢复'
+0019: invoke-virtual {v1,v3,v4}, z/Hb->afsjusblk(Ljava/lang/String;Ljava/lang/String;)I
+001c: sget-object v1, com/wave/zero/flow/keepalive/acgpossk->aatfw:Lcom/wave/zero/flow/keepalive/acgpossk;
+001e: invoke-virtual {v1,v0}, com/wave/zero/flow/keepalive/acgpossk->abwuff(Landroid/content/Context;)V
+0021: invoke-static {}, androidx/work/ListenableWorker$Result->success()Landroidx/work/ListenableWorker$Result;
+0024: move-result-object v0
+0025: invoke-static {v0,v2}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0028: return-object v0
+0029: sget-object v1, z/pjpfrf->aatfw:Lz/pjpfrf;
+002b: invoke-virtual {v1,v0}, z/pjpfrf->aatfw(Landroid/content/Context;)V
+002e: invoke-static {}, androidx/work/ListenableWorker$Result->success()Landroidx/work/ListenableWorker$Result;
+0031: move-result-object v0
+0032: invoke-static {v0,v2}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0035: return-object v0
+

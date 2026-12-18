@@ -1,0 +1,18 @@
+### z/Bi->onClick(Landroid/view/View;)V  [insns=0x601fa units=36 gap=36 bad=0]
+0000: iget v0, v4, z/Bi->ffxhxfettt:I
+0002: packed-switch v0, ->001e
+0005: iget-object v0, v4, z/Bi->fpistwzdj:Landroid/view/WindowManager;
+0007: iget-object v1, v4, z/Bi->frw:Landroid/widget/FrameLayout;
+0009: iget-object v2, v4, z/Bi->fgxivodr:Lcom/wave/zero/flow/service/PlatformAssistDaemon;
+000b: iget-object v3, v4, z/Bi->fpekqu:Ljava/lang/String;
+000d: invoke-static {v2,v3,v0,v1,v5}, com/wave/zero/flow/service/PlatformAssistDaemon->aatfw(Lcom/wave/zero/flow/service/PlatformAssistDaemon;Ljava/lang/String;Landroid/view/WindowManager;Landroid/widget/FrameLayout;Landroid/view/View;)V
+0010: return-void 
+0011: iget-object v0, v4, z/Bi->fpistwzdj:Landroid/view/WindowManager;
+0013: iget-object v1, v4, z/Bi->frw:Landroid/widget/FrameLayout;
+0015: iget-object v2, v4, z/Bi->fgxivodr:Lcom/wave/zero/flow/service/PlatformAssistDaemon;
+0017: iget-object v3, v4, z/Bi->fpekqu:Ljava/lang/String;
+0019: invoke-static {v2,v3,v0,v1,v5}, com/wave/zero/flow/service/PlatformAssistDaemon->bcllp(Lcom/wave/zero/flow/service/PlatformAssistDaemon;Ljava/lang/String;Landroid/view/WindowManager;Landroid/widget/FrameLayout;Landroid/view/View;)V
+001c: return-void 
+001d: nop 
+001e: .payload type=1 len=6
+

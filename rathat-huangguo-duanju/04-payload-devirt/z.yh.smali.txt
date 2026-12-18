@@ -1,0 +1,6 @@
+### z/yh->get()Ljava/lang/Object;  [insns=0x8de2e units=7 gap=7 bad=0]
+0000: iget-object v0, v1, z/yh->abwuff:Lz/Pj;
+0002: invoke-interface {v0}, z/Pj->get()Ljava/lang/Object;
+0005: move-result-object v0
+0006: return-object v0
+

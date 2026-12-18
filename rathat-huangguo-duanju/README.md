@@ -6,6 +6,8 @@ TLP:CLEAR. Indicators, behaviour and analysis only. No binaries, no unpacking or
 
 The behaviour (fake Google Play update page, local VPN during install, accessibility-driven permission grabbing) matches the pattern the Criminal Investigation Bureau described publicly on 2026-11-26 for fake short-drama apps used in online-banking theft. I make no claim that this exact sample is one of the cases the Bureau handled.
 
+**Contents of this folder:** [FULL_ANALYSIS.md](FULL_ANALYSIS.md) (complete working report, translated), [CODE_GUIDE.md](CODE_GUIDE.md) (map of the recovered code and tools), and the artefacts: `01-dropper/` to `07-c2-protocol/` (decompiled sources, devirtualised nmmp listing, native-library decompilation, configs, captured C2 traffic) and `tools/` (container decryptor, nmmp devirtualiser, UPX/NRV2E unpacker, Ghidra scripts). Text only: no APK, dex or .so files. The code is malicious: read it, do not build or run it. Chinese and Russian strings inside the config files and sources are the malware's own UI text.
+
 Analysis done 2026-12-12 (UTC) on an isolated server with an instrumented Android emulator, plus static reverse engineering. Every statement below is marked as observed in the sandbox or derived from code.
 
 ## Samples
@@ -94,7 +96,7 @@ libmedia_codec.so cfee76ec4317473dd84bc05c76dc2477687315d5ca664faa55f4c929a1a123
 
 **Infrastructure fingerprints.**
 - C2 certificate (issued 2026-11-25) names `apk.wanjundgr.asia` and `cloud.wanjunerpt.asia`; the second name is probably the operator panel.
-- Statistics server: nginx 1.18 on Ubuntu, 192.238.254.157, in the same 192.238.0.0/16 range as other infrastructure seen in this research.
+- Statistics server: nginx 1.18 on Ubuntu, 192.238.254.157, in the 192.238.0.0/16 range.
 - Lure page: `*.hgdjxzy6.com` certificate issued 2026-11-17, page changed 2026-12-08; sub-domain `1201` and channel `ch=dbpdwyb` look like partner-traffic numbering. The page carries a CNZZ counter (`id=1281517367`) plus Baidu Tongji and Microsoft Clarity, each with its own owner id.
 - Overlay templates were edited between 2026-11-27 and 2026-12-05 (10:12 to 14:13 UTC), the payload was built 2026-10-11.
 - Clustering values: builder job id `Po5W7OoTr`, `deviceKeySalt` `038dc77efac505b1e36685388898b41e`, r8 map id above, internal names `com.shell.template`, `com.wave.zero.flow`, host `appassets.shelltemplate.internal`, source files `PlatformAssistDaemon.kt`, `DxsModule.kt`, `RemoteDeployCtrl.kt`, `WhatsAppModule.kt`. The dropper is signed with the AOSP test key (`a40da80a…1bf5dc`).

@@ -1,0 +1,8 @@
+### z/san->onImageAvailable(Landroid/media/ImageReader;)V  [insns=0x55326 units=12 gap=12 bad=0]
+0000: iget-object v0, v4, z/san->acgpossk:Lz/sbdhknx;
+0002: iget-object v1, v4, z/san->adwzbugqk:Ljava/util/concurrent/CountDownLatch;
+0004: iget-object v2, v4, z/san->aatfw:Lkotlin/jvm/internal/Ref$ObjectRef;
+0006: iget v3, v4, z/san->abwuff:I
+0008: invoke-static {v2,v3,v0,v1,v5}, z/sbdhknx->afsjusblk(Lkotlin/jvm/internal/Ref$ObjectRef;ILz/sbdhknx;Ljava/util/concurrent/CountDownLatch;Landroid/media/ImageReader;)V
+000b: return-void 
+

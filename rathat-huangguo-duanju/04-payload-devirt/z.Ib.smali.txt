@@ -1,0 +1,12 @@
+### z/Ib->run()V  [insns=0x7fd1e units=24 gap=24 bad=0]
+0000: iget v0, v1, z/Ib->ffxhxfettt:I
+0002: packed-switch v0, ->0012
+0005: iget-object v0, v1, z/Ib->fgxivodr:Lorg/json/JSONObject;
+0007: invoke-static {v0}, z/Jb->afsjusblk(Lorg/json/JSONObject;)V
+000a: return-void 
+000b: iget-object v0, v1, z/Ib->fgxivodr:Lorg/json/JSONObject;
+000d: invoke-static {v0}, z/Jb->adwzbugqk(Lorg/json/JSONObject;)V
+0010: return-void 
+0011: nop 
+0012: .payload type=1 len=6
+

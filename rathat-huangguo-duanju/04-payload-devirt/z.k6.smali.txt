@@ -1,0 +1,262 @@
+### z/k6->ahf(Ljava/lang/Class;Lz/k6;)V  [insns=0x7fd90 units=9 gap=9 bad=0]
+0000: invoke-virtual {v2}, z/k6->agdkcbl()V
+0003: sget-object v0, z/k6->defaultInstanceMap:Ljava/util/Map;
+0005: invoke-interface {v0,v1,v2}, java/util/Map->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+0008: return-void 
+
+### z/k6->afx()Z  [insns=0x7fda2 units=11 gap=11 bad=0]
+0000: iget v0, v2, z/k6->memoizedSerializedSize:I
+0002: const/high16 v1, #0x80000000
+0004: and-int/2addr v0, v1
+0005: if-eqz v0, ->0009
+0007: const/4 v0, #1
+0008: return v0
+0009: const/4 v0, #0
+000a: return v0
+
+### z/k6->agdkcbl()V  [insns=0x7fdb8 units=9 gap=9 bad=0]
+0000: iget v0, v2, z/k6->memoizedSerializedSize:I
+0002: const v1, #2147483647
+0005: and-int/2addr v0, v1
+0006: iput v0, v2, z/k6->memoizedSerializedSize:I
+0008: return-void 
+
+### z/k6->aatfw(Lz/no;)I  [insns=0x7fdca units=85 gap=85 bad=0]
+0000: invoke-virtual {v3}, z/k6->afx()Z
+0003: move-result v0
+0004: if-eqz v0, ->002d
+0006: if-nez v4, ->001a
+0008: sget-object v4, z/Ij->acgpossk:Lz/Ij;
+000a: invoke-virtual {v4}, java/lang/Object->getClass()Ljava/lang/Class;
+000d: invoke-virtual {v3}, java/lang/Object->getClass()Ljava/lang/Class;
+0010: move-result-object v0
+0011: invoke-virtual {v4,v0}, z/Ij->aatfw(Ljava/lang/Class;)Lz/no;
+0014: move-result-object v4
+0015: invoke-interface {v4,v3}, z/no->acgpossk(Lz/k6;)I
+0018: move-result v4
+0019: goto ->001e
+001a: invoke-interface {v4,v3}, z/no->acgpossk(Lz/k6;)I
+001d: move-result v4
+001e: if-ltz v4, ->0021
+0020: return v4
+0021: new-instance v0, Ljava/lang/IllegalStateException;
+0023: const-string v1, 'serialized size must be non-negative, was '
+0025: invoke-static {v4,v1}, z/ke->ahdpsbxig(ILjava/lang/String;)Ljava/lang/String;
+0028: move-result-object v4
+0029: invoke-direct {v0,v4}, java/lang/IllegalStateException-><init>(Ljava/lang/String;)V
+002c: throw v0
+002d: iget v0, v3, z/k6->memoizedSerializedSize:I
+002f: const v1, #2147483647
+0032: and-int v2, v0, v1
+0034: if-eq v2, v1, ->0039
+0036: and-int v4, v0, v1
+0038: return v4
+0039: if-nez v4, ->004d
+003b: sget-object v4, z/Ij->acgpossk:Lz/Ij;
+003d: invoke-virtual {v4}, java/lang/Object->getClass()Ljava/lang/Class;
+0040: invoke-virtual {v3}, java/lang/Object->getClass()Ljava/lang/Class;
+0043: move-result-object v0
+0044: invoke-virtual {v4,v0}, z/Ij->aatfw(Ljava/lang/Class;)Lz/no;
+0047: move-result-object v4
+0048: invoke-interface {v4,v3}, z/no->acgpossk(Lz/k6;)I
+004b: move-result v4
+004c: goto ->0051
+004d: invoke-interface {v4,v3}, z/no->acgpossk(Lz/k6;)I
+0050: move-result v4
+0051: invoke-virtual {v3,v4}, z/k6->aitdjevuve(I)V
+0054: return v4
+
+### z/k6->equals(Ljava/lang/Object;)Z  [insns=0x7fe74 units=39 gap=39 bad=0]
+0000: if-ne v2, v3, ->0004
+0002: const/4 v3, #1
+0003: return v3
+0004: if-nez v3, ->0007
+0006: goto ->0011
+0007: invoke-virtual {v2}, java/lang/Object->getClass()Ljava/lang/Class;
+000a: move-result-object v0
+000b: invoke-virtual {v3}, java/lang/Object->getClass()Ljava/lang/Class;
+000e: move-result-object v1
+000f: if-eq v0, v1, ->0013
+0011: const/4 v3, #0
+0012: return v3
+0013: sget-object v0, z/Ij->acgpossk:Lz/Ij;
+0015: invoke-virtual {v0}, java/lang/Object->getClass()Ljava/lang/Class;
+0018: invoke-virtual {v2}, java/lang/Object->getClass()Ljava/lang/Class;
+001b: move-result-object v1
+001c: invoke-virtual {v0,v1}, z/Ij->aatfw(Ljava/lang/Class;)Lz/no;
+001f: move-result-object v0
+0020: check-cast v3, Lz/k6;
+0022: invoke-interface {v0,v2,v3}, z/no->adwzbugqk(Lz/k6;Lz/k6;)Z
+0025: move-result v3
+0026: return v3
+
+### z/k6->afsjusblk(Lz/k6;Z)Z  [insns=0x7fec2 units=42 gap=42 bad=0]
+0000: const/4 v0, #1
+0001: invoke-virtual {v2,v0}, z/k6->acgpossk(I)Ljava/lang/Object;
+0004: move-result-object v1
+0005: check-cast v1, Ljava/lang/Byte;
+0007: invoke-virtual {v1}, java/lang/Byte->byteValue()B
+000a: move-result v1
+000b: if-ne v1, v0, ->000e
+000d: return v0
+000e: if-nez v1, ->0012
+0010: const/4 v2, #0
+0011: return v2
+0012: sget-object v0, z/Ij->acgpossk:Lz/Ij;
+0014: invoke-virtual {v0}, java/lang/Object->getClass()Ljava/lang/Class;
+0017: invoke-virtual {v2}, java/lang/Object->getClass()Ljava/lang/Class;
+001a: move-result-object v1
+001b: invoke-virtual {v0,v1}, z/Ij->aatfw(Ljava/lang/Class;)Lz/no;
+001e: move-result-object v0
+001f: invoke-interface {v0,v2}, z/no->afx(Ljava/lang/Object;)Z
+0022: move-result v0
+0023: if-eqz v3, ->0029
+0025: const/4 v3, #2
+0026: invoke-virtual {v2,v3}, z/k6->acgpossk(I)Ljava/lang/Object;
+0029: return v0
+
+### z/k6->aitdjevuve(I)V  [insns=0x7ff16 units=27 gap=27 bad=0]
+0000: if-ltz v3, ->000f
+0002: iget v0, v2, z/k6->memoizedSerializedSize:I
+0004: const/high16 v1, #0x80000000
+0006: and-int/2addr v0, v1
+0007: const v1, #2147483647
+000a: and-int/2addr v3, v1
+000b: or-int/2addr v3, v0
+000c: iput v3, v2, z/k6->memoizedSerializedSize:I
+000e: return-void 
+000f: new-instance v0, Ljava/lang/IllegalStateException;
+0011: const-string v1, 'serialized size must be non-negative, was '
+0013: invoke-static {v3,v1}, z/ke->ahdpsbxig(ILjava/lang/String;)Ljava/lang/String;
+0016: move-result-object v3
+0017: invoke-direct {v0,v3}, java/lang/IllegalStateException-><init>(Ljava/lang/String;)V
+001a: throw v0
+
+### z/k6->abwuff(Lz/tica;)V  [insns=0x7ff4c units=27 gap=27 bad=0]
+0000: sget-object v0, z/Ij->acgpossk:Lz/Ij;
+0002: invoke-virtual {v0}, java/lang/Object->getClass()Ljava/lang/Class;
+0005: invoke-virtual {v2}, java/lang/Object->getClass()Ljava/lang/Class;
+0008: move-result-object v1
+0009: invoke-virtual {v0,v1}, z/Ij->aatfw(Ljava/lang/Class;)Lz/no;
+000c: move-result-object v0
+000d: iget-object v1, v3, z/tica->gcgoe:Lz/mm;
+000f: if-eqz v1, ->0012
+0011: goto ->0017
+0012: new-instance v1, Lz/mm;
+0014: invoke-direct {v1,v3}, z/mm-><init>(Lz/tica;)V
+0017: invoke-interface {v0,v2,v1}, z/no->aatfw(Ljava/lang/Object;Lz/mm;)V
+001a: return-void 
+
+### z/k6->afiwz(Ljava/lang/reflect/Method;Lz/k6;[Ljava/lang/Object;)Ljava/lang/Object;  [insns=0x7ff82 units=41 gap=51 bad=0]
+0000: invoke-virtual {v0,v1,v2}, java/lang/reflect/Method->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+0003: move-result-object v0
+0004: return-object v0
+0005: move-exception v0
+0006: invoke-virtual {v0}, java/lang/reflect/InvocationTargetException->getCause()Ljava/lang/Throwable;
+0009: move-result-object v0
+000a: instance-of v1, v0, Ljava/lang/RuntimeException;
+000c: if-nez v1, ->001d
+000e: instance-of v1, v0, Ljava/lang/Error;
+0010: if-eqz v1, ->0015
+0012: check-cast v0, Ljava/lang/Error;
+0014: throw v0
+0015: new-instance v1, Ljava/lang/RuntimeException;
+0017: const-string v2, 'Unexpected exception thrown by generated accessor method.'
+0019: invoke-direct {v1,v2,v0}, java/lang/RuntimeException-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+001c: throw v1
+001d: check-cast v0, Ljava/lang/RuntimeException;
+001f: throw v0
+0020: move-exception v0
+0021: new-instance v1, Ljava/lang/RuntimeException;
+0023: const-string v2, "Couldn't use Java reflection to implement protocol message reflection."
+0025: invoke-direct {v1,v2,v0}, java/lang/RuntimeException-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+0028: throw v1
+
+### z/k6->ahdpsbxig()Lz/k6;  [insns=0x7ffe8 units=8 gap=8 bad=0]
+0000: const/4 v0, #4
+0001: invoke-virtual {v1,v0}, z/k6->acgpossk(I)Ljava/lang/Object;
+0004: move-result-object v0
+0005: check-cast v0, Lz/k6;
+0007: return-object v0
+
+### z/k6->hashCode()I  [insns=0x7fff8 units=50 gap=50 bad=0]
+0000: invoke-virtual {v2}, z/k6->afx()Z
+0003: move-result v0
+0004: if-eqz v0, ->0018
+0006: sget-object v0, z/Ij->acgpossk:Lz/Ij;
+0008: invoke-virtual {v0}, java/lang/Object->getClass()Ljava/lang/Class;
+000b: invoke-virtual {v2}, java/lang/Object->getClass()Ljava/lang/Class;
+000e: move-result-object v1
+000f: invoke-virtual {v0,v1}, z/Ij->aatfw(Ljava/lang/Class;)Lz/no;
+0012: move-result-object v0
+0013: invoke-interface {v0,v2}, z/no->afiwz(Lz/k6;)I
+0016: move-result v0
+0017: return v0
+0018: iget v0, v2, z/btzcnjle->memoizedHashCode:I
+001a: if-nez v0, ->002f
+001c: sget-object v0, z/Ij->acgpossk:Lz/Ij;
+001e: invoke-virtual {v0}, java/lang/Object->getClass()Ljava/lang/Class;
+0021: invoke-virtual {v2}, java/lang/Object->getClass()Ljava/lang/Class;
+0024: move-result-object v1
+0025: invoke-virtual {v0,v1}, z/Ij->aatfw(Ljava/lang/Class;)Lz/no;
+0028: move-result-object v0
+0029: invoke-interface {v0,v2}, z/no->afiwz(Lz/k6;)I
+002c: move-result v0
+002d: iput v0, v2, z/btzcnjle->memoizedHashCode:I
+002f: iget v0, v2, z/btzcnjle->memoizedHashCode:I
+0031: return v0
+
+### z/k6->toString()Ljava/lang/String;  [insns=0x8005c units=28 gap=28 bad=0]
+0000: invoke-super {v3}, java/lang/Object->toString()Ljava/lang/String;
+0003: move-result-object v0
+0004: sget-object v1, z/of->aatfw:[C
+0006: new-instance v1, Ljava/lang/StringBuilder;
+0008: invoke-direct {v1}, java/lang/StringBuilder-><init>()V
+000b: const-string v2, '# '
+000d: invoke-virtual {v1,v2}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0010: invoke-virtual {v1,v0}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0013: const/4 v0, #0
+0014: invoke-static {v3,v1,v0}, z/of->acgpossk(Lz/k6;Ljava/lang/StringBuilder;I)V
+0017: invoke-virtual {v1}, java/lang/StringBuilder->toString()Ljava/lang/String;
+001a: move-result-object v0
+001b: return-object v0
+
+### z/k6->adwzbugqk(Ljava/lang/Class;)Lz/k6;  [insns=0x80094 units=70 gap=79 bad=0]
+0000: sget-object v0, z/k6->defaultInstanceMap:Ljava/util/Map;
+0002: invoke-interface {v0,v3}, java/util/Map->get(Ljava/lang/Object;)Ljava/lang/Object;
+0005: move-result-object v0
+0006: check-cast v0, Lz/k6;
+0008: if-nez v0, ->0028
+000a: invoke-virtual {v3}, java/lang/Class->getName()Ljava/lang/String;
+000d: move-result-object v0
+000e: invoke-virtual {v3}, java/lang/Class->getClassLoader()Ljava/lang/ClassLoader;
+0011: move-result-object v1
+0012: const/4 v2, #1
+0013: invoke-static {v0,v2,v1}, java/lang/Class->forName(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
+0016: sget-object v0, z/k6->defaultInstanceMap:Ljava/util/Map;
+0018: invoke-interface {v0,v3}, java/util/Map->get(Ljava/lang/Object;)Ljava/lang/Object;
+001b: move-result-object v0
+001c: check-cast v0, Lz/k6;
+001e: goto ->0028
+001f: move-exception v3
+0020: new-instance v0, Ljava/lang/IllegalStateException;
+0022: const-string v1, 'Class initialization cannot fail.'
+0024: invoke-direct {v0,v1,v3}, java/lang/IllegalStateException-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+0027: throw v0
+0028: if-nez v0, ->0045
+002a: invoke-static {v3}, z/et->adwzbugqk(Ljava/lang/Class;)Ljava/lang/Object;
+002d: move-result-object v0
+002e: check-cast v0, Lz/k6;
+0030: const/4 v1, #6
+0031: invoke-virtual {v0,v1}, z/k6->acgpossk(I)Ljava/lang/Object;
+0034: move-result-object v0
+0035: check-cast v0, Lz/k6;
+0037: if-eqz v0, ->003f
+0039: sget-object v1, z/k6->defaultInstanceMap:Ljava/util/Map;
+003b: invoke-interface {v1,v3,v0}, java/util/Map->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+003e: return-object v0
+003f: new-instance v3, Ljava/lang/IllegalStateException;
+0041: invoke-direct {v3}, java/lang/IllegalStateException-><init>()V
+0044: throw v3
+0045: return-object v0
+

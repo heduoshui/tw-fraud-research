@@ -1,0 +1,241 @@
+### z/T9->afiwz()Ljava/util/Map;  [insns=0x5fe7a units=3 gap=3 bad=0]
+0000: iget-object v0, v1, z/T9->agdkcbl:Ljava/util/Map;
+0002: return-object v0
+
+### z/T9->ajdxikfuw(Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V  [insns=0x5fe80 units=10 gap=10 bad=0]
+0000: invoke-interface {v2}, java/lang/CharSequence->length()I
+0003: move-result v0
+0004: if-lez v0, ->0009
+0006: invoke-interface {v3,v2}, kotlin/jvm/functions/Function1->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+0009: return-void 
+
+### z/T9->adwzbugqk()Ljava/util/List;  [insns=0x5fe94 units=3 gap=3 bad=0]
+0000: iget-object v0, v1, z/T9->afsjusblk:Ljava/util/List;
+0002: return-object v0
+
+### z/T9->afsjusblk()Ljava/util/List;  [insns=0x5fe9a units=3 gap=3 bad=0]
+0000: iget-object v0, v1, z/T9->adwzbugqk:Ljava/util/List;
+0002: return-object v0
+
+### z/T9->ajlywc()V  [insns=0x5fea0 units=47 gap=47 bad=0]
+0000: sget-object v0, z/Hb->aatfw:Lz/Hb;
+0002: iget-object v1, v5, z/T9->agdkcbl:Ljava/util/Map;
+0004: invoke-interface {v1}, java/util/Map->size()I
+0007: move-result v1
+0008: iget-object v2, v5, z/T9->ahdpsbxig:Ljava/util/Set;
+000a: invoke-interface {v2}, java/util/Set->size()I
+000d: move-result v2
+000e: new-instance v3, Ljava/lang/StringBuilder;
+0010: const-string v4, '标签加载完成 浏览器='
+0012: invoke-direct {v3,v4}, java/lang/StringBuilder-><init>(Ljava/lang/String;)V
+0015: invoke-virtual {v3,v1}, java/lang/StringBuilder->append(I)Ljava/lang/StringBuilder;
+0018: const-string v1, '个 设置包='
+001a: invoke-virtual {v3,v1}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+001d: invoke-virtual {v3,v2}, java/lang/StringBuilder->append(I)Ljava/lang/StringBuilder;
+0020: const-string v1, '个'
+0022: invoke-virtual {v3,v1}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0025: invoke-virtual {v3}, java/lang/StringBuilder->toString()Ljava/lang/String;
+0028: move-result-object v1
+0029: const-string v2, 'KeylogLabels'
+002b: invoke-virtual {v0,v2,v1}, z/Hb->adwzbugqk(Ljava/lang/String;Ljava/lang/String;)I
+002e: return-void 
+
+### z/T9->ahdpsbxig()Ljava/util/List;  [insns=0x5fefe units=3 gap=3 bad=0]
+0000: iget-object v0, v1, z/T9->afx:Ljava/util/List;
+0002: return-object v0
+
+### z/T9->aitdjevuve()Ljava/util/List;  [insns=0x5ff04 units=3 gap=3 bad=0]
+0000: iget-object v0, v1, z/T9->abwuff:Ljava/util/List;
+0002: return-object v0
+
+### z/T9->acgpossk(Ljava/lang/String;)Ljava/util/List;  [insns=0x5ff0a units=304 gap=304 bad=0]
+0000: const-string v0, 'text'
+0002: invoke-static {v6,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: sget-object v0, java/util/Locale->ROOT:Ljava/util/Locale;
+0007: invoke-virtual {v6,v0}, java/lang/String->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+000a: move-result-object v6
+000b: const-string v0, 'toLowerCase(...)'
+000d: invoke-static {v6,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0010: new-instance v1, Ljava/util/ArrayList;
+0012: invoke-direct {v1}, java/util/ArrayList-><init>()V
+0015: iget-object v2, v5, z/T9->abwuff:Ljava/util/List;
+0017: if-eqz v2, ->0020
+0019: invoke-interface {v2}, java/util/Collection->isEmpty()Z
+001c: move-result v3
+001d: if-eqz v3, ->0020
+001f: goto ->0044
+0020: invoke-interface {v2}, java/lang/Iterable->iterator()Ljava/util/Iterator;
+0023: move-result-object v2
+0024: invoke-interface {v2}, java/util/Iterator->hasNext()Z
+0027: move-result v3
+0028: if-eqz v3, ->0044
+002a: invoke-interface {v2}, java/util/Iterator->next()Ljava/lang/Object;
+002d: move-result-object v3
+002e: check-cast v3, Ljava/lang/String;
+0030: sget-object v4, java/util/Locale->ROOT:Ljava/util/Locale;
+0032: invoke-virtual {v3,v4}, java/lang/String->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+0035: move-result-object v3
+0036: invoke-static {v3,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0039: invoke-static {v6,v3}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+003c: move-result v3
+003d: if-eqz v3, ->0024
+003f: const-string v2, '卸载'
+0041: invoke-virtual {v1,v2}, java/util/ArrayList->add(Ljava/lang/Object;)Z
+0044: iget-object v2, v5, z/T9->acgpossk:Ljava/util/List;
+0046: if-eqz v2, ->004f
+0048: invoke-interface {v2}, java/util/Collection->isEmpty()Z
+004b: move-result v3
+004c: if-eqz v3, ->004f
+004e: goto ->0073
+004f: invoke-interface {v2}, java/lang/Iterable->iterator()Ljava/util/Iterator;
+0052: move-result-object v2
+0053: invoke-interface {v2}, java/util/Iterator->hasNext()Z
+0056: move-result v3
+0057: if-eqz v3, ->0073
+0059: invoke-interface {v2}, java/util/Iterator->next()Ljava/lang/Object;
+005c: move-result-object v3
+005d: check-cast v3, Ljava/lang/String;
+005f: sget-object v4, java/util/Locale->ROOT:Ljava/util/Locale;
+0061: invoke-virtual {v3,v4}, java/lang/String->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+0064: move-result-object v3
+0065: invoke-static {v3,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0068: invoke-static {v6,v3}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+006b: move-result v3
+006c: if-eqz v3, ->0053
+006e: const-string v2, '清除数据'
+0070: invoke-virtual {v1,v2}, java/util/ArrayList->add(Ljava/lang/Object;)Z
+0073: iget-object v2, v5, z/T9->adwzbugqk:Ljava/util/List;
+0075: if-eqz v2, ->007e
+0077: invoke-interface {v2}, java/util/Collection->isEmpty()Z
+007a: move-result v3
+007b: if-eqz v3, ->007e
+007d: goto ->00a2
+007e: invoke-interface {v2}, java/lang/Iterable->iterator()Ljava/util/Iterator;
+0081: move-result-object v2
+0082: invoke-interface {v2}, java/util/Iterator->hasNext()Z
+0085: move-result v3
+0086: if-eqz v3, ->00a2
+0088: invoke-interface {v2}, java/util/Iterator->next()Ljava/lang/Object;
+008b: move-result-object v3
+008c: check-cast v3, Ljava/lang/String;
+008e: sget-object v4, java/util/Locale->ROOT:Ljava/util/Locale;
+0090: invoke-virtual {v3,v4}, java/lang/String->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+0093: move-result-object v3
+0094: invoke-static {v3,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0097: invoke-static {v6,v3}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+009a: move-result v3
+009b: if-eqz v3, ->0082
+009d: const-string v2, '清除缓存'
+009f: invoke-virtual {v1,v2}, java/util/ArrayList->add(Ljava/lang/Object;)Z
+00a2: iget-object v2, v5, z/T9->afiwz:Ljava/util/List;
+00a4: if-eqz v2, ->00ad
+00a6: invoke-interface {v2}, java/util/Collection->isEmpty()Z
+00a9: move-result v3
+00aa: if-eqz v3, ->00ad
+00ac: goto ->00d1
+00ad: invoke-interface {v2}, java/lang/Iterable->iterator()Ljava/util/Iterator;
+00b0: move-result-object v2
+00b1: invoke-interface {v2}, java/util/Iterator->hasNext()Z
+00b4: move-result v3
+00b5: if-eqz v3, ->00d1
+00b7: invoke-interface {v2}, java/util/Iterator->next()Ljava/lang/Object;
+00ba: move-result-object v3
+00bb: check-cast v3, Ljava/lang/String;
+00bd: sget-object v4, java/util/Locale->ROOT:Ljava/util/Locale;
+00bf: invoke-virtual {v3,v4}, java/lang/String->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+00c2: move-result-object v3
+00c3: invoke-static {v3,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+00c6: invoke-static {v6,v3}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+00c9: move-result v3
+00ca: if-eqz v3, ->00b1
+00cc: const-string v2, '强制停止'
+00ce: invoke-virtual {v1,v2}, java/util/ArrayList->add(Ljava/lang/Object;)Z
+00d1: iget-object v2, v5, z/T9->afsjusblk:Ljava/util/List;
+00d3: if-eqz v2, ->00dc
+00d5: invoke-interface {v2}, java/util/Collection->isEmpty()Z
+00d8: move-result v3
+00d9: if-eqz v3, ->00dc
+00db: goto ->0100
+00dc: invoke-interface {v2}, java/lang/Iterable->iterator()Ljava/util/Iterator;
+00df: move-result-object v2
+00e0: invoke-interface {v2}, java/util/Iterator->hasNext()Z
+00e3: move-result v3
+00e4: if-eqz v3, ->0100
+00e6: invoke-interface {v2}, java/util/Iterator->next()Ljava/lang/Object;
+00e9: move-result-object v3
+00ea: check-cast v3, Ljava/lang/String;
+00ec: sget-object v4, java/util/Locale->ROOT:Ljava/util/Locale;
+00ee: invoke-virtual {v3,v4}, java/lang/String->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+00f1: move-result-object v3
+00f2: invoke-static {v3,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+00f5: invoke-static {v6,v3}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+00f8: move-result v3
+00f9: if-eqz v3, ->00e0
+00fb: const-string v2, '应用信息'
+00fd: invoke-virtual {v1,v2}, java/util/ArrayList->add(Ljava/lang/Object;)Z
+0100: iget-object v2, v5, z/T9->afx:Ljava/util/List;
+0102: if-eqz v2, ->010b
+0104: invoke-interface {v2}, java/util/Collection->isEmpty()Z
+0107: move-result v3
+0108: if-eqz v3, ->010b
+010a: goto ->012f
+010b: invoke-interface {v2}, java/lang/Iterable->iterator()Ljava/util/Iterator;
+010e: move-result-object v2
+010f: invoke-interface {v2}, java/util/Iterator->hasNext()Z
+0112: move-result v3
+0113: if-eqz v3, ->012f
+0115: invoke-interface {v2}, java/util/Iterator->next()Ljava/lang/Object;
+0118: move-result-object v3
+0119: check-cast v3, Ljava/lang/String;
+011b: sget-object v4, java/util/Locale->ROOT:Ljava/util/Locale;
+011d: invoke-virtual {v3,v4}, java/lang/String->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+0120: move-result-object v3
+0121: invoke-static {v3,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0124: invoke-static {v6,v3}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+0127: move-result v3
+0128: if-eqz v3, ->010f
+012a: const-string v6, '权限'
+012c: invoke-virtual {v1,v6}, java/util/ArrayList->add(Ljava/lang/Object;)Z
+012f: return-object v1
+
+### z/T9->afx()Ljava/util/List;  [insns=0x6016a units=3 gap=3 bad=0]
+0000: iget-object v0, v1, z/T9->acgpossk:Ljava/util/List;
+0002: return-object v0
+
+### z/T9->agdkcbl()Ljava/util/List;  [insns=0x60170 units=3 gap=3 bad=0]
+0000: iget-object v0, v1, z/T9->afiwz:Ljava/util/List;
+0002: return-object v0
+
+### z/T9->ahf()Ljava/util/Set;  [insns=0x60176 units=3 gap=3 bad=0]
+0000: iget-object v0, v1, z/T9->ahdpsbxig:Ljava/util/Set;
+0002: return-object v0
+
+### z/T9->ajquo(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;  [insns=0x6017c units=54 gap=63 bad=0]
+0000: const-string v0, ''
+0002: iget-object v1, v3, z/T9->aatfw:Landroid/content/pm/PackageManager;
+0004: invoke-virtual {v1,v4}, android/content/pm/PackageManager->getResourcesForApplication(Ljava/lang/String;)Landroid/content/res/Resources;
+0007: move-result-object v1
+0008: const-string v2, 'getResourcesForApplication(...)'
+000a: invoke-static {v1,v2}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+000d: const-string v2, 'string'
+000f: invoke-virtual {v1,v5,v2,v4}, android/content/res/Resources->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+0012: move-result v4
+0013: if-eqz v4, ->0035
+0015: invoke-virtual {v1,v4}, android/content/res/Resources->getString(I)Ljava/lang/String;
+0018: move-result-object v4
+0019: const-string v5, 'getString(...)'
+001b: invoke-static {v4,v5}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+001e: invoke-static {v4}, kotlin/text/StringsKt->trim(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
+0021: move-result-object v4
+0022: invoke-virtual {v4}, java/lang/Object->toString()Ljava/lang/String;
+0025: move-result-object v4
+0026: invoke-static {v4}, kotlin/text/StringsKt->isBlank(Ljava/lang/CharSequence;)Z
+0029: move-result v5
+002a: if-nez v5, ->0035
+002c: invoke-virtual {v4}, java/lang/String->length()I
+002f: move-result v5
+0030: const/16 v1, #60
+0032: if-ge v5, v1, ->0035
+0034: return-object v4
+0035: return-object v0
+

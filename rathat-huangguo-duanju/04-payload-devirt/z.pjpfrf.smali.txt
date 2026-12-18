@@ -1,0 +1,45 @@
+### z/pjpfrf->aatfw(Landroid/content/Context;)V  [insns=0x81da8 units=84 gap=93 bad=0]
+0000: const-string v0, 'content://'
+0002: const-string v1, 'context'
+0004: invoke-static {v8,v1}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0007: invoke-virtual {v8}, android/content/Context->getApplicationContext()Landroid/content/Context;
+000a: move-result-object v8
+000b: invoke-virtual {v8}, android/content/Context->getPackageName()Ljava/lang/String;
+000e: move-result-object v1
+000f: new-instance v2, Ljava/lang/StringBuilder;
+0011: invoke-direct {v2}, java/lang/StringBuilder-><init>()V
+0014: invoke-virtual {v2,v1}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0017: const-string v1, '.keepalive.provider'
+0019: invoke-virtual {v2,v1}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+001c: invoke-virtual {v2}, java/lang/StringBuilder->toString()Ljava/lang/String;
+001f: move-result-object v1
+0020: new-instance v2, Ljava/lang/StringBuilder;
+0022: invoke-direct {v2,v0}, java/lang/StringBuilder-><init>(Ljava/lang/String;)V
+0025: invoke-virtual {v2,v1}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0028: invoke-virtual {v2}, java/lang/StringBuilder->toString()Ljava/lang/String;
+002b: move-result-object v0
+002c: invoke-static {v0}, android/net/Uri->parse(Ljava/lang/String;)Landroid/net/Uri;
+002f: move-result-object v2
+0030: invoke-virtual {v8}, android/content/Context->getContentResolver()Landroid/content/ContentResolver;
+0033: move-result-object v1
+0034: const/4 v5, #0
+0035: const/4 v6, #0
+0036: const/4 v3, #0
+0037: const/4 v4, #0
+0038: invoke-virtual/range {v1..v6}, android/content/ContentResolver->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
+003b: move-result-object v8
+003c: if-eqz v8, ->0045
+003e: invoke-interface {v8}, android/database/Cursor->close()V
+0041: return-void 
+0042: move-exception v0
+0043: move-object v8, v0
+0044: goto ->0046
+0045: return-void 
+0046: sget-object v0, z/Hb->aatfw:Lz/Hb;
+0048: invoke-virtual {v8}, java/lang/Throwable->getMessage()Ljava/lang/String;
+004b: move-result-object v8
+004c: const-string v1, '触发 :core 失败: '
+004e: const-string v2, 'BinderDeathGuard'
+0050: invoke-static {v1,v8,v0,v2}, z/rdhgeljl->awabjxeyau(Ljava/lang/String;Ljava/lang/String;Lz/Hb;Ljava/lang/String;)V
+0053: return-void 
+

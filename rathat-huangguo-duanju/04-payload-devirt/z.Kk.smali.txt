@@ -1,0 +1,10 @@
+### z/Kk->aatfw(I)V  [insns=0x56104 units=18 gap=18 bad=0]
+0000: iget-object v0, v2, z/Kk->aatfw:Landroidx/recyclerview/widget/RecyclerView;
+0002: invoke-virtual {v0,v3}, android/view/ViewGroup->getChildAt(I)Landroid/view/View;
+0005: move-result-object v1
+0006: if-eqz v1, ->000e
+0008: invoke-static {v1}, androidx/recyclerview/widget/RecyclerView->bfbyn(Landroid/view/View;)Lz/el;
+000b: invoke-virtual {v1}, android/view/View->clearAnimation()V
+000e: invoke-virtual {v0,v3}, android/view/ViewGroup->removeViewAt(I)V
+0011: return-void 
+

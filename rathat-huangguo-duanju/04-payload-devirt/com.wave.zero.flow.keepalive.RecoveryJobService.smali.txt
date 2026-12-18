@@ -1,0 +1,46 @@
+### com/wave/zero/flow/keepalive/RecoveryJobService->aatfw(Landroid/content/Context;)V  [insns=0x74504 units=6 gap=6 bad=0]
+0000: sget-object v0, com/wave/zero/flow/keepalive/RecoveryJobService->ffxhxfettt:Lcom/wave/zero/flow/keepalive/RecoveryJobService$aatfw;
+0002: invoke-virtual {v0,v1}, com/wave/zero/flow/keepalive/RecoveryJobService$aatfw->aatfw(Landroid/content/Context;)V
+0005: return-void 
+
+### com/wave/zero/flow/keepalive/RecoveryJobService->onStartJob(Landroid/app/job/JobParameters;)Z  [insns=0x74510 units=75 gap=75 bad=0]
+0000: if-eqz v6, ->0005
+0002: invoke-virtual {v6}, android/app/job/JobParameters->getJobId()I
+0005: sget-object v6, com/wave/zero/flow/service/PlatformAssistDaemon->jxhplobyct:Lcom/wave/zero/flow/service/PlatformAssistDaemon$aatfw;
+0007: invoke-virtual {v6}, com/wave/zero/flow/service/PlatformAssistDaemon$aatfw->afiwz()Lcom/wave/zero/flow/service/PlatformAssistDaemon;
+000a: move-result-object v6
+000b: const/4 v0, #0
+000c: if-eqz v6, ->000f
+000e: return v0
+000f: sget-object v6, z/dgfqxwcseg->aatfw:Lz/dgfqxwcseg;
+0011: invoke-virtual {v6}, z/dgfqxwcseg->aatfw()Z
+0014: move-result v1
+0015: if-nez v1, ->004a
+0017: invoke-virtual {v5}, android/content/Context->getApplicationContext()Landroid/content/Context;
+001a: move-result-object v1
+001b: const-string v2, 'getApplicationContext(...)'
+001d: invoke-static {v1,v2}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0020: invoke-virtual {v6,v1}, z/dgfqxwcseg->acgpossk(Landroid/content/Context;)Z
+0023: move-result v6
+0024: sget-object v1, z/Hb->aatfw:Lz/Hb;
+0026: new-instance v3, Ljava/lang/StringBuilder;
+0028: const-string v4, '无障碍实例未确认 enabled='
+002a: invoke-direct {v3,v4}, java/lang/StringBuilder-><init>(Ljava/lang/String;)V
+002d: invoke-virtual {v3,v6}, java/lang/StringBuilder->append(Z)Ljava/lang/StringBuilder;
+0030: const-string v6, ' 触发恢复'
+0032: invoke-virtual {v3,v6}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0035: invoke-virtual {v3}, java/lang/StringBuilder->toString()Ljava/lang/String;
+0038: move-result-object v6
+0039: const-string v3, '恢复任务'
+003b: invoke-virtual {v1,v3,v6}, z/Hb->afsjusblk(Ljava/lang/String;Ljava/lang/String;)I
+003e: sget-object v6, com/wave/zero/flow/keepalive/acgpossk->aatfw:Lcom/wave/zero/flow/keepalive/acgpossk;
+0040: invoke-virtual {v5}, android/content/Context->getApplicationContext()Landroid/content/Context;
+0043: move-result-object v1
+0044: invoke-static {v1,v2}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0047: invoke-virtual {v6,v1}, com/wave/zero/flow/keepalive/acgpossk->abwuff(Landroid/content/Context;)V
+004a: return v0
+
+### com/wave/zero/flow/keepalive/RecoveryJobService->onStopJob(Landroid/app/job/JobParameters;)Z  [insns=0x745a6 units=2 gap=2 bad=0]
+0000: const/4 v1, #1
+0001: return v1
+

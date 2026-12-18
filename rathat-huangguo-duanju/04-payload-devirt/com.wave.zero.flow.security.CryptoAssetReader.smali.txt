@@ -1,0 +1,111 @@
+### com/wave/zero/flow/security/CryptoAssetReader->initAndDecrypt(Landroid/content/Context;[B[Ljava/lang/String;)V  [insns=0x7ac6a units=121 gap=148 bad=0]
+0000: const-string v0, 'context'
+0002: invoke-static {v4,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: const-string v0, 'xorKey'
+0007: invoke-static {v5,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+000a: const-string v0, 'mappingPairs'
+000c: invoke-static {v6,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+000f: new-instance v0, Ljava/util/LinkedHashMap;
+0011: invoke-direct {v0}, java/util/LinkedHashMap-><init>()V
+0014: const/4 v1, #0
+0015: array-length v2, v6
+0016: add-int/lit8 v2, v2, #-1
+0018: if-ge v1, v2, ->0026
+001a: aget-object v2, v6, v1
+001c: add-int/lit8 v3, v1, #1
+001e: aget-object v3, v6, v3
+0020: invoke-interface {v0,v2,v3}, java/util/Map->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+0023: add-int/lit8 v1, v1, #2
+0025: goto ->0015
+0026: invoke-virtual {v4}, android/content/Context->getPackageName()Ljava/lang/String;
+0029: invoke-virtual {v0}, java/util/LinkedHashMap->entrySet()Ljava/util/Set;
+002c: move-result-object v6
+002d: invoke-interface {v6}, java/util/Set->iterator()Ljava/util/Iterator;
+0030: move-result-object v6
+0031: invoke-interface {v6}, java/util/Iterator->hasNext()Z
+0034: move-result v0
+0035: if-eqz v0, ->0078
+0037: invoke-interface {v6}, java/util/Iterator->next()Ljava/lang/Object;
+003a: move-result-object v0
+003b: check-cast v0, Ljava/util/Map$Entry;
+003d: invoke-interface {v0}, java/util/Map$Entry->getKey()Ljava/lang/Object;
+0040: move-result-object v1
+0041: check-cast v1, Ljava/lang/String;
+0043: invoke-interface {v0}, java/util/Map$Entry->getValue()Ljava/lang/Object;
+0046: move-result-object v0
+0047: check-cast v0, Ljava/lang/String;
+0049: invoke-virtual {v4}, android/content/Context->getAssets()Landroid/content/res/AssetManager;
+004c: move-result-object v2
+004d: invoke-virtual {v2,v0}, android/content/res/AssetManager->open(Ljava/lang/String;)Ljava/io/InputStream;
+0050: move-result-object v0
+0051: invoke-static {v0}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;)V
+0054: invoke-static {v0}, kotlin/io/ByteStreamsKt->readBytes(Ljava/io/InputStream;)[B
+0057: move-result-object v2
+0058: const/4 v3, #0
+0059: invoke-static {v0,v3}, kotlin/io/CloseableKt->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+005c: sget-object v0, com/wave/zero/flow/security/CryptoAssetReader->INSTANCE:Lcom/wave/zero/flow/security/CryptoAssetReader;
+005e: invoke-direct {v0,v2,v5}, com/wave/zero/flow/security/CryptoAssetReader->decryptZM26([B[B)[B
+0061: move-result-object v0
+0062: if-eqz v0, ->0031
+0064: new-instance v2, Ljava/io/File;
+0066: invoke-virtual {v4}, android/content/Context->getFilesDir()Ljava/io/File;
+0069: move-result-object v3
+006a: invoke-direct {v2,v3,v1}, java/io/File-><init>(Ljava/io/File;Ljava/lang/String;)V
+006d: invoke-static {v2,v0}, kotlin/io/FilesKt->writeBytes(Ljava/io/File;[B)V
+0070: goto ->0031
+0071: move-exception v1
+0072: throw v1
+0073: move-exception v2
+0074: invoke-static {v0,v1}, kotlin/io/CloseableKt->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+0077: throw v2
+0078: return-void 
+
+### com/wave/zero/flow/security/CryptoAssetReader->decryptZM26([B[B)[B  [insns=0x7ad92 units=76 gap=76 bad=0]
+0000: array-length v0, v6
+0001: const/16 v1, #21
+0003: const/4 v2, #0
+0004: if-ge v0, v1, ->0007
+0006: return-object v2
+0007: const/4 v0, #0
+0008: aget-byte v1, v6, v0
+000a: const/16 v3, #90
+000c: if-ne v1, v3, ->004b
+000e: const/4 v1, #1
+000f: aget-byte v1, v6, v1
+0011: const/16 v3, #77
+0013: if-ne v1, v3, ->004b
+0015: const/4 v1, #2
+0016: aget-byte v1, v6, v1
+0018: const/16 v3, #50
+001a: if-ne v1, v3, ->004b
+001c: const/4 v1, #3
+001d: aget-byte v1, v6, v1
+001f: const/16 v3, #54
+0021: if-eq v1, v3, ->0024
+0023: goto ->004b
+0024: const/4 v1, #4
+0025: const/16 v2, #12
+0027: invoke-static {v6,v1,v2}, kotlin/collections/ArraysKt->copyOfRange([BII)[B
+002a: move-result-object v1
+002b: const/16 v2, #20
+002d: array-length v3, v6
+002e: invoke-static {v6,v2,v3}, kotlin/collections/ArraysKt->copyOfRange([BII)[B
+0031: move-result-object v6
+0032: invoke-static {v7,v1}, kotlin/collections/ArraysKt->plus([B[B)[B
+0035: move-result-object v7
+0036: array-length v1, v6
+0037: new-array v1, v1, [B
+0039: array-length v2, v6
+003a: if-ge v0, v2, ->004a
+003c: aget-byte v3, v6, v0
+003e: array-length v4, v7
+003f: rem-int v4, v0, v4
+0041: aget-byte v4, v7, v4
+0043: xor-int/2addr v3, v4
+0044: int-to-byte v3, v3
+0045: aput-byte v3, v1, v0
+0047: add-int/lit8 v0, v0, #1
+0049: goto ->003a
+004a: return-object v1
+004b: return-object v2
+

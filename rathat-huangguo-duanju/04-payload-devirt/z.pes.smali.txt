@@ -1,0 +1,1153 @@
+### z/pes->ahf(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;  [insns=0x7904e units=224 gap=224 bad=0]
+0000: iget-object v9, v8, z/pes->aatfw:Landroid/accessibilityservice/AccessibilityService;
+0002: invoke-virtual {v9}, android/accessibilityservice/AccessibilityService->getRootInActiveWindow()Landroid/view/accessibility/AccessibilityNodeInfo;
+0005: move-result-object v9
+0006: const/4 v0, #0
+0007: if-nez v9, ->000e
+0009: invoke-static {v0}, kotlin/coroutines/jvm/internal/Boxing->boxBoolean(Z)Ljava/lang/Boolean;
+000c: move-result-object v9
+000d: return-object v9
+000e: invoke-direct {v8}, z/pes->anhzavru()Ljava/util/List;
+0011: move-result-object v1
+0012: invoke-interface {v1}, java/util/List->iterator()Ljava/util/Iterator;
+0015: move-result-object v1
+0016: invoke-interface {v1}, java/util/Iterator->hasNext()Z
+0019: move-result v2
+001a: const/16 v3, #16
+001c: const/4 v4, #5
+001d: const/4 v5, #1
+001e: if-eqz v2, ->006f
+0020: invoke-interface {v1}, java/util/Iterator->next()Ljava/lang/Object;
+0023: move-result-object v2
+0024: check-cast v2, Ljava/lang/String;
+0026: invoke-virtual {v9,v2}, android/view/accessibility/AccessibilityNodeInfo->findAccessibilityNodeInfosByText(Ljava/lang/String;)Ljava/util/List;
+0029: move-result-object v2
+002a: if-eqz v2, ->0016
+002c: invoke-interface {v2}, java/util/Collection->isEmpty()Z
+002f: move-result v6
+0030: if-eqz v6, ->0033
+0032: goto ->0016
+0033: invoke-interface {v2}, java/util/List->iterator()Ljava/util/Iterator;
+0036: move-result-object v2
+0037: invoke-interface {v2}, java/util/Iterator->hasNext()Z
+003a: move-result v6
+003b: if-eqz v6, ->0016
+003d: invoke-interface {v2}, java/util/Iterator->next()Ljava/lang/Object;
+0040: move-result-object v6
+0041: check-cast v6, Landroid/view/accessibility/AccessibilityNodeInfo;
+0043: invoke-virtual {v6}, android/view/accessibility/AccessibilityNodeInfo->isVisibleToUser()Z
+0046: move-result v7
+0047: if-eqz v7, ->0037
+0049: invoke-static {v6}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;)V
+004c: invoke-direct {v8,v6,v4}, z/pes->ajtwyktop(Landroid/view/accessibility/AccessibilityNodeInfo;I)Landroid/view/accessibility/AccessibilityNodeInfo;
+004f: move-result-object v7
+0050: if-eqz v7, ->0037
+0052: sget-object v9, z/Hb->aatfw:Lz/Hb;
+0054: iget-object v0, v8, z/pes->acgpossk:Ljava/lang/String;
+0056: const-string v1, '点击电池管理器行'
+0058: invoke-virtual {v9,v0,v1}, z/Hb->adwzbugqk(Ljava/lang/String;Ljava/lang/String;)I
+005b: invoke-virtual {v7,v3}, android/view/accessibility/AccessibilityNodeInfo->performAction(I)Z
+005e: move-result v9
+005f: if-eqz v9, ->0066
+0061: invoke-static {v5}, kotlin/coroutines/jvm/internal/Boxing->boxBoolean(Z)Ljava/lang/Boolean;
+0064: move-result-object v9
+0065: return-object v9
+0066: invoke-direct {v8,v6}, z/pes->aklt(Landroid/view/accessibility/AccessibilityNodeInfo;)Z
+0069: move-result v9
+006a: invoke-static {v9}, kotlin/coroutines/jvm/internal/Boxing->boxBoolean(Z)Ljava/lang/Boolean;
+006d: move-result-object v9
+006e: return-object v9
+006f: iget-object v1, v8, z/pes->adwzbugqk:Ljava/lang/String;
+0071: invoke-virtual {v9,v1}, android/view/accessibility/AccessibilityNodeInfo->findAccessibilityNodeInfosByViewId(Ljava/lang/String;)Ljava/util/List;
+0074: move-result-object v9
+0075: if-eqz v9, ->00db
+0077: invoke-interface {v9}, java/util/Collection->isEmpty()Z
+007a: move-result v1
+007b: if-eqz v1, ->007e
+007d: goto ->00db
+007e: invoke-interface {v9}, java/util/List->iterator()Ljava/util/Iterator;
+0081: move-result-object v9
+0082: invoke-interface {v9}, java/util/Iterator->hasNext()Z
+0085: move-result v1
+0086: if-eqz v1, ->00db
+0088: invoke-interface {v9}, java/util/Iterator->next()Ljava/lang/Object;
+008b: move-result-object v1
+008c: check-cast v1, Landroid/view/accessibility/AccessibilityNodeInfo;
+008e: invoke-virtual {v1}, android/view/accessibility/AccessibilityNodeInfo->getText()Ljava/lang/CharSequence;
+0091: move-result-object v2
+0092: if-eqz v2, ->0082
+0094: invoke-virtual {v2}, java/lang/Object->toString()Ljava/lang/String;
+0097: move-result-object v2
+0098: if-nez v2, ->009b
+009a: goto ->0082
+009b: invoke-direct {v8}, z/pes->anhzavru()Ljava/util/List;
+009e: move-result-object v6
+009f: if-eqz v6, ->00a8
+00a1: invoke-interface {v6}, java/util/Collection->isEmpty()Z
+00a4: move-result v7
+00a5: if-eqz v7, ->00a8
+00a7: goto ->0082
+00a8: invoke-interface {v6}, java/lang/Iterable->iterator()Ljava/util/Iterator;
+00ab: move-result-object v6
+00ac: invoke-interface {v6}, java/util/Iterator->hasNext()Z
+00af: move-result v7
+00b0: if-eqz v7, ->0082
+00b2: invoke-interface {v6}, java/util/Iterator->next()Ljava/lang/Object;
+00b5: move-result-object v7
+00b6: check-cast v7, Ljava/lang/String;
+00b8: invoke-static {v2,v7}, kotlin/text/StringsKt->acgpossk(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+00bb: move-result v7
+00bc: if-eqz v7, ->00ac
+00be: invoke-static {v1}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;)V
+00c1: invoke-direct {v8,v1,v4}, z/pes->ajtwyktop(Landroid/view/accessibility/AccessibilityNodeInfo;I)Landroid/view/accessibility/AccessibilityNodeInfo;
+00c4: move-result-object v1
+00c5: if-eqz v1, ->0082
+00c7: sget-object v2, z/Hb->aatfw:Lz/Hb;
+00c9: iget-object v6, v8, z/pes->acgpossk:Ljava/lang/String;
+00cb: const-string v7, '点击电池管理器行(ViewId)'
+00cd: invoke-virtual {v2,v6,v7}, z/Hb->adwzbugqk(Ljava/lang/String;Ljava/lang/String;)I
+00d0: invoke-virtual {v1,v3}, android/view/accessibility/AccessibilityNodeInfo->performAction(I)Z
+00d3: move-result v1
+00d4: if-eqz v1, ->0082
+00d6: invoke-static {v5}, kotlin/coroutines/jvm/internal/Boxing->boxBoolean(Z)Ljava/lang/Boolean;
+00d9: move-result-object v9
+00da: return-object v9
+00db: invoke-static {v0}, kotlin/coroutines/jvm/internal/Boxing->boxBoolean(Z)Ljava/lang/Boolean;
+00de: move-result-object v9
+00df: return-object v9
+
+### z/pes->ayfrdqeyh(JLkotlin/coroutines/Continuation;)Ljava/lang/Object;  [insns=0x7920e units=193 gap=193 bad=0]
+0000: instance-of v0, v14, Lz/pes$afiwz;
+0002: if-eqz v0, ->0013
+0004: move-object v0, v14
+0005: check-cast v0, Lz/pes$afiwz;
+0007: iget v1, v0, z/pes$afiwz->ftrwp:I
+0009: const/high16 v2, #0x80000000
+000b: and-int v3, v1, v2
+000d: if-eqz v3, ->0013
+000f: sub-int/2addr v1, v2
+0010: iput v1, v0, z/pes$afiwz->ftrwp:I
+0012: goto ->0018
+0013: new-instance v0, Lz/pes$afiwz;
+0015: invoke-direct {v0,v11,v14}, z/pes$afiwz-><init>(Lz/pes;Lkotlin/coroutines/Continuation;)V
+0018: iget-object v14, v0, z/pes$afiwz->fpistwzdj:Ljava/lang/Object;
+001a: invoke-static {}, kotlin/coroutines/intrinsics/IntrinsicsKt->getCOROUTINE_SUSPENDED()Ljava/lang/Object;
+001d: move-result-object v1
+001e: iget v2, v0, z/pes$afiwz->ftrwp:I
+0020: const/4 v3, #0
+0021: const/4 v4, #1
+0022: if-eqz v2, ->003b
+0024: if-ne v2, v4, ->0033
+0026: iget-wide v12, v0, z/pes$afiwz->fpekqu:J
+0028: iget-wide v5, v0, z/pes$afiwz->fgxivodr:J
+002a: iget-object v2, v0, z/pes$afiwz->ffxhxfettt:Ljava/lang/Object;
+002c: check-cast v2, Lz/pes;
+002e: invoke-static {v14}, kotlin/ResultKt->throwOnFailure(Ljava/lang/Object;)V
+0031: goto/16 ->00af
+0033: new-instance v12, Ljava/lang/IllegalStateException;
+0035: const-string v13, "call to 'resume' before 'invoke' with coroutine"
+0037: invoke-direct {v12,v13}, java/lang/IllegalStateException-><init>(Ljava/lang/String;)V
+003a: throw v12
+003b: invoke-static {v14}, kotlin/ResultKt->throwOnFailure(Ljava/lang/Object;)V
+003e: invoke-static {}, java/lang/System->currentTimeMillis()J
+0041: move-result-wide v5
+0042: move-wide v9, v5
+0043: move-wide v5, v12
+0044: move-wide v12, v9
+0045: move-object v2, v11
+0046: invoke-static {}, java/lang/System->currentTimeMillis()J
+0049: move-result-wide v7
+004a: sub-long/2addr v7, v12
+004b: cmp-long v14, v7, v5
+004d: if-gez v14, ->00bc
+004f: invoke-direct {v2}, z/pes->awabjxeyau()Z
+0052: move-result v14
+0053: if-eqz v14, ->005a
+0055: invoke-static {v3}, kotlin/coroutines/jvm/internal/Boxing->boxBoolean(Z)Ljava/lang/Boolean;
+0058: move-result-object v12
+0059: return-object v12
+005a: iget-object v14, v2, z/pes->aatfw:Landroid/accessibilityservice/AccessibilityService;
+005c: invoke-virtual {v14}, android/accessibilityservice/AccessibilityService->getRootInActiveWindow()Landroid/view/accessibility/AccessibilityNodeInfo;
+005f: move-result-object v14
+0060: if-eqz v14, ->009e
+0062: invoke-virtual {v14}, android/view/accessibility/AccessibilityNodeInfo->getPackageName()Ljava/lang/CharSequence;
+0065: move-result-object v7
+0066: if-eqz v7, ->006e
+0068: invoke-virtual {v7}, java/lang/Object->toString()Ljava/lang/String;
+006b: move-result-object v7
+006c: if-nez v7, ->0070
+006e: const-string v7, ''
+0070: const-string v8, 'settings'
+0072: invoke-static {v7,v8}, kotlin/text/StringsKt->acgpossk(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+0075: move-result v7
+0076: if-eqz v7, ->009e
+0078: invoke-direct {v2}, z/pes->anhzavru()Ljava/util/List;
+007b: move-result-object v7
+007c: invoke-interface {v7}, java/util/List->iterator()Ljava/util/Iterator;
+007f: move-result-object v7
+0080: invoke-interface {v7}, java/util/Iterator->hasNext()Z
+0083: move-result v8
+0084: if-eqz v8, ->009e
+0086: invoke-interface {v7}, java/util/Iterator->next()Ljava/lang/Object;
+0089: move-result-object v8
+008a: check-cast v8, Ljava/lang/String;
+008c: invoke-virtual {v14,v8}, android/view/accessibility/AccessibilityNodeInfo->findAccessibilityNodeInfosByText(Ljava/lang/String;)Ljava/util/List;
+008f: move-result-object v8
+0090: if-eqz v8, ->0080
+0092: invoke-interface {v8}, java/util/Collection->isEmpty()Z
+0095: move-result v8
+0096: if-eqz v8, ->0099
+0098: goto ->0080
+0099: invoke-static {v4}, kotlin/coroutines/jvm/internal/Boxing->boxBoolean(Z)Ljava/lang/Boolean;
+009c: move-result-object v12
+009d: return-object v12
+009e: iput-object v2, v0, z/pes$afiwz->ffxhxfettt:Ljava/lang/Object;
+00a0: iput-wide v5, v0, z/pes$afiwz->fgxivodr:J
+00a2: iput-wide v12, v0, z/pes$afiwz->fpekqu:J
+00a4: iput v4, v0, z/pes$afiwz->ftrwp:I
+00a6: const-wide/16 v7, #200
+00a8: invoke-direct {v2,v7,v8,v0}, z/pes->atann(JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+00ab: move-result-object v14
+00ac: if-ne v14, v1, ->00af
+00ae: return-object v1
+00af: check-cast v14, Ljava/lang/Boolean;
+00b1: invoke-virtual {v14}, java/lang/Boolean->booleanValue()Z
+00b4: move-result v14
+00b5: if-nez v14, ->0046
+00b7: invoke-static {v3}, kotlin/coroutines/jvm/internal/Boxing->boxBoolean(Z)Ljava/lang/Boolean;
+00ba: move-result-object v12
+00bb: return-object v12
+00bc: invoke-static {v3}, kotlin/coroutines/jvm/internal/Boxing->boxBoolean(Z)Ljava/lang/Boolean;
+00bf: move-result-object v12
+00c0: return-object v12
+
+### z/pes->ajtwyktop(Landroid/view/accessibility/AccessibilityNodeInfo;I)Landroid/view/accessibility/AccessibilityNodeInfo;  [insns=0x79390 units=27 gap=36 bad=0]
+0000: const/4 v0, #0
+0001: const/4 v1, #0
+0002: if-ge v0, v5, ->001a
+0004: if-eqz v4, ->000b
+0006: invoke-virtual {v4}, android/view/accessibility/AccessibilityNodeInfo->getParent()Landroid/view/accessibility/AccessibilityNodeInfo;
+0009: move-result-object v4
+000a: goto ->000c
+000b: move-object v4, v1
+000c: if-nez v4, ->000f
+000e: return-object v1
+000f: invoke-virtual {v4}, android/view/accessibility/AccessibilityNodeInfo->isClickable()Z
+0012: move-result v1
+0013: const/4 v2, #1
+0014: if-ne v1, v2, ->0017
+0016: return-object v4
+0017: add-int/lit8 v0, v0, #1
+0019: goto ->0001
+001a: return-object v1
+
+### z/pes->ajdxikfuw(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;  [insns=0x793d8 units=418 gap=418 bad=0]
+0000: instance-of v0, v9, Lz/pes$abwuff;
+0002: if-eqz v0, ->0014
+0004: move-object v0, v9
+0005: check-cast v0, Lz/pes$abwuff;
+0007: iget v1, v0, z/pes$abwuff->frw:I
+0009: const/high16 v2, #0x80000000
+000b: and-int v3, v1, v2
+000d: if-eqz v3, ->0014
+000f: sub-int/2addr v1, v2
+0010: iput v1, v0, z/pes$abwuff->frw:I
+0012: move-object v4, v0
+0013: goto ->001a
+0014: new-instance v0, Lz/pes$abwuff;
+0016: invoke-direct {v0,v8,v9}, z/pes$abwuff-><init>(Lz/pes;Lkotlin/coroutines/Continuation;)V
+0019: goto ->0012
+001a: iget-object v9, v4, z/pes$abwuff->fpekqu:Ljava/lang/Object;
+001c: invoke-static {}, kotlin/coroutines/intrinsics/IntrinsicsKt->getCOROUTINE_SUSPENDED()Ljava/lang/Object;
+001f: move-result-object v0
+0020: iget v1, v4, z/pes$abwuff->frw:I
+0022: const/4 v7, #0
+0023: packed-switch v1, ->018e
+0026: new-instance v9, Ljava/lang/IllegalStateException;
+0028: const-string v0, "call to 'resume' before 'invoke' with coroutine"
+002a: invoke-direct {v9,v0}, java/lang/IllegalStateException-><init>(Ljava/lang/String;)V
+002d: throw v9
+002e: iget-boolean v0, v4, z/pes$abwuff->fgxivodr:Z
+0030: iget-object v1, v4, z/pes$abwuff->ffxhxfettt:Ljava/lang/Object;
+0032: check-cast v1, Lz/pes;
+0034: invoke-static {v9}, kotlin/ResultKt->throwOnFailure(Ljava/lang/Object;)V
+0037: goto/16 ->0163
+0039: iget-object v1, v4, z/pes$abwuff->ffxhxfettt:Ljava/lang/Object;
+003b: check-cast v1, Lz/pes;
+003d: invoke-static {v9}, kotlin/ResultKt->throwOnFailure(Ljava/lang/Object;)V
+0040: goto/16 ->0148
+0042: iget-object v1, v4, z/pes$abwuff->ffxhxfettt:Ljava/lang/Object;
+0044: check-cast v1, Lz/pes;
+0046: invoke-static {v9}, kotlin/ResultKt->throwOnFailure(Ljava/lang/Object;)V
+0049: goto/16 ->0123
+004b: iget-object v1, v4, z/pes$abwuff->ffxhxfettt:Ljava/lang/Object;
+004d: check-cast v1, Lz/pes;
+004f: invoke-static {v9}, kotlin/ResultKt->throwOnFailure(Ljava/lang/Object;)V
+0052: goto/16 ->0106
+0054: iget-object v1, v4, z/pes$abwuff->ffxhxfettt:Ljava/lang/Object;
+0056: check-cast v1, Lz/pes;
+0058: invoke-static {v9}, kotlin/ResultKt->throwOnFailure(Ljava/lang/Object;)V
+005b: goto/16 ->00df
+005d: iget-object v1, v4, z/pes$abwuff->ffxhxfettt:Ljava/lang/Object;
+005f: check-cast v1, Lz/pes;
+0061: invoke-static {v9}, kotlin/ResultKt->throwOnFailure(Ljava/lang/Object;)V
+0064: goto ->00b9
+0065: iget-object v1, v4, z/pes$abwuff->ffxhxfettt:Ljava/lang/Object;
+0067: check-cast v1, Lz/pes;
+0069: invoke-static {v9}, kotlin/ResultKt->throwOnFailure(Ljava/lang/Object;)V
+006c: goto ->009b
+006d: invoke-static {v9}, kotlin/ResultKt->throwOnFailure(Ljava/lang/Object;)V
+0070: sget-object v9, z/Hb->aatfw:Lz/Hb;
+0072: iget-object v1, v8, z/pes->acgpossk:Ljava/lang/String;
+0074: const-string v2, '开始关闭电池管理器'
+0076: invoke-virtual {v9,v1,v2}, z/Hb->adwzbugqk(Ljava/lang/String;Ljava/lang/String;)I
+0079: invoke-direct {v8}, z/pes->avhryddcoh()Z
+007c: move-result v1
+007d: if-nez v1, ->008b
+007f: iget-object v0, v8, z/pes->acgpossk:Ljava/lang/String;
+0081: const-string v1, '无法打开电池设置'
+0083: invoke-virtual {v9,v0,v1}, z/Hb->afsjusblk(Ljava/lang/String;Ljava/lang/String;)I
+0086: invoke-static {v7}, kotlin/coroutines/jvm/internal/Boxing->boxBoolean(Z)Ljava/lang/Boolean;
+0089: move-result-object v9
+008a: return-object v9
+008b: iput-object v8, v4, z/pes$abwuff->ffxhxfettt:Ljava/lang/Object;
+008d: const/4 v9, #1
+008e: iput v9, v4, z/pes$abwuff->frw:I
+0090: const-wide/16 v1, #1500
+0092: invoke-direct {v8,v1,v2,v4}, z/pes->atann(JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+0095: move-result-object v9
+0096: if-ne v9, v0, ->009a
+0098: goto/16 ->0160
+009a: move-object v1, v8
+009b: check-cast v9, Ljava/lang/Boolean;
+009d: invoke-virtual {v9}, java/lang/Boolean->booleanValue()Z
+00a0: move-result v9
+00a1: if-nez v9, ->00a8
+00a3: invoke-static {v7}, kotlin/coroutines/jvm/internal/Boxing->boxBoolean(Z)Ljava/lang/Boolean;
+00a6: move-result-object v9
+00a7: return-object v9
+00a8: iput-object v1, v4, z/pes$abwuff->ffxhxfettt:Ljava/lang/Object;
+00aa: const/4 v9, #2
+00ab: iput v9, v4, z/pes$abwuff->frw:I
+00ad: const-wide/16 v2, #0
+00af: const/4 v5, #1
+00b0: const/4 v6, #0
+00b1: invoke-static/range {v1..v6}, z/pes->ayvgesiiaw(Lz/pes;JLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+00b4: move-result-object v9
+00b5: if-ne v9, v0, ->00b9
+00b7: goto/16 ->0160
+00b9: check-cast v9, Ljava/lang/Boolean;
+00bb: invoke-virtual {v9}, java/lang/Boolean->booleanValue()Z
+00be: move-result v9
+00bf: if-nez v9, ->00d2
+00c1: sget-object v9, z/Hb->aatfw:Lz/Hb;
+00c3: iget-object v0, v1, z/pes->acgpossk:Ljava/lang/String;
+00c5: const-string v2, '电池页面未就绪'
+00c7: invoke-virtual {v9,v0,v2}, z/Hb->afsjusblk(Ljava/lang/String;Ljava/lang/String;)I
+00ca: invoke-direct {v1}, z/pes->aqgh()V
+00cd: invoke-static {v7}, kotlin/coroutines/jvm/internal/Boxing->boxBoolean(Z)Ljava/lang/Boolean;
+00d0: move-result-object v9
+00d1: return-object v9
+00d2: iput-object v1, v4, z/pes$abwuff->ffxhxfettt:Ljava/lang/Object;
+00d4: const/4 v9, #3
+00d5: iput v9, v4, z/pes$abwuff->frw:I
+00d7: invoke-direct {v1,v4}, z/pes->ahf(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+00da: move-result-object v9
+00db: if-ne v9, v0, ->00df
+00dd: goto/16 ->0160
+00df: check-cast v9, Ljava/lang/Boolean;
+00e1: invoke-virtual {v9}, java/lang/Boolean->booleanValue()Z
+00e4: move-result v9
+00e5: if-nez v9, ->00f8
+00e7: sget-object v9, z/Hb->aatfw:Lz/Hb;
+00e9: iget-object v0, v1, z/pes->acgpossk:Ljava/lang/String;
+00eb: const-string v2, '未找到电池管理器入口'
+00ed: invoke-virtual {v9,v0,v2}, z/Hb->afsjusblk(Ljava/lang/String;Ljava/lang/String;)I
+00f0: invoke-direct {v1}, z/pes->aqgh()V
+00f3: invoke-static {v7}, kotlin/coroutines/jvm/internal/Boxing->boxBoolean(Z)Ljava/lang/Boolean;
+00f6: move-result-object v9
+00f7: return-object v9
+00f8: iput-object v1, v4, z/pes$abwuff->ffxhxfettt:Ljava/lang/Object;
+00fa: const/4 v9, #4
+00fb: iput v9, v4, z/pes$abwuff->frw:I
+00fd: const-wide/16 v2, #1000
+00ff: invoke-direct {v1,v2,v3,v4}, z/pes->atann(JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+0102: move-result-object v9
+0103: if-ne v9, v0, ->0106
+0105: goto ->0160
+0106: check-cast v9, Ljava/lang/Boolean;
+0108: invoke-virtual {v9}, java/lang/Boolean->booleanValue()Z
+010b: move-result v9
+010c: if-nez v9, ->0113
+010e: invoke-static {v7}, kotlin/coroutines/jvm/internal/Boxing->boxBoolean(Z)Ljava/lang/Boolean;
+0111: move-result-object v9
+0112: return-object v9
+0113: iput-object v1, v4, z/pes$abwuff->ffxhxfettt:Ljava/lang/Object;
+0115: const/4 v9, #5
+0116: iput v9, v4, z/pes$abwuff->frw:I
+0118: const-wide/16 v2, #0
+011a: const/4 v5, #1
+011b: const/4 v6, #0
+011c: invoke-static/range {v1..v6}, z/pes->bcllp(Lz/pes;JLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+011f: move-result-object v9
+0120: if-ne v9, v0, ->0123
+0122: goto ->0160
+0123: check-cast v9, Ljava/lang/Boolean;
+0125: invoke-virtual {v9}, java/lang/Boolean->booleanValue()Z
+0128: move-result v9
+0129: if-nez v9, ->013c
+012b: sget-object v9, z/Hb->aatfw:Lz/Hb;
+012d: iget-object v0, v1, z/pes->acgpossk:Ljava/lang/String;
+012f: const-string v2, '电池管理器详情页未就绪'
+0131: invoke-virtual {v9,v0,v2}, z/Hb->afsjusblk(Ljava/lang/String;Ljava/lang/String;)I
+0134: invoke-direct {v1}, z/pes->aqgh()V
+0137: invoke-static {v7}, kotlin/coroutines/jvm/internal/Boxing->boxBoolean(Z)Ljava/lang/Boolean;
+013a: move-result-object v9
+013b: return-object v9
+013c: iput-object v1, v4, z/pes$abwuff->ffxhxfettt:Ljava/lang/Object;
+013e: const/4 v9, #6
+013f: iput v9, v4, z/pes$abwuff->frw:I
+0141: invoke-direct {v1,v4}, z/pes->aitdjevuve(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+0144: move-result-object v9
+0145: if-ne v9, v0, ->0148
+0147: goto ->0160
+0148: check-cast v9, Ljava/lang/Boolean;
+014a: invoke-virtual {v9}, java/lang/Boolean->booleanValue()Z
+014d: move-result v9
+014e: invoke-direct {v1}, z/pes->aqgh()V
+0151: iput-object v1, v4, z/pes$abwuff->ffxhxfettt:Ljava/lang/Object;
+0153: iput-boolean v9, v4, z/pes$abwuff->fgxivodr:Z
+0155: const/4 v2, #7
+0156: iput v2, v4, z/pes$abwuff->frw:I
+0158: const-wide/16 v2, #300
+015a: invoke-direct {v1,v2,v3,v4}, z/pes->atann(JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+015d: move-result-object v2
+015e: if-ne v2, v0, ->0161
+0160: return-object v0
+0161: move v0, v9
+0162: move-object v9, v2
+0163: check-cast v9, Ljava/lang/Boolean;
+0165: invoke-virtual {v9}, java/lang/Boolean->booleanValue()Z
+0168: move-result v9
+0169: if-nez v9, ->0170
+016b: invoke-static {v0}, kotlin/coroutines/jvm/internal/Boxing->boxBoolean(Z)Ljava/lang/Boolean;
+016e: move-result-object v9
+016f: return-object v9
+0170: invoke-direct {v1}, z/pes->aqgh()V
+0173: sget-object v9, z/Hb->aatfw:Lz/Hb;
+0175: iget-object v1, v1, z/pes->acgpossk:Ljava/lang/String;
+0177: new-instance v2, Ljava/lang/StringBuilder;
+0179: const-string v3, '电池管理器关闭流程完成 result='
+017b: invoke-direct {v2,v3}, java/lang/StringBuilder-><init>(Ljava/lang/String;)V
+017e: invoke-virtual {v2,v0}, java/lang/StringBuilder->append(Z)Ljava/lang/StringBuilder;
+0181: invoke-virtual {v2}, java/lang/StringBuilder->toString()Ljava/lang/String;
+0184: move-result-object v2
+0185: invoke-virtual {v9,v1,v2}, z/Hb->adwzbugqk(Ljava/lang/String;Ljava/lang/String;)I
+0188: invoke-static {v0}, kotlin/coroutines/jvm/internal/Boxing->boxBoolean(Z)Ljava/lang/Boolean;
+018b: move-result-object v9
+018c: return-object v9
+018d: nop 
+018e: .payload type=1 len=20
+
+### z/pes->ay(Ljava/util/List;Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;)V  [insns=0x7971c units=58 gap=67 bad=0]
+0000: invoke-virtual {v3,v4}, android/content/pm/PackageManager->getResourcesForApplication(Ljava/lang/String;)Landroid/content/res/Resources;
+0003: move-result-object v3
+0004: const-string v0, 'getResourcesForApplication(...)'
+0006: invoke-static {v3,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0009: const-string v0, 'string'
+000b: invoke-virtual {v3,v5,v0,v4}, android/content/res/Resources->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+000e: move-result v4
+000f: if-eqz v4, ->0039
+0011: invoke-virtual {v3,v4}, android/content/res/Resources->getString(I)Ljava/lang/String;
+0014: move-result-object v3
+0015: const-string v4, 'getString(...)'
+0017: invoke-static {v3,v4}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+001a: invoke-static {v3}, kotlin/text/StringsKt->trim(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
+001d: move-result-object v3
+001e: invoke-virtual {v3}, java/lang/Object->toString()Ljava/lang/String;
+0021: move-result-object v3
+0022: invoke-static {v3}, kotlin/text/StringsKt->isBlank(Ljava/lang/CharSequence;)Z
+0025: move-result v4
+0026: if-nez v4, ->0039
+0028: invoke-virtual {v3}, java/lang/String->length()I
+002b: move-result v4
+002c: const/16 v5, #80
+002e: if-ge v4, v5, ->0039
+0030: invoke-interface {v2,v3}, java/util/List->contains(Ljava/lang/Object;)Z
+0033: move-result v4
+0034: if-nez v4, ->0039
+0036: invoke-interface {v2,v3}, java/util/List->add(Ljava/lang/Object;)Z
+0039: return-void 
+
+### z/pes->awabjxeyau()Z  [insns=0x797a2 units=29 gap=29 bad=0]
+0000: invoke-direct {v2}, z/pes->ap()Lcom/wave/zero/flow/service/PlatformAssistDaemon;
+0003: move-result-object v0
+0004: const/4 v1, #1
+0005: if-eqz v0, ->000e
+0007: invoke-virtual {v0}, com/wave/zero/flow/service/PlatformAssistDaemon->phyjva()Z
+000a: move-result v0
+000b: if-ne v0, v1, ->000e
+000d: goto ->001a
+000e: invoke-direct {v2}, z/pes->ap()Lcom/wave/zero/flow/service/PlatformAssistDaemon;
+0011: move-result-object v0
+0012: if-eqz v0, ->001b
+0014: invoke-virtual {v0}, com/wave/zero/flow/service/PlatformAssistDaemon->mojuif()Z
+0017: move-result v0
+0018: if-ne v0, v1, ->001b
+001a: return v1
+001b: const/4 v0, #0
+001c: return v0
+
+### z/pes->aitdjevuve(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;  [insns=0x797dc units=448 gap=448 bad=0]
+0000: move-object/from16 v0, v16
+0002: move-object/from16 v1, v17
+0004: instance-of v2, v1, Lz/pes$aatfw;
+0006: if-eqz v2, ->0017
+0008: move-object v2, v1
+0009: check-cast v2, Lz/pes$aatfw;
+000b: iget v3, v2, z/pes$aatfw->fubqnfu:I
+000d: const/high16 v4, #0x80000000
+000f: and-int v5, v3, v4
+0011: if-eqz v5, ->0017
+0013: sub-int/2addr v3, v4
+0014: iput v3, v2, z/pes$aatfw->fubqnfu:I
+0016: goto ->001c
+0017: new-instance v2, Lz/pes$aatfw;
+0019: invoke-direct {v2,v0,v1}, z/pes$aatfw-><init>(Lz/pes;Lkotlin/coroutines/Continuation;)V
+001c: iget-object v1, v2, z/pes$aatfw->frw:Ljava/lang/Object;
+001e: invoke-static {}, kotlin/coroutines/intrinsics/IntrinsicsKt->getCOROUTINE_SUSPENDED()Ljava/lang/Object;
+0021: move-result-object v3
+0022: iget v4, v2, z/pes$aatfw->fubqnfu:I
+0024: const-wide/16 v5, #500
+0026: const/16 v7, #16
+0028: const/4 v8, #3
+0029: const/4 v9, #0
+002a: const/4 v10, #2
+002b: const/4 v11, #0
+002c: const/4 v12, #1
+002d: if-eqz v4, ->0057
+002f: if-eq v4, v12, ->0040
+0031: if-ne v4, v10, ->0038
+0033: invoke-static {v1}, kotlin/ResultKt->throwOnFailure(Ljava/lang/Object;)V
+0036: goto/16 ->012d
+0038: new-instance v1, Ljava/lang/IllegalStateException;
+003a: const-string v2, "call to 'resume' before 'invoke' with coroutine"
+003c: invoke-direct {v1,v2}, java/lang/IllegalStateException-><init>(Ljava/lang/String;)V
+003f: throw v1
+0040: iget-object v4, v2, z/pes$aatfw->fpistwzdj:Ljava/lang/Object;
+0042: check-cast v4, Landroid/view/accessibility/AccessibilityNodeInfo;
+0044: iget-object v13, v2, z/pes$aatfw->fpekqu:Ljava/lang/Object;
+0046: check-cast v13, Ljava/util/Iterator;
+0048: iget-object v14, v2, z/pes$aatfw->fgxivodr:Ljava/lang/Object;
+004a: check-cast v14, Landroid/view/accessibility/AccessibilityNodeInfo;
+004c: iget-object v15, v2, z/pes$aatfw->ffxhxfettt:Ljava/lang/Object;
+004e: check-cast v15, Lz/pes;
+0050: invoke-static {v1}, kotlin/ResultKt->throwOnFailure(Ljava/lang/Object;)V
+0053: move/from16 v17, v9
+0055: goto/16 ->00ca
+0057: invoke-static {v1}, kotlin/ResultKt->throwOnFailure(Ljava/lang/Object;)V
+005a: iget-object v1, v0, z/pes->aatfw:Landroid/accessibilityservice/AccessibilityService;
+005c: invoke-virtual {v1}, android/accessibilityservice/AccessibilityService->getRootInActiveWindow()Landroid/view/accessibility/AccessibilityNodeInfo;
+005f: move-result-object v1
+0060: if-nez v1, ->0067
+0062: invoke-static {v9}, kotlin/coroutines/jvm/internal/Boxing->boxBoolean(Z)Ljava/lang/Boolean;
+0065: move-result-object v1
+0066: return-object v1
+0067: iget-object v4, v0, z/pes->afiwz:Ljava/lang/String;
+0069: invoke-virtual {v1,v4}, android/view/accessibility/AccessibilityNodeInfo->findAccessibilityNodeInfosByViewId(Ljava/lang/String;)Ljava/util/List;
+006c: move-result-object v4
+006d: if-eqz v4, ->0075
+006f: invoke-interface {v4}, java/util/Collection->isEmpty()Z
+0072: move-result v13
+0073: if-eqz v13, ->0079
+0075: move/from16 v17, v9
+0077: goto/16 ->0160
+0079: invoke-interface {v4}, java/util/List->iterator()Ljava/util/Iterator;
+007c: move-result-object v4
+007d: move-object v15, v0
+007e: move-object v14, v1
+007f: move-object v13, v4
+0080: invoke-interface {v13}, java/util/Iterator->hasNext()Z
+0083: move-result v1
+0084: if-eqz v1, ->015c
+0086: invoke-interface {v13}, java/util/Iterator->next()Ljava/lang/Object;
+0089: move-result-object v1
+008a: move-object v4, v1
+008b: check-cast v4, Landroid/view/accessibility/AccessibilityNodeInfo;
+008d: invoke-virtual {v4}, android/view/accessibility/AccessibilityNodeInfo->isVisibleToUser()Z
+0090: move-result v1
+0091: if-eqz v1, ->0154
+0093: invoke-virtual {v4}, android/view/accessibility/AccessibilityNodeInfo->isCheckable()Z
+0096: move-result v1
+0097: if-eqz v1, ->0137
+0099: invoke-virtual {v4}, android/view/accessibility/AccessibilityNodeInfo->isChecked()Z
+009c: move-result v1
+009d: if-eqz v1, ->0137
+009f: sget-object v1, z/Hb->aatfw:Lz/Hb;
+00a1: move/from16 v17, v9
+00a3: iget-object v9, v15, z/pes->acgpossk:Ljava/lang/String;
+00a5: const-string v10, '开关已开启，点击关闭'
+00a7: invoke-virtual {v1,v9,v10}, z/Hb->adwzbugqk(Ljava/lang/String;Ljava/lang/String;)I
+00aa: invoke-static {v4}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;)V
+00ad: invoke-direct {v15,v4,v8}, z/pes->ajtwyktop(Landroid/view/accessibility/AccessibilityNodeInfo;I)Landroid/view/accessibility/AccessibilityNodeInfo;
+00b0: move-result-object v1
+00b1: if-eqz v1, ->0112
+00b3: invoke-virtual {v1,v7}, android/view/accessibility/AccessibilityNodeInfo->performAction(I)Z
+00b6: move-result v1
+00b7: if-eqz v1, ->0112
+00b9: iput-object v15, v2, z/pes$aatfw->ffxhxfettt:Ljava/lang/Object;
+00bb: iput-object v14, v2, z/pes$aatfw->fgxivodr:Ljava/lang/Object;
+00bd: iput-object v13, v2, z/pes$aatfw->fpekqu:Ljava/lang/Object;
+00bf: iput-object v4, v2, z/pes$aatfw->fpistwzdj:Ljava/lang/Object;
+00c1: iput v12, v2, z/pes$aatfw->fubqnfu:I
+00c3: invoke-direct {v15,v5,v6,v2}, z/pes->atann(JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+00c6: move-result-object v1
+00c7: if-ne v1, v3, ->00ca
+00c9: goto ->012c
+00ca: iget-object v1, v15, z/pes->aatfw:Landroid/accessibilityservice/AccessibilityService;
+00cc: invoke-virtual {v1}, android/accessibilityservice/AccessibilityService->getRootInActiveWindow()Landroid/view/accessibility/AccessibilityNodeInfo;
+00cf: move-result-object v1
+00d0: if-nez v1, ->00d7
+00d2: invoke-static {v12}, kotlin/coroutines/jvm/internal/Boxing->boxBoolean(Z)Ljava/lang/Boolean;
+00d5: move-result-object v1
+00d6: return-object v1
+00d7: iget-object v9, v15, z/pes->afiwz:Ljava/lang/String;
+00d9: invoke-virtual {v1,v9}, android/view/accessibility/AccessibilityNodeInfo->findAccessibilityNodeInfosByViewId(Ljava/lang/String;)Ljava/util/List;
+00dc: move-result-object v1
+00dd: if-eqz v1, ->00fb
+00df: invoke-interface {v1}, java/lang/Iterable->iterator()Ljava/util/Iterator;
+00e2: move-result-object v1
+00e3: invoke-interface {v1}, java/util/Iterator->hasNext()Z
+00e6: move-result v9
+00e7: if-eqz v9, ->00f7
+00e9: invoke-interface {v1}, java/util/Iterator->next()Ljava/lang/Object;
+00ec: move-result-object v9
+00ed: move-object v10, v9
+00ee: check-cast v10, Landroid/view/accessibility/AccessibilityNodeInfo;
+00f0: invoke-virtual {v10}, android/view/accessibility/AccessibilityNodeInfo->isVisibleToUser()Z
+00f3: move-result v10
+00f4: if-eqz v10, ->00e3
+00f6: goto ->00f8
+00f7: move-object v9, v11
+00f8: check-cast v9, Landroid/view/accessibility/AccessibilityNodeInfo;
+00fa: goto ->00fc
+00fb: move-object v9, v11
+00fc: if-eqz v9, ->0112
+00fe: invoke-virtual {v9}, android/view/accessibility/AccessibilityNodeInfo->isChecked()Z
+0101: move-result v1
+0102: if-nez v1, ->0112
+0104: sget-object v1, z/Hb->aatfw:Lz/Hb;
+0106: iget-object v2, v15, z/pes->acgpossk:Ljava/lang/String;
+0108: const-string v3, '✓ 电池管理器已关闭'
+010a: invoke-virtual {v1,v2,v3}, z/Hb->adwzbugqk(Ljava/lang/String;Ljava/lang/String;)I
+010d: invoke-static {v12}, kotlin/coroutines/jvm/internal/Boxing->boxBoolean(Z)Ljava/lang/Boolean;
+0110: move-result-object v1
+0111: return-object v1
+0112: invoke-static {v4}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;)V
+0115: invoke-direct {v15,v4}, z/pes->aklt(Landroid/view/accessibility/AccessibilityNodeInfo;)Z
+0118: move-result v1
+0119: if-eqz v1, ->0132
+011b: iput-object v11, v2, z/pes$aatfw->ffxhxfettt:Ljava/lang/Object;
+011d: iput-object v11, v2, z/pes$aatfw->fgxivodr:Ljava/lang/Object;
+011f: iput-object v11, v2, z/pes$aatfw->fpekqu:Ljava/lang/Object;
+0121: iput-object v11, v2, z/pes$aatfw->fpistwzdj:Ljava/lang/Object;
+0123: const/4 v1, #2
+0124: iput v1, v2, z/pes$aatfw->fubqnfu:I
+0126: invoke-direct {v15,v5,v6,v2}, z/pes->atann(JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+0129: move-result-object v1
+012a: if-ne v1, v3, ->012d
+012c: return-object v3
+012d: invoke-static {v12}, kotlin/coroutines/jvm/internal/Boxing->boxBoolean(Z)Ljava/lang/Boolean;
+0130: move-result-object v1
+0131: return-object v1
+0132: move/from16 v9, v17
+0134: const/4 v10, #2
+0135: goto/16 ->0080
+0137: move/from16 v17, v9
+0139: move v1, v10
+013a: invoke-virtual {v4}, android/view/accessibility/AccessibilityNodeInfo->isCheckable()Z
+013d: move-result v9
+013e: if-eqz v9, ->0157
+0140: invoke-virtual {v4}, android/view/accessibility/AccessibilityNodeInfo->isChecked()Z
+0143: move-result v4
+0144: if-nez v4, ->0157
+0146: sget-object v1, z/Hb->aatfw:Lz/Hb;
+0148: iget-object v2, v15, z/pes->acgpossk:Ljava/lang/String;
+014a: const-string v3, '开关已关闭，跳过'
+014c: invoke-virtual {v1,v2,v3}, z/Hb->adwzbugqk(Ljava/lang/String;Ljava/lang/String;)I
+014f: invoke-static {v12}, kotlin/coroutines/jvm/internal/Boxing->boxBoolean(Z)Ljava/lang/Boolean;
+0152: move-result-object v1
+0153: return-object v1
+0154: move/from16 v17, v9
+0156: move v1, v10
+0157: move/from16 v9, v17
+0159: move v10, v1
+015a: goto/16 ->0080
+015c: move/from16 v17, v9
+015e: move-object v1, v14
+015f: goto ->0161
+0160: move-object v15, v0
+0161: invoke-direct {v15,v1}, z/pes->ajlywc(Landroid/view/accessibility/AccessibilityNodeInfo;)Ljava/util/List;
+0164: move-result-object v1
+0165: invoke-interface {v1}, java/util/List->iterator()Ljava/util/Iterator;
+0168: move-result-object v1
+0169: invoke-interface {v1}, java/util/Iterator->hasNext()Z
+016c: move-result v2
+016d: if-eqz v2, ->01b2
+016f: invoke-interface {v1}, java/util/Iterator->next()Ljava/lang/Object;
+0172: move-result-object v2
+0173: check-cast v2, Landroid/view/accessibility/AccessibilityNodeInfo;
+0175: invoke-virtual {v2}, android/view/accessibility/AccessibilityNodeInfo->isVisibleToUser()Z
+0178: move-result v3
+0179: if-eqz v3, ->0169
+017b: invoke-virtual {v2}, android/view/accessibility/AccessibilityNodeInfo->isChecked()Z
+017e: move-result v1
+017f: if-eqz v1, ->01a4
+0181: sget-object v1, z/Hb->aatfw:Lz/Hb;
+0183: iget-object v3, v15, z/pes->acgpossk:Ljava/lang/String;
+0185: const-string v4, '找到已开启的开关，点击关闭'
+0187: invoke-virtual {v1,v3,v4}, z/Hb->adwzbugqk(Ljava/lang/String;Ljava/lang/String;)I
+018a: invoke-direct {v15,v2,v8}, z/pes->ajtwyktop(Landroid/view/accessibility/AccessibilityNodeInfo;I)Landroid/view/accessibility/AccessibilityNodeInfo;
+018d: move-result-object v1
+018e: if-eqz v1, ->019b
+0190: invoke-virtual {v1,v7}, android/view/accessibility/AccessibilityNodeInfo->performAction(I)Z
+0193: move-result v1
+0194: if-eqz v1, ->019b
+0196: invoke-static {v12}, kotlin/coroutines/jvm/internal/Boxing->boxBoolean(Z)Ljava/lang/Boolean;
+0199: move-result-object v1
+019a: return-object v1
+019b: invoke-direct {v15,v2}, z/pes->aklt(Landroid/view/accessibility/AccessibilityNodeInfo;)Z
+019e: move-result v1
+019f: invoke-static {v1}, kotlin/coroutines/jvm/internal/Boxing->boxBoolean(Z)Ljava/lang/Boolean;
+01a2: move-result-object v1
+01a3: return-object v1
+01a4: sget-object v1, z/Hb->aatfw:Lz/Hb;
+01a6: iget-object v2, v15, z/pes->acgpossk:Ljava/lang/String;
+01a8: const-string v3, '开关已关闭'
+01aa: invoke-virtual {v1,v2,v3}, z/Hb->adwzbugqk(Ljava/lang/String;Ljava/lang/String;)I
+01ad: invoke-static {v12}, kotlin/coroutines/jvm/internal/Boxing->boxBoolean(Z)Ljava/lang/Boolean;
+01b0: move-result-object v1
+01b1: return-object v1
+01b2: sget-object v1, z/Hb->aatfw:Lz/Hb;
+01b4: iget-object v2, v15, z/pes->acgpossk:Ljava/lang/String;
+01b6: const-string v3, '未找到开关'
+01b8: invoke-virtual {v1,v2,v3}, z/Hb->afsjusblk(Ljava/lang/String;Ljava/lang/String;)I
+01bb: invoke-static/range {v17..v17}, kotlin/coroutines/jvm/internal/Boxing->boxBoolean(Z)Ljava/lang/Boolean;
+01be: move-result-object v1
+01bf: return-object v1
+
+### z/pes->ajlywc(Landroid/view/accessibility/AccessibilityNodeInfo;)Ljava/util/List;  [insns=0x79b5c units=9 gap=9 bad=0]
+0000: new-instance v0, Ljava/util/ArrayList;
+0002: invoke-direct {v0}, java/util/ArrayList-><init>()V
+0005: invoke-static {v0,v2}, z/pes->ajquo(Ljava/util/List;Landroid/view/accessibility/AccessibilityNodeInfo;)V
+0008: return-object v0
+
+### z/pes->ap()Lcom/wave/zero/flow/service/PlatformAssistDaemon;  [insns=0x79b6e units=11 gap=11 bad=0]
+0000: iget-object v0, v2, z/pes->aatfw:Landroid/accessibilityservice/AccessibilityService;
+0002: instance-of v1, v0, Lcom/wave/zero/flow/service/PlatformAssistDaemon;
+0004: if-eqz v1, ->0009
+0006: check-cast v0, Lcom/wave/zero/flow/service/PlatformAssistDaemon;
+0008: return-object v0
+0009: const/4 v0, #0
+000a: return-object v0
+
+### z/pes->atann(JLkotlin/coroutines/Continuation;)Ljava/lang/Object;  [insns=0x79b84 units=122 gap=122 bad=0]
+0000: instance-of v0, v15, Lz/pes$adwzbugqk;
+0002: if-eqz v0, ->0013
+0004: move-object v0, v15
+0005: check-cast v0, Lz/pes$adwzbugqk;
+0007: iget v1, v0, z/pes$adwzbugqk->fubqnfu:I
+0009: const/high16 v2, #0x80000000
+000b: and-int v3, v1, v2
+000d: if-eqz v3, ->0013
+000f: sub-int/2addr v1, v2
+0010: iput v1, v0, z/pes$adwzbugqk->fubqnfu:I
+0012: goto ->0018
+0013: new-instance v0, Lz/pes$adwzbugqk;
+0015: invoke-direct {v0,v12,v15}, z/pes$adwzbugqk-><init>(Lz/pes;Lkotlin/coroutines/Continuation;)V
+0018: iget-object v15, v0, z/pes$adwzbugqk->frw:Ljava/lang/Object;
+001a: invoke-static {}, kotlin/coroutines/intrinsics/IntrinsicsKt->getCOROUTINE_SUSPENDED()Ljava/lang/Object;
+001d: move-result-object v1
+001e: iget v2, v0, z/pes$adwzbugqk->fubqnfu:I
+0020: const/4 v3, #1
+0021: if-eqz v2, ->003b
+0023: if-ne v2, v3, ->0033
+0025: iget-wide v13, v0, z/pes$adwzbugqk->fpistwzdj:J
+0027: iget-wide v4, v0, z/pes$adwzbugqk->fpekqu:J
+0029: iget-wide v6, v0, z/pes$adwzbugqk->fgxivodr:J
+002b: iget-object v2, v0, z/pes$adwzbugqk->ffxhxfettt:Ljava/lang/Object;
+002d: check-cast v2, Lz/pes;
+002f: invoke-static {v15}, kotlin/ResultKt->throwOnFailure(Ljava/lang/Object;)V
+0032: goto ->006d
+0033: new-instance v13, Ljava/lang/IllegalStateException;
+0035: const-string v14, "call to 'resume' before 'invoke' with coroutine"
+0037: invoke-direct {v13,v14}, java/lang/IllegalStateException-><init>(Ljava/lang/String;)V
+003a: throw v13
+003b: invoke-static {v15}, kotlin/ResultKt->throwOnFailure(Ljava/lang/Object;)V
+003e: const-wide/16 v4, #0
+0040: move-object v2, v12
+0041: cmp-long v15, v4, v13
+0043: if-gez v15, ->0070
+0045: invoke-direct {v2}, z/pes->awabjxeyau()Z
+0048: move-result v15
+0049: if-eqz v15, ->0051
+004b: const/4 v13, #0
+004c: invoke-static {v13}, kotlin/coroutines/jvm/internal/Boxing->boxBoolean(Z)Ljava/lang/Boolean;
+004f: move-result-object v13
+0050: return-object v13
+0051: const-wide/16 v6, #150
+0053: sub-long v8, v13, v4
+0055: invoke-static {v6,v7,v8,v9}, java/lang/Math->min(JJ)J
+0058: move-result-wide v6
+0059: iput-object v2, v0, z/pes$adwzbugqk->ffxhxfettt:Ljava/lang/Object;
+005b: iput-wide v13, v0, z/pes$adwzbugqk->fgxivodr:J
+005d: iput-wide v4, v0, z/pes$adwzbugqk->fpekqu:J
+005f: iput-wide v6, v0, z/pes$adwzbugqk->fpistwzdj:J
+0061: iput v3, v0, z/pes$adwzbugqk->fubqnfu:I
+0063: invoke-static {v6,v7,v0}, kotlinx/coroutines/DelayKt->delay(JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+0066: move-result-object v15
+0067: if-ne v15, v1, ->006a
+0069: return-object v1
+006a: move-wide v10, v6
+006b: move-wide v6, v13
+006c: move-wide v13, v10
+006d: add-long/2addr v4, v13
+006e: move-wide v13, v6
+006f: goto ->0041
+0070: invoke-direct {v2}, z/pes->awabjxeyau()Z
+0073: move-result v13
+0074: xor-int/2addr v13, v3
+0075: invoke-static {v13}, kotlin/coroutines/jvm/internal/Boxing->boxBoolean(Z)Ljava/lang/Boolean;
+0078: move-result-object v13
+0079: return-object v13
+
+### z/pes->adwzbugqk(Lz/pes;)Ljava/util/List;  [insns=0x79c78 units=49 gap=49 bad=0]
+0000: new-instance v0, Ljava/util/ArrayList;
+0002: invoke-direct {v0}, java/util/ArrayList-><init>()V
+0005: iget-object v1, v10, z/pes->abwuff:Landroid/content/Context;
+0007: invoke-virtual {v1}, android/content/Context->getPackageManager()Landroid/content/pm/PackageManager;
+000a: move-result-object v1
+000b: invoke-static {v1}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;)V
+000e: const-string v2, 'smart_battery_summary'
+0010: const-string v3, 'com.android.settings'
+0012: invoke-direct {v10,v0,v1,v3,v2}, z/pes->ay(Ljava/util/List;Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;)V
+0015: const-string v8, 'Use Battery Manager'
+0017: const-string v9, 'Adaptive Battery verwenden'
+0019: const-string v4, '使用自适应电池'
+001b: const-string v5, '使用电池管理器'
+001d: const-string v6, '使用智能电池'
+001f: const-string v7, 'Use Adaptive Battery'
+0021: filled-new-array/range {v4..v9}, [Ljava/lang/String;
+0024: move-result-object v10
+0025: invoke-static {v10}, kotlin/collections/CollectionsKt->listOf([Ljava/lang/Object;)Ljava/util/List;
+0028: move-result-object v10
+0029: invoke-virtual {v0,v10}, java/util/ArrayList->addAll(Ljava/util/Collection;)Z
+002c: invoke-static {v0}, kotlin/collections/CollectionsKt->afx(Ljava/util/List;)Ljava/util/List;
+002f: move-result-object v10
+0030: return-object v10
+
+### z/pes->aklt(Landroid/view/accessibility/AccessibilityNodeInfo;)Z  [insns=0x79cda units=88 gap=88 bad=0]
+0000: invoke-static {v8}, z/rdhgeljl->abwuff(Landroid/view/accessibility/AccessibilityNodeInfo;)Landroid/graphics/Rect;
+0003: move-result-object v8
+0004: invoke-virtual {v8}, android/graphics/Rect->width()I
+0007: move-result v0
+0008: if-lez v0, ->0056
+000a: invoke-virtual {v8}, android/graphics/Rect->height()I
+000d: move-result v0
+000e: if-gtz v0, ->0011
+0010: goto ->0056
+0011: invoke-virtual {v8}, android/graphics/Rect->centerX()I
+0014: move-result v0
+0015: int-to-float v0, v0
+0016: invoke-virtual {v8}, android/graphics/Rect->centerY()I
+0019: move-result v8
+001a: int-to-float v8, v8
+001b: new-instance v2, Landroid/graphics/Path;
+001d: invoke-direct {v2}, android/graphics/Path-><init>()V
+0020: invoke-virtual {v2,v0,v8}, android/graphics/Path->moveTo(FF)V
+0023: invoke-virtual {v2,v0,v8}, android/graphics/Path->lineTo(FF)V
+0026: new-instance v8, Landroid/accessibilityservice/GestureDescription$Builder;
+0028: invoke-direct {v8}, android/accessibilityservice/GestureDescription$Builder-><init>()V
+002b: new-instance v1, Landroid/accessibilityservice/GestureDescription$StrokeDescription;
+002d: const-wide/16 v3, #0
+002f: const-wide/16 v5, #50
+0031: invoke-direct/range {v1..v6}, android/accessibilityservice/GestureDescription$StrokeDescription-><init>(Landroid/graphics/Path;JJ)V
+0034: invoke-virtual {v8,v1}, android/accessibilityservice/GestureDescription$Builder->addStroke(Landroid/accessibilityservice/GestureDescription$StrokeDescription;)Landroid/accessibilityservice/GestureDescription$Builder;
+0037: move-result-object v8
+0038: invoke-virtual {v8}, android/accessibilityservice/GestureDescription$Builder->build()Landroid/accessibilityservice/GestureDescription;
+003b: move-result-object v8
+003c: new-instance v0, Ljava/util/concurrent/CountDownLatch;
+003e: const/4 v1, #1
+003f: invoke-direct {v0,v1}, java/util/concurrent/CountDownLatch-><init>(I)V
+0042: iget-object v1, v7, z/pes->aatfw:Landroid/accessibilityservice/AccessibilityService;
+0044: new-instance v2, Lz/pes$acgpossk;
+0046: invoke-direct {v2,v0}, z/pes$acgpossk-><init>(Ljava/util/concurrent/CountDownLatch;)V
+0049: const/4 v3, #0
+004a: invoke-virtual {v1,v8,v2,v3}, android/accessibilityservice/AccessibilityService->dispatchGesture(Landroid/accessibilityservice/GestureDescription;Landroid/accessibilityservice/AccessibilityService$GestureResultCallback;Landroid/os/Handler;)Z
+004d: const-wide/16 v1, #500
+004f: sget-object v8, java/util/concurrent/TimeUnit->MILLISECONDS:Ljava/util/concurrent/TimeUnit;
+0051: invoke-virtual {v0,v1,v2,v8}, java/util/concurrent/CountDownLatch->await(JLjava/util/concurrent/TimeUnit;)Z
+0054: move-result v8
+0055: return v8
+0056: const/4 v8, #0
+0057: return v8
+
+### z/pes->apnge()Ljava/util/List;  [insns=0x79d8a units=9 gap=9 bad=0]
+0000: iget-object v0, v1, z/pes->agdkcbl:Lkotlin/Lazy;
+0002: invoke-interface {v0}, kotlin/Lazy->getValue()Ljava/lang/Object;
+0005: move-result-object v0
+0006: check-cast v0, Ljava/util/List;
+0008: return-object v0
+
+### z/pes->ajquo(Ljava/util/List;Landroid/view/accessibility/AccessibilityNodeInfo;)V  [insns=0x79d9c units=62 gap=71 bad=0]
+0000: invoke-virtual {v4}, android/view/accessibility/AccessibilityNodeInfo->getClassName()Ljava/lang/CharSequence;
+0003: move-result-object v0
+0004: if-eqz v0, ->000c
+0006: invoke-virtual {v0}, java/lang/Object->toString()Ljava/lang/String;
+0009: move-result-object v0
+000a: if-nez v0, ->000e
+000c: const-string v0, ''
+000e: const-string v1, 'Switch'
+0010: invoke-static {v0,v1}, kotlin/text/StringsKt->acgpossk(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+0013: move-result v1
+0014: if-nez v1, ->0024
+0016: const-string v1, 'Toggle'
+0018: invoke-static {v0,v1}, kotlin/text/StringsKt->acgpossk(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+001b: move-result v0
+001c: if-nez v0, ->0024
+001e: invoke-virtual {v4}, android/view/accessibility/AccessibilityNodeInfo->isCheckable()Z
+0021: move-result v0
+0022: if-eqz v0, ->0027
+0024: invoke-interface {v3,v4}, java/util/List->add(Ljava/lang/Object;)Z
+0027: invoke-virtual {v4}, android/view/accessibility/AccessibilityNodeInfo->getChildCount()I
+002a: move-result v0
+002b: const/4 v1, #0
+002c: if-ge v1, v0, ->003d
+002e: invoke-virtual {v4,v1}, android/view/accessibility/AccessibilityNodeInfo->getChild(I)Landroid/view/accessibility/AccessibilityNodeInfo;
+0031: move-result-object v2
+0032: goto ->0034
+0033: const/4 v2, #0
+0034: if-nez v2, ->0037
+0036: goto ->003a
+0037: invoke-static {v3,v2}, z/pes->ajquo(Ljava/util/List;Landroid/view/accessibility/AccessibilityNodeInfo;)V
+003a: add-int/lit8 v1, v1, #1
+003c: goto ->002c
+003d: return-void 
+
+### z/pes->aqgh()V  [insns=0x79e2a units=7 gap=7 bad=0]
+0000: iget-object v0, v2, z/pes->aatfw:Landroid/accessibilityservice/AccessibilityService;
+0002: const/4 v1, #1
+0003: invoke-virtual {v0,v1}, android/accessibilityservice/AccessibilityService->performGlobalAction(I)Z
+0006: return-void 
+
+### z/pes->anhzavru()Ljava/util/List;  [insns=0x79e38 units=9 gap=9 bad=0]
+0000: iget-object v0, v1, z/pes->afx:Lkotlin/Lazy;
+0002: invoke-interface {v0}, kotlin/Lazy->getValue()Ljava/lang/Object;
+0005: move-result-object v0
+0006: check-cast v0, Ljava/util/List;
+0008: return-object v0
+
+### z/pes->avhryddcoh()Z  [insns=0x79e4a units=35 gap=44 bad=0]
+0000: iget-object v0, v4, z/pes->abwuff:Landroid/content/Context;
+0002: new-instance v1, Landroid/content/Intent;
+0004: const-string v2, 'android.intent.action.POWER_USAGE_SUMMARY'
+0006: invoke-direct {v1,v2}, android/content/Intent-><init>(Ljava/lang/String;)V
+0009: const/high16 v2, #0x14000000
+000b: invoke-virtual {v1,v2}, android/content/Intent->setFlags(I)Landroid/content/Intent;
+000e: invoke-virtual {v0,v1}, android/content/Context->startActivity(Landroid/content/Intent;)V
+0011: const/4 v0, #1
+0012: return v0
+0013: move-exception v0
+0014: sget-object v1, z/Hb->aatfw:Lz/Hb;
+0016: iget-object v2, v4, z/pes->acgpossk:Ljava/lang/String;
+0018: invoke-virtual {v0}, java/lang/Throwable->getMessage()Ljava/lang/String;
+001b: move-result-object v0
+001c: const-string v3, '打开电池设置失败: '
+001e: invoke-static {v3,v0,v1,v2}, z/jj->ay(Ljava/lang/String;Ljava/lang/String;Lz/Hb;Ljava/lang/String;)V
+0021: const/4 v0, #0
+0022: return v0
+
+### z/pes->acgpossk(Lz/pes;)Ljava/util/List;  [insns=0x79ea2 units=127 gap=127 bad=0]
+0000: new-instance v0, Ljava/util/ArrayList;
+0002: invoke-direct {v0}, java/util/ArrayList-><init>()V
+0005: iget-object v1, v11, z/pes->abwuff:Landroid/content/Context;
+0007: invoke-virtual {v1}, android/content/Context->getPackageManager()Landroid/content/pm/PackageManager;
+000a: move-result-object v1
+000b: invoke-static {v1}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;)V
+000e: const-string v2, 'smart_battery_manager_title'
+0010: const-string v3, 'com.android.settings'
+0012: invoke-direct {v11,v0,v1,v3,v2}, z/pes->ay(Ljava/util/List;Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;)V
+0015: const-string v2, 'smart_battery_title'
+0017: invoke-direct {v11,v0,v1,v3,v2}, z/pes->ay(Ljava/util/List;Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;)V
+001a: const-string v2, 'battery_manager_summary'
+001c: invoke-direct {v11,v0,v1,v3,v2}, z/pes->ay(Ljava/util/List;Landroid/content/pm/PackageManager;Ljava/lang/String;Ljava/lang/String;)V
+001f: invoke-virtual {v0}, java/util/ArrayList->isEmpty()Z
+0022: move-result v1
+0023: if-nez v1, ->004c
+0025: invoke-virtual {v0}, java/util/ArrayList->isEmpty()Z
+0028: move-result v1
+0029: if-eqz v1, ->002c
+002b: goto ->004c
+002c: invoke-virtual {v0}, java/util/ArrayList->size()I
+002f: move-result v1
+0030: const/4 v2, #0
+0031: if-ge v2, v1, ->004c
+0033: invoke-virtual {v0,v2}, java/util/ArrayList->get(I)Ljava/lang/Object;
+0036: move-result-object v3
+0037: add-int/lit8 v2, v2, #1
+0039: check-cast v3, Ljava/lang/String;
+003b: const-string v4, '电池'
+003d: invoke-static {v3,v4}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+0040: move-result v4
+0041: if-nez v4, ->0065
+0043: const-string v4, 'Battery'
+0045: invoke-static {v3,v4}, kotlin/text/StringsKt->acgpossk(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+0048: move-result v3
+0049: if-eqz v3, ->0031
+004b: goto ->0065
+004c: const-string v9, 'Smart battery'
+004e: const-string v10, 'Akku-Manager'
+0050: const-string v4, '自适应电池'
+0052: const-string v5, '智能电池'
+0054: const-string v6, '电池管理器'
+0056: const-string v7, 'Adaptive Battery'
+0058: const-string v8, 'Battery Manager'
+005a: filled-new-array/range {v4..v10}, [Ljava/lang/String;
+005d: move-result-object v1
+005e: invoke-static {v1}, kotlin/collections/CollectionsKt->listOf([Ljava/lang/Object;)Ljava/util/List;
+0061: move-result-object v1
+0062: invoke-virtual {v0,v1}, java/util/ArrayList->addAll(Ljava/util/Collection;)Z
+0065: sget-object v1, z/Hb->aatfw:Lz/Hb;
+0067: iget-object v11, v11, z/pes->acgpossk:Ljava/lang/String;
+0069: new-instance v2, Ljava/lang/StringBuilder;
+006b: const-string v3, '电池管理器关键词: '
+006d: invoke-direct {v2,v3}, java/lang/StringBuilder-><init>(Ljava/lang/String;)V
+0070: invoke-virtual {v2,v0}, java/lang/StringBuilder->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+0073: invoke-virtual {v2}, java/lang/StringBuilder->toString()Ljava/lang/String;
+0076: move-result-object v2
+0077: invoke-virtual {v1,v11,v2}, z/Hb->adwzbugqk(Ljava/lang/String;Ljava/lang/String;)I
+007a: invoke-static {v0}, kotlin/collections/CollectionsKt->afx(Ljava/util/List;)Ljava/util/List;
+007d: move-result-object v11
+007e: return-object v11
+
+### z/pes->bbsaicu(JLkotlin/coroutines/Continuation;)Ljava/lang/Object;  [insns=0x79fa0 units=222 gap=222 bad=0]
+0000: instance-of v0, v14, Lz/pes$afsjusblk;
+0002: if-eqz v0, ->0013
+0004: move-object v0, v14
+0005: check-cast v0, Lz/pes$afsjusblk;
+0007: iget v1, v0, z/pes$afsjusblk->ftrwp:I
+0009: const/high16 v2, #0x80000000
+000b: and-int v3, v1, v2
+000d: if-eqz v3, ->0013
+000f: sub-int/2addr v1, v2
+0010: iput v1, v0, z/pes$afsjusblk->ftrwp:I
+0012: goto ->0018
+0013: new-instance v0, Lz/pes$afsjusblk;
+0015: invoke-direct {v0,v11,v14}, z/pes$afsjusblk-><init>(Lz/pes;Lkotlin/coroutines/Continuation;)V
+0018: iget-object v14, v0, z/pes$afsjusblk->fpistwzdj:Ljava/lang/Object;
+001a: invoke-static {}, kotlin/coroutines/intrinsics/IntrinsicsKt->getCOROUTINE_SUSPENDED()Ljava/lang/Object;
+001d: move-result-object v1
+001e: iget v2, v0, z/pes$afsjusblk->ftrwp:I
+0020: const/4 v3, #0
+0021: const/4 v4, #1
+0022: if-eqz v2, ->003b
+0024: if-ne v2, v4, ->0033
+0026: iget-wide v12, v0, z/pes$afsjusblk->fpekqu:J
+0028: iget-wide v5, v0, z/pes$afsjusblk->fgxivodr:J
+002a: iget-object v2, v0, z/pes$afsjusblk->ffxhxfettt:Ljava/lang/Object;
+002c: check-cast v2, Lz/pes;
+002e: invoke-static {v14}, kotlin/ResultKt->throwOnFailure(Ljava/lang/Object;)V
+0031: goto/16 ->00cc
+0033: new-instance v12, Ljava/lang/IllegalStateException;
+0035: const-string v13, "call to 'resume' before 'invoke' with coroutine"
+0037: invoke-direct {v12,v13}, java/lang/IllegalStateException-><init>(Ljava/lang/String;)V
+003a: throw v12
+003b: invoke-static {v14}, kotlin/ResultKt->throwOnFailure(Ljava/lang/Object;)V
+003e: invoke-static {}, java/lang/System->currentTimeMillis()J
+0041: move-result-wide v5
+0042: move-wide v9, v5
+0043: move-wide v5, v12
+0044: move-wide v12, v9
+0045: move-object v2, v11
+0046: invoke-static {}, java/lang/System->currentTimeMillis()J
+0049: move-result-wide v7
+004a: sub-long/2addr v7, v12
+004b: cmp-long v14, v7, v5
+004d: if-gez v14, ->00d9
+004f: invoke-direct {v2}, z/pes->awabjxeyau()Z
+0052: move-result v14
+0053: if-eqz v14, ->005a
+0055: invoke-static {v3}, kotlin/coroutines/jvm/internal/Boxing->boxBoolean(Z)Ljava/lang/Boolean;
+0058: move-result-object v12
+0059: return-object v12
+005a: iget-object v14, v2, z/pes->aatfw:Landroid/accessibilityservice/AccessibilityService;
+005c: invoke-virtual {v14}, android/accessibilityservice/AccessibilityService->getRootInActiveWindow()Landroid/view/accessibility/AccessibilityNodeInfo;
+005f: move-result-object v14
+0060: if-eqz v14, ->00bb
+0062: iget-object v7, v2, z/pes->afiwz:Ljava/lang/String;
+0064: invoke-virtual {v14,v7}, android/view/accessibility/AccessibilityNodeInfo->findAccessibilityNodeInfosByViewId(Ljava/lang/String;)Ljava/util/List;
+0067: move-result-object v7
+0068: if-eqz v7, ->0095
+006a: invoke-interface {v7}, java/util/Collection->isEmpty()Z
+006d: move-result v8
+006e: if-eqz v8, ->0071
+0070: goto ->0095
+0071: if-eqz v7, ->007a
+0073: invoke-interface {v7}, java/util/Collection->isEmpty()Z
+0076: move-result v8
+0077: if-eqz v8, ->007a
+0079: goto ->0095
+007a: invoke-interface {v7}, java/lang/Iterable->iterator()Ljava/util/Iterator;
+007d: move-result-object v7
+007e: invoke-interface {v7}, java/util/Iterator->hasNext()Z
+0081: move-result v8
+0082: if-eqz v8, ->0095
+0084: invoke-interface {v7}, java/util/Iterator->next()Ljava/lang/Object;
+0087: move-result-object v8
+0088: check-cast v8, Landroid/view/accessibility/AccessibilityNodeInfo;
+008a: invoke-virtual {v8}, android/view/accessibility/AccessibilityNodeInfo->isVisibleToUser()Z
+008d: move-result v8
+008e: if-eqz v8, ->007e
+0090: invoke-static {v4}, kotlin/coroutines/jvm/internal/Boxing->boxBoolean(Z)Ljava/lang/Boolean;
+0093: move-result-object v12
+0094: return-object v12
+0095: invoke-direct {v2}, z/pes->apnge()Ljava/util/List;
+0098: move-result-object v7
+0099: invoke-interface {v7}, java/util/List->iterator()Ljava/util/Iterator;
+009c: move-result-object v7
+009d: invoke-interface {v7}, java/util/Iterator->hasNext()Z
+00a0: move-result v8
+00a1: if-eqz v8, ->00bb
+00a3: invoke-interface {v7}, java/util/Iterator->next()Ljava/lang/Object;
+00a6: move-result-object v8
+00a7: check-cast v8, Ljava/lang/String;
+00a9: invoke-virtual {v14,v8}, android/view/accessibility/AccessibilityNodeInfo->findAccessibilityNodeInfosByText(Ljava/lang/String;)Ljava/util/List;
+00ac: move-result-object v8
+00ad: if-eqz v8, ->009d
+00af: invoke-interface {v8}, java/util/Collection->isEmpty()Z
+00b2: move-result v8
+00b3: if-eqz v8, ->00b6
+00b5: goto ->009d
+00b6: invoke-static {v4}, kotlin/coroutines/jvm/internal/Boxing->boxBoolean(Z)Ljava/lang/Boolean;
+00b9: move-result-object v12
+00ba: return-object v12
+00bb: iput-object v2, v0, z/pes$afsjusblk->ffxhxfettt:Ljava/lang/Object;
+00bd: iput-wide v5, v0, z/pes$afsjusblk->fgxivodr:J
+00bf: iput-wide v12, v0, z/pes$afsjusblk->fpekqu:J
+00c1: iput v4, v0, z/pes$afsjusblk->ftrwp:I
+00c3: const-wide/16 v7, #200
+00c5: invoke-direct {v2,v7,v8,v0}, z/pes->atann(JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+00c8: move-result-object v14
+00c9: if-ne v14, v1, ->00cc
+00cb: return-object v1
+00cc: check-cast v14, Ljava/lang/Boolean;
+00ce: invoke-virtual {v14}, java/lang/Boolean->booleanValue()Z
+00d1: move-result v14
+00d2: if-nez v14, ->0046
+00d4: invoke-static {v3}, kotlin/coroutines/jvm/internal/Boxing->boxBoolean(Z)Ljava/lang/Boolean;
+00d7: move-result-object v12
+00d8: return-object v12
+00d9: invoke-static {v3}, kotlin/coroutines/jvm/internal/Boxing->boxBoolean(Z)Ljava/lang/Boolean;
+00dc: move-result-object v12
+00dd: return-object v12
+

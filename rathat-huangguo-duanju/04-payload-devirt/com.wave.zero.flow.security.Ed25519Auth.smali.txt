@@ -1,0 +1,225 @@
+### com/wave/zero/flow/security/Ed25519Auth->generateNonce()[B  [insns=0x801e2 units=10 gap=10 bad=0]
+0000: const/16 v0, #16
+0002: new-array v0, v0, [B
+0004: sget-object v1, com/wave/zero/flow/security/Ed25519Auth->secureRandom:Ljava/security/SecureRandom;
+0006: invoke-virtual {v1,v0}, java/security/SecureRandom->nextBytes([B)V
+0009: return-object v0
+
+### com/wave/zero/flow/security/Ed25519Auth->isInitialized()Z  [insns=0x801f6 units=3 gap=3 bad=0]
+0000: sget-boolean v0, com/wave/zero/flow/security/Ed25519Auth->initialized:Z
+0002: return v0
+
+### com/wave/zero/flow/security/Ed25519Auth->getPublicKeyHex()Ljava/lang/String;  [insns=0x801fc units=27 gap=27 bad=0]
+0000: invoke-direct {v2}, com/wave/zero/flow/security/Ed25519Auth->requireInitialized()V
+0003: sget-object v0, com/wave/zero/flow/security/Ed25519Auth->publicKey:Lorg/bouncycastle/crypto/params/Ed25519PublicKeyParameters;
+0005: if-nez v0, ->000d
+0007: const-string v0, 'publicKey'
+0009: invoke-static {v0}, kotlin/jvm/internal/Intrinsics->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+000c: const/4 v0, #0
+000d: invoke-virtual {v0}, org/bouncycastle/crypto/params/Ed25519PublicKeyParameters->getEncoded()[B
+0010: move-result-object v0
+0011: const-string v1, 'getEncoded(...)'
+0013: invoke-static {v0,v1}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0016: invoke-direct {v2,v0}, com/wave/zero/flow/security/Ed25519Auth->bytesToHex([B)Ljava/lang/String;
+0019: move-result-object v0
+001a: return-object v0
+
+### com/wave/zero/flow/security/Ed25519Auth->init(Landroid/content/Context;)V  [insns=0x80232 units=213 gap=239 bad=0]
+0000: const-string v0, '加载密钥对失败: '
+0002: monitor-enter v7
+0003: const-string v1, 'context'
+0005: invoke-static {v8,v1}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0008: sget-boolean v1, com/wave/zero/flow/security/Ed25519Auth->initialized:Z
+000a: if-eqz v1, ->000e
+000c: monitor-exit v7
+000d: return-void 
+000e: invoke-virtual {v8}, android/content/Context->getApplicationContext()Landroid/content/Context;
+0011: move-result-object v8
+0012: const-string v1, 'rt_kp'
+0014: const/4 v2, #0
+0015: invoke-virtual {v8,v1,v2}, android/content/Context->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
+0018: move-result-object v8
+0019: const-string v1, 'k_priv'
+001b: const/4 v3, #0
+001c: invoke-interface {v8,v1,v3}, android/content/SharedPreferences->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+001f: move-result-object v1
+0020: const-string v4, 'k_pub'
+0022: invoke-interface {v8,v4,v3}, android/content/SharedPreferences->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+0025: move-result-object v4
+0026: const/4 v5, #1
+0027: if-eqz v1, ->0060
+0029: if-eqz v4, ->0060
+002b: new-instance v6, Lorg/bouncycastle/crypto/params/Ed25519PrivateKeyParameters;
+002d: invoke-direct {v7,v1}, com/wave/zero/flow/security/Ed25519Auth->hexToBytes(Ljava/lang/String;)[B
+0030: move-result-object v1
+0031: invoke-direct {v6,v1,v2}, org/bouncycastle/crypto/params/Ed25519PrivateKeyParameters-><init>([BI)V
+0034: sput-object v6, com/wave/zero/flow/security/Ed25519Auth->privateKey:Lorg/bouncycastle/crypto/params/Ed25519PrivateKeyParameters;
+0036: new-instance v1, Lorg/bouncycastle/crypto/params/Ed25519PublicKeyParameters;
+0038: invoke-direct {v7,v4}, com/wave/zero/flow/security/Ed25519Auth->hexToBytes(Ljava/lang/String;)[B
+003b: move-result-object v4
+003c: invoke-direct {v1,v4,v2}, org/bouncycastle/crypto/params/Ed25519PublicKeyParameters-><init>([BI)V
+003f: sput-object v1, com/wave/zero/flow/security/Ed25519Auth->publicKey:Lorg/bouncycastle/crypto/params/Ed25519PublicKeyParameters;
+0041: sput-boolean v5, com/wave/zero/flow/security/Ed25519Auth->initialized:Z
+0043: monitor-exit v7
+0044: return-void 
+0045: move-exception v8
+0046: goto/16 ->00d3
+0048: move-exception v1
+0049: sget-object v2, z/Hb->aatfw:Lz/Hb;
+004b: const-string v4, 'Ed25519Auth'
+004d: invoke-virtual {v1}, java/lang/Throwable->getMessage()Ljava/lang/String;
+0050: move-result-object v1
+0051: new-instance v6, Ljava/lang/StringBuilder;
+0053: invoke-direct {v6,v0}, java/lang/StringBuilder-><init>(Ljava/lang/String;)V
+0056: invoke-virtual {v6,v1}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0059: invoke-virtual {v6}, java/lang/StringBuilder->toString()Ljava/lang/String;
+005c: move-result-object v0
+005d: invoke-virtual {v2,v4,v0}, z/Hb->afsjusblk(Ljava/lang/String;Ljava/lang/String;)I
+0060: new-instance v0, Lorg/bouncycastle/crypto/generators/Ed25519KeyPairGenerator;
+0062: invoke-direct {v0}, org/bouncycastle/crypto/generators/Ed25519KeyPairGenerator-><init>()V
+0065: new-instance v1, Lorg/bouncycastle/crypto/params/Ed25519KeyGenerationParameters;
+0067: sget-object v2, com/wave/zero/flow/security/Ed25519Auth->secureRandom:Ljava/security/SecureRandom;
+0069: invoke-direct {v1,v2}, org/bouncycastle/crypto/params/Ed25519KeyGenerationParameters-><init>(Ljava/security/SecureRandom;)V
+006c: invoke-virtual {v0,v1}, org/bouncycastle/crypto/generators/Ed25519KeyPairGenerator->init(Lorg/bouncycastle/crypto/KeyGenerationParameters;)V
+006f: invoke-virtual {v0}, org/bouncycastle/crypto/generators/Ed25519KeyPairGenerator->generateKeyPair()Lorg/bouncycastle/crypto/AsymmetricCipherKeyPair;
+0072: move-result-object v0
+0073: invoke-virtual {v0}, org/bouncycastle/crypto/AsymmetricCipherKeyPair->getPrivate()Lorg/bouncycastle/crypto/params/AsymmetricKeyParameter;
+0076: move-result-object v1
+0077: const-string v2, 'null cannot be cast to non-null type org.bouncycastle.crypto.params.Ed25519PrivateKeyParameters'
+0079: invoke-static {v1,v2}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+007c: check-cast v1, Lorg/bouncycastle/crypto/params/Ed25519PrivateKeyParameters;
+007e: sput-object v1, com/wave/zero/flow/security/Ed25519Auth->privateKey:Lorg/bouncycastle/crypto/params/Ed25519PrivateKeyParameters;
+0080: invoke-virtual {v0}, org/bouncycastle/crypto/AsymmetricCipherKeyPair->getPublic()Lorg/bouncycastle/crypto/params/AsymmetricKeyParameter;
+0083: move-result-object v0
+0084: const-string v1, 'null cannot be cast to non-null type org.bouncycastle.crypto.params.Ed25519PublicKeyParameters'
+0086: invoke-static {v0,v1}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+0089: check-cast v0, Lorg/bouncycastle/crypto/params/Ed25519PublicKeyParameters;
+008b: sput-object v0, com/wave/zero/flow/security/Ed25519Auth->publicKey:Lorg/bouncycastle/crypto/params/Ed25519PublicKeyParameters;
+008d: invoke-interface {v8}, android/content/SharedPreferences->edit()Landroid/content/SharedPreferences$Editor;
+0090: move-result-object v8
+0091: const-string v0, 'k_priv'
+0093: sget-object v1, com/wave/zero/flow/security/Ed25519Auth->privateKey:Lorg/bouncycastle/crypto/params/Ed25519PrivateKeyParameters;
+0095: if-nez v1, ->009d
+0097: const-string v1, 'privateKey'
+0099: invoke-static {v1}, kotlin/jvm/internal/Intrinsics->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+009c: move-object v1, v3
+009d: invoke-virtual {v1}, org/bouncycastle/crypto/params/Ed25519PrivateKeyParameters->getEncoded()[B
+00a0: move-result-object v1
+00a1: const-string v2, 'getEncoded(...)'
+00a3: invoke-static {v1,v2}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+00a6: invoke-direct {v7,v1}, com/wave/zero/flow/security/Ed25519Auth->bytesToHex([B)Ljava/lang/String;
+00a9: move-result-object v1
+00aa: invoke-interface {v8,v0,v1}, android/content/SharedPreferences$Editor->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+00ad: move-result-object v8
+00ae: const-string v0, 'k_pub'
+00b0: sget-object v1, com/wave/zero/flow/security/Ed25519Auth->publicKey:Lorg/bouncycastle/crypto/params/Ed25519PublicKeyParameters;
+00b2: if-nez v1, ->00ba
+00b4: const-string v1, 'publicKey'
+00b6: invoke-static {v1}, kotlin/jvm/internal/Intrinsics->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+00b9: goto ->00bb
+00ba: move-object v3, v1
+00bb: invoke-virtual {v3}, org/bouncycastle/crypto/params/Ed25519PublicKeyParameters->getEncoded()[B
+00be: move-result-object v1
+00bf: const-string v2, 'getEncoded(...)'
+00c1: invoke-static {v1,v2}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+00c4: invoke-direct {v7,v1}, com/wave/zero/flow/security/Ed25519Auth->bytesToHex([B)Ljava/lang/String;
+00c7: move-result-object v1
+00c8: invoke-interface {v8,v0,v1}, android/content/SharedPreferences$Editor->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+00cb: move-result-object v8
+00cc: invoke-interface {v8}, android/content/SharedPreferences$Editor->apply()V
+00cf: sput-boolean v5, com/wave/zero/flow/security/Ed25519Auth->initialized:Z
+00d1: monitor-exit v7
+00d2: return-void 
+00d3: monitor-exit v7
+00d4: throw v8
+
+### com/wave/zero/flow/security/Ed25519Auth->requireInitialized()V  [insns=0x80410 units=13 gap=13 bad=0]
+0000: sget-boolean v0, com/wave/zero/flow/security/Ed25519Auth->initialized:Z
+0002: if-eqz v0, ->0005
+0004: return-void 
+0005: new-instance v0, Ljava/lang/IllegalStateException;
+0007: const-string v1, 'Ed25519Auth.init(context) must be called before use'
+0009: invoke-direct {v0,v1}, java/lang/IllegalStateException-><init>(Ljava/lang/String;)V
+000c: throw v0
+
+### com/wave/zero/flow/security/Ed25519Auth->sign([B)Ljava/lang/String;  [insns=0x8042a units=46 gap=46 bad=0]
+0000: const-string v0, 'data'
+0002: invoke-static {v4,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: invoke-direct {v3}, com/wave/zero/flow/security/Ed25519Auth->requireInitialized()V
+0008: new-instance v0, Lorg/bouncycastle/crypto/signers/Ed25519Signer;
+000a: invoke-direct {v0}, org/bouncycastle/crypto/signers/Ed25519Signer-><init>()V
+000d: sget-object v1, com/wave/zero/flow/security/Ed25519Auth->privateKey:Lorg/bouncycastle/crypto/params/Ed25519PrivateKeyParameters;
+000f: if-nez v1, ->0017
+0011: const-string v1, 'privateKey'
+0013: invoke-static {v1}, kotlin/jvm/internal/Intrinsics->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+0016: const/4 v1, #0
+0017: const/4 v2, #1
+0018: invoke-virtual {v0,v2,v1}, org/bouncycastle/crypto/signers/Ed25519Signer->init(ZLorg/bouncycastle/crypto/CipherParameters;)V
+001b: const/4 v1, #0
+001c: array-length v2, v4
+001d: invoke-virtual {v0,v4,v1,v2}, org/bouncycastle/crypto/signers/Ed25519Signer->update([BII)V
+0020: invoke-virtual {v0}, org/bouncycastle/crypto/signers/Ed25519Signer->generateSignature()[B
+0023: move-result-object v4
+0024: const-string v0, 'generateSignature(...)'
+0026: invoke-static {v4,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0029: invoke-direct {v3,v4}, com/wave/zero/flow/security/Ed25519Auth->bytesToHex([B)Ljava/lang/String;
+002c: move-result-object v4
+002d: return-object v4
+
+### com/wave/zero/flow/security/Ed25519Auth->bytesToHex([B)Ljava/lang/String;  [insns=0x80486 units=56 gap=56 bad=0]
+0000: new-instance v0, Ljava/lang/StringBuilder;
+0002: array-length v1, v6
+0003: mul-int/lit8 v1, v1, #2
+0005: invoke-direct {v0,v1}, java/lang/StringBuilder-><init>(I)V
+0008: array-length v1, v6
+0009: const/4 v2, #0
+000a: if-ge v2, v1, ->002e
+000c: aget-byte v3, v6, v2
+000e: sget-object v4, kotlin/jvm/internal/StringCompanionObject->INSTANCE:Lkotlin/jvm/internal/StringCompanionObject;
+0010: invoke-static {v3}, java/lang/Byte->valueOf(B)Ljava/lang/Byte;
+0013: move-result-object v3
+0014: filled-new-array {v3}, [Ljava/lang/Object;
+0017: move-result-object v3
+0018: const/4 v4, #1
+0019: invoke-static {v3,v4}, java/util/Arrays->copyOf([Ljava/lang/Object;I)[Ljava/lang/Object;
+001c: move-result-object v3
+001d: const-string v4, '%02x'
+001f: invoke-static {v4,v3}, java/lang/String->format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+0022: move-result-object v3
+0023: const-string v4, 'format(...)'
+0025: invoke-static {v3,v4}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0028: invoke-virtual {v0,v3}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+002b: add-int/lit8 v2, v2, #1
+002d: goto ->000a
+002e: invoke-virtual {v0}, java/lang/StringBuilder->toString()Ljava/lang/String;
+0031: move-result-object v6
+0032: const-string v0, 'toString(...)'
+0034: invoke-static {v6,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0037: return-object v6
+
+### com/wave/zero/flow/security/Ed25519Auth->hexToBytes(Ljava/lang/String;)[B  [insns=0x804f6 units=43 gap=43 bad=0]
+0000: invoke-virtual {v8}, java/lang/String->length()I
+0003: move-result v0
+0004: div-int/lit8 v1, v0, #2
+0006: new-array v1, v1, [B
+0008: const/4 v2, #0
+0009: if-ge v2, v0, ->002a
+000b: div-int/lit8 v3, v2, #2
+000d: invoke-virtual {v8,v2}, java/lang/String->charAt(I)C
+0010: move-result v4
+0011: const/16 v5, #16
+0013: invoke-static {v4,v5}, java/lang/Character->digit(CI)I
+0016: move-result v4
+0017: shl-int/lit8 v4, v4, #4
+0019: add-int/lit8 v6, v2, #1
+001b: invoke-virtual {v8,v6}, java/lang/String->charAt(I)C
+001e: move-result v6
+001f: invoke-static {v6,v5}, java/lang/Character->digit(CI)I
+0022: move-result v5
+0023: add-int/2addr v5, v4
+0024: int-to-byte v4, v5
+0025: aput-byte v4, v1, v3
+0027: add-int/lit8 v2, v2, #2
+0029: goto ->0009
+002a: return-object v1
+

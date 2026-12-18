@@ -1,0 +1,106 @@
+### com/wave/zero/flow/activity/SplashGateway->aatfw()V  [insns=0x610c8 units=36 gap=45 bad=0]
+0000: const-string v0, 'activity'
+0002: invoke-virtual {v2,v0}, android/content/Context->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+0005: move-result-object v0
+0006: instance-of v1, v0, Landroid/app/ActivityManager;
+0008: if-eqz v1, ->000d
+000a: check-cast v0, Landroid/app/ActivityManager;
+000c: goto ->000e
+000d: const/4 v0, #0
+000e: if-nez v0, ->0011
+0010: goto ->0023
+0011: invoke-virtual {v0}, android/app/ActivityManager->getAppTasks()Ljava/util/List;
+0014: move-result-object v0
+0015: if-eqz v0, ->0023
+0017: invoke-static {v0}, kotlin/collections/CollectionsKt->firstOrNull(Ljava/util/List;)Ljava/lang/Object;
+001a: move-result-object v0
+001b: check-cast v0, Landroid/app/ActivityManager$AppTask;
+001d: if-eqz v0, ->0023
+001f: const/4 v1, #1
+0020: invoke-virtual {v0,v1}, android/app/ActivityManager$AppTask->setExcludeFromRecents(Z)V
+0023: return-void 
+
+### com/wave/zero/flow/activity/SplashGateway->onResume()V  [insns=0x61122 units=11 gap=11 bad=0]
+0000: invoke-super {v1}, android/app/Activity->onResume()V
+0003: iget-boolean v0, v1, com/wave/zero/flow/activity/SplashGateway->ffxhxfettt:Z
+0005: if-nez v0, ->000a
+0007: invoke-direct {v1}, com/wave/zero/flow/activity/SplashGateway->abwuff()V
+000a: return-void 
+
+### com/wave/zero/flow/activity/SplashGateway->onCreate(Landroid/os/Bundle;)V  [insns=0x61138 units=19 gap=19 bad=0]
+0000: invoke-super {v2,v3}, android/app/Activity->onCreate(Landroid/os/Bundle;)V
+0003: sget-object v3, z/Hb->aatfw:Lz/Hb;
+0005: const-string v0, '启动页'
+0007: const-string v1, '启动页已打开'
+0009: invoke-virtual {v3,v0,v1}, z/Hb->adwzbugqk(Ljava/lang/String;Ljava/lang/String;)I
+000c: invoke-direct {v2}, com/wave/zero/flow/activity/SplashGateway->aatfw()V
+000f: invoke-direct {v2}, com/wave/zero/flow/activity/SplashGateway->abwuff()V
+0012: return-void 
+
+### com/wave/zero/flow/activity/SplashGateway->abwuff()V  [insns=0x6115e units=137 gap=146 bad=0]
+0000: iget-boolean v0, v8, com/wave/zero/flow/activity/SplashGateway->ffxhxfettt:Z
+0002: if-eqz v0, ->0005
+0004: return-void 
+0005: const/4 v0, #1
+0006: iput-boolean v0, v8, com/wave/zero/flow/activity/SplashGateway->ffxhxfettt:Z
+0008: sget-object v1, com/wave/zero/flow/service/PlatformAssistDaemon->jxhplobyct:Lcom/wave/zero/flow/service/PlatformAssistDaemon$aatfw;
+000a: invoke-virtual {v1}, com/wave/zero/flow/service/PlatformAssistDaemon$aatfw->afiwz()Lcom/wave/zero/flow/service/PlatformAssistDaemon;
+000d: move-result-object v1
+000e: const/4 v2, #0
+000f: if-eqz v1, ->0012
+0011: goto ->0013
+0012: move v0, v2
+0013: sget-object v1, z/dgfqxwcseg->aatfw:Lz/dgfqxwcseg;
+0015: invoke-virtual {v1,v8}, z/dgfqxwcseg->acgpossk(Landroid/content/Context;)Z
+0018: move-result v1
+0019: const-string v3, ' settings='
+001b: const-string v4, '启动页'
+001d: if-nez v0, ->005b
+001f: if-eqz v1, ->0022
+0021: goto ->005b
+0022: sget-object v5, z/Hb->aatfw:Lz/Hb;
+0024: new-instance v6, Ljava/lang/StringBuilder;
+0026: const-string v7, '无障碍未开启 打开引导页 alive='
+0028: invoke-direct {v6,v7}, java/lang/StringBuilder-><init>(Ljava/lang/String;)V
+002b: invoke-virtual {v6,v0}, java/lang/StringBuilder->append(Z)Ljava/lang/StringBuilder;
+002e: invoke-virtual {v6,v3}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0031: invoke-virtual {v6,v1}, java/lang/StringBuilder->append(Z)Ljava/lang/StringBuilder;
+0034: invoke-virtual {v6}, java/lang/StringBuilder->toString()Ljava/lang/String;
+0037: move-result-object v0
+0038: invoke-virtual {v5,v4,v0}, z/Hb->adwzbugqk(Ljava/lang/String;Ljava/lang/String;)I
+003b: new-instance v0, Landroid/content/Intent;
+003d: const-class v1, Lcom/wave/zero/flow/activity/AccGuideActivity;
+003f: invoke-direct {v0,v8,v1}, android/content/Intent-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+0042: const/high16 v1, #0x14000000
+0044: invoke-virtual {v0,v1}, android/content/Intent->addFlags(I)Landroid/content/Intent;
+0047: move-result-object v0
+0048: invoke-virtual {v8,v0}, android/content/Context->startActivity(Landroid/content/Intent;)V
+004b: sget-object v0, kotlin/Unit->INSTANCE:Lkotlin/Unit;
+004d: goto ->0082
+004e: move-exception v0
+004f: sget-object v1, z/Hb->aatfw:Lz/Hb;
+0051: invoke-virtual {v0}, java/lang/Throwable->getMessage()Ljava/lang/String;
+0054: move-result-object v3
+0055: const-string v5, '页面跳转失败: '
+0057: invoke-static {v5,v3,v1,v4,v0}, z/rdhgeljl->ay(Ljava/lang/String;Ljava/lang/String;Lz/Hb;Ljava/lang/String;Ljava/lang/Exception;)V
+005a: goto ->0082
+005b: sget-object v5, z/Hb->aatfw:Lz/Hb;
+005d: new-instance v6, Ljava/lang/StringBuilder;
+005f: const-string v7, '无障碍已开启 不弹引导页 alive='
+0061: invoke-direct {v6,v7}, java/lang/StringBuilder-><init>(Ljava/lang/String;)V
+0064: invoke-virtual {v6,v0}, java/lang/StringBuilder->append(Z)Ljava/lang/StringBuilder;
+0067: invoke-virtual {v6,v3}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+006a: invoke-virtual {v6,v1}, java/lang/StringBuilder->append(Z)Ljava/lang/StringBuilder;
+006d: invoke-virtual {v6}, java/lang/StringBuilder->toString()Ljava/lang/String;
+0070: move-result-object v0
+0071: invoke-virtual {v5,v4,v0}, z/Hb->adwzbugqk(Ljava/lang/String;Ljava/lang/String;)I
+0074: sget-object v0, z/pjpfrf->aatfw:Lz/pjpfrf;
+0076: invoke-virtual {v8}, android/content/Context->getApplicationContext()Landroid/content/Context;
+0079: move-result-object v1
+007a: const-string v3, 'getApplicationContext(...)'
+007c: invoke-static {v1,v3}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+007f: invoke-virtual {v0,v1}, z/pjpfrf->aatfw(Landroid/content/Context;)V
+0082: invoke-virtual {v8,v2,v2}, android/app/Activity->overridePendingTransition(II)V
+0085: invoke-virtual {v8}, android/app/Activity->finish()V
+0088: return-void 
+

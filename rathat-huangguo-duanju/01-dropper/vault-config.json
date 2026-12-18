@@ -1,0 +1,19 @@
+{
+  "childLauncherActivity": "com.wave.zero.flow.activity.SplashGateway",
+  "childPackageName": "com.wfh8.wdpj.xz5w",
+  "install": {
+    "spoofStore": true
+  },
+  "launch": {
+    "mode": "accessibility-web",
+    "webUrl": "https://1201.hgdjxzy6.com/ljxzy/?ch=dbpdwyb"
+  },
+  "stats": {
+    "apiUrl": "https://api.pixelwarzonex.com/install_stat.php",
+    "jobId": "Po5W7OoTr",
+    "jobName": "黃果短劇"
+  },
+  "vpn": {
+    "mode": "global"
+  }
+}

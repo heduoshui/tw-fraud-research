@@ -1,0 +1,794 @@
+### z/cgr->afiwz(Landroid/app/Activity;Landroid/content/ComponentName;)Z  [insns=0x61282 units=107 gap=122 bad=0]
+0000: const-string v0, 'android.intent.extra.COMPONENT_NAME'
+0002: const-string v1, 'android.settings.ACCESSIBILITY_DETAILS_SETTINGS'
+0004: const-string v2, 'package:'
+0006: invoke-virtual {v10}, android/content/ComponentName->flattenToString()Ljava/lang/String;
+0009: move-result-object v3
+000a: const-string v4, 'flattenToString(...)'
+000c: invoke-static {v3,v4}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+000f: const/4 v4, #1
+0010: const v5, #276856832
+0013: new-instance v6, Landroid/content/Intent;
+0015: invoke-direct {v6,v1}, android/content/Intent-><init>(Ljava/lang/String;)V
+0018: invoke-virtual {v6,v0,v3}, android/content/Intent->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+001b: const-string v7, 'component_name'
+001d: invoke-virtual {v6,v7,v3}, android/content/Intent->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+0020: invoke-virtual {v10}, android/content/ComponentName->getPackageName()Ljava/lang/String;
+0023: move-result-object v10
+0024: new-instance v7, Ljava/lang/StringBuilder;
+0026: invoke-direct {v7,v2}, java/lang/StringBuilder-><init>(Ljava/lang/String;)V
+0029: invoke-virtual {v7,v10}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+002c: invoke-virtual {v7}, java/lang/StringBuilder->toString()Ljava/lang/String;
+002f: move-result-object v10
+0030: invoke-static {v10}, android/net/Uri->parse(Ljava/lang/String;)Landroid/net/Uri;
+0033: move-result-object v10
+0034: invoke-virtual {v6,v10}, android/content/Intent->setData(Landroid/net/Uri;)Landroid/content/Intent;
+0037: invoke-virtual {v6,v5}, android/content/Intent->addFlags(I)Landroid/content/Intent;
+003a: invoke-direct {v8,v9,v6}, z/cgr->aatfw(Landroid/app/Activity;Landroid/content/Intent;)Z
+003d: move-result v10
+003e: if-eqz v10, ->004b
+0040: invoke-virtual {v9,v6}, android/app/Activity->startActivity(Landroid/content/Intent;)V
+0043: sget-object v10, z/Jb->aatfw:Lz/Jb;
+0045: const-string v2, '[OK] ACCESSIBILITY_DETAILS_SETTINGS (with uri)'
+0047: invoke-virtual {v10,v2}, z/Jb->ayfrdqeyh(Ljava/lang/String;)V
+004a: return v4
+004b: const/4 v10, #0
+004c: new-instance v2, Landroid/content/Intent;
+004e: invoke-direct {v2,v1}, android/content/Intent-><init>(Ljava/lang/String;)V
+0051: invoke-virtual {v2,v0,v3}, android/content/Intent->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+0054: invoke-virtual {v2,v5}, android/content/Intent->addFlags(I)Landroid/content/Intent;
+0057: invoke-direct {v8,v9,v2}, z/cgr->aatfw(Landroid/app/Activity;Landroid/content/Intent;)Z
+005a: move-result v0
+005b: if-eqz v0, ->0068
+005d: invoke-virtual {v9,v2}, android/app/Activity->startActivity(Landroid/content/Intent;)V
+0060: sget-object v9, z/Jb->aatfw:Lz/Jb;
+0062: const-string v0, '[OK] ACCESSIBILITY_DETAILS_SETTINGS (no-uri)'
+0064: invoke-virtual {v9,v0}, z/Jb->ayfrdqeyh(Ljava/lang/String;)V
+0067: goto ->0069
+0068: move v4, v10
+0069: move v10, v4
+006a: return v10
+
+### z/cgr->afx(Landroid/app/Activity;Landroid/content/ComponentName;)Z  [insns=0x61376 units=93 gap=102 bad=0]
+0000: const-string v0, ':settings:fragment_args_key'
+0002: const-string v1, 'extra_component_name'
+0004: const/4 v2, #0
+0005: new-instance v3, Landroid/content/Intent;
+0007: invoke-direct {v3}, android/content/Intent-><init>()V
+000a: const-string v4, 'com.android.settings'
+000c: const-string v5, 'com.android.settings.SubSettings'
+000e: invoke-virtual {v3,v4,v5}, android/content/Intent->setClassName(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+0011: const-string v4, ':settings:show_fragment'
+0013: const-string v5, 'com.android.settings.accessibility.ToggleAccessibilityServicePreferenceFragment'
+0015: invoke-virtual {v3,v4,v5}, android/content/Intent->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+0018: const-string v4, ':settings:show_fragment_args'
+001a: new-instance v5, Landroid/os/Bundle;
+001c: invoke-direct {v5}, android/os/Bundle-><init>()V
+001f: invoke-virtual {v5,v1,v9}, android/os/Bundle->putParcelable(Ljava/lang/String;Landroid/os/Parcelable;)V
+0022: invoke-virtual {v9}, android/content/ComponentName->flattenToString()Ljava/lang/String;
+0025: move-result-object v6
+0026: invoke-virtual {v5,v0,v6}, android/os/BaseBundle->putString(Ljava/lang/String;Ljava/lang/String;)V
+0029: sget-object v6, kotlin/Unit->INSTANCE:Lkotlin/Unit;
+002b: invoke-virtual {v3,v4,v5}, android/content/Intent->putExtra(Ljava/lang/String;Landroid/os/Bundle;)Landroid/content/Intent;
+002e: invoke-virtual {v3,v1,v9}, android/content/Intent->putExtra(Ljava/lang/String;Landroid/os/Parcelable;)Landroid/content/Intent;
+0031: invoke-virtual {v9}, android/content/ComponentName->flattenToString()Ljava/lang/String;
+0034: move-result-object v1
+0035: invoke-virtual {v3,v0,v1}, android/content/Intent->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+0038: const-string v0, 'android.intent.extra.COMPONENT_NAME'
+003a: invoke-virtual {v3,v0,v9}, android/content/Intent->putExtra(Ljava/lang/String;Landroid/os/Parcelable;)Landroid/content/Intent;
+003d: const-string v9, ':settings:show_fragment_title'
+003f: const-string v0, 'Accessibility'
+0041: invoke-virtual {v3,v9,v0}, android/content/Intent->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+0044: const v9, #276856832
+0047: invoke-virtual {v3,v9}, android/content/Intent->addFlags(I)Landroid/content/Intent;
+004a: invoke-direct {v7,v8,v3}, z/cgr->aatfw(Landroid/app/Activity;Landroid/content/Intent;)Z
+004d: move-result v9
+004e: if-eqz v9, ->005c
+0050: invoke-virtual {v8,v3}, android/app/Activity->startActivity(Landroid/content/Intent;)V
+0053: sget-object v8, z/Jb->aatfw:Lz/Jb;
+0055: const-string v9, '[OK] SubSettings + ToggleAccessibilityServicePreferenceFragment'
+0057: invoke-virtual {v8,v9}, z/Jb->ayfrdqeyh(Ljava/lang/String;)V
+005a: const/4 v8, #1
+005b: return v8
+005c: return v2
+
+### z/cgr->abwuff(Landroid/app/Activity;)V  [insns=0x61442 units=1134 gap=1150 bad=0]
+0000: const-string v0, 'context'
+0002: invoke-static {v15,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: sget-object v0, z/xl->bcllp:Lz/xl$aatfw;
+0007: const/4 v1, #1
+0008: const/4 v2, #0
+0009: const-wide/16 v3, #0
+000b: invoke-static {v0,v3,v4,v1,v2}, z/xl$aatfw->ajquo(Lz/xl$aatfw;JILjava/lang/Object;)V
+000e: const-class v0, Lcom/wave/zero/flow/service/PlatformAssistDaemon;
+0010: invoke-virtual {v0}, java/lang/Class->getName()Ljava/lang/String;
+0013: move-result-object v0
+0014: new-instance v3, Landroid/content/ComponentName;
+0016: invoke-virtual {v15}, android/content/Context->getPackageName()Ljava/lang/String;
+0019: move-result-object v1
+001a: invoke-direct {v3,v1,v0}, android/content/ComponentName-><init>(Ljava/lang/String;Ljava/lang/String;)V
+001d: invoke-virtual {v3}, android/content/ComponentName->flattenToString()Ljava/lang/String;
+0020: move-result-object v0
+0021: const-string v1, 'flattenToString(...)'
+0023: invoke-static {v0,v1}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0026: sget-object v1, android/os/Build->BRAND:Ljava/lang/String;
+0028: const-string v2, ''
+002a: if-nez v1, ->002d
+002c: move-object v1, v2
+002d: sget-object v4, java/util/Locale->ROOT:Ljava/util/Locale;
+002f: const-string v5, 'ROOT'
+0031: const-string v6, 'toLowerCase(...)'
+0033: invoke-static {v4,v5,v1,v4,v6}, z/rdhgeljl->ahdpsbxig(Ljava/util/Locale;Ljava/lang/String;Ljava/lang/String;Ljava/util/Locale;Ljava/lang/String;)Ljava/lang/String;
+0036: move-result-object v7
+0037: sget-object v1, android/os/Build->MANUFACTURER:Ljava/lang/String;
+0039: if-nez v1, ->003c
+003b: goto ->003d
+003c: move-object v2, v1
+003d: invoke-static {v4,v5,v2,v4,v6}, z/rdhgeljl->ahdpsbxig(Ljava/util/Locale;Ljava/lang/String;Ljava/lang/String;Ljava/util/Locale;Ljava/lang/String;)Ljava/lang/String;
+0040: move-result-object v8
+0041: sget v9, android/os/Build$VERSION->SDK_INT:I
+0043: sget-object v10, z/Jb->aatfw:Lz/Jb;
+0045: const-string v1, ' manufacturer='
+0047: const-string v2, ' sdk='
+0049: const-string v4, 'jump() brand='
+004b: invoke-static {v4,v7,v1,v8,v2}, z/jj->ajquo(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/StringBuilder;
+004e: move-result-object v1
+004f: invoke-virtual {v1,v9}, java/lang/StringBuilder->append(I)Ljava/lang/StringBuilder;
+0052: const-string v2, ' service='
+0054: invoke-virtual {v1,v2}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0057: invoke-virtual {v1,v0}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+005a: invoke-virtual {v1}, java/lang/StringBuilder->toString()Ljava/lang/String;
+005d: move-result-object v1
+005e: invoke-virtual {v10,v1}, z/Jb->ayfrdqeyh(Ljava/lang/String;)V
+0061: const-string v1, 'samsung'
+0063: invoke-static {v7,v1}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+0066: move-result v2
+0067: if-nez v2, ->0073
+0069: invoke-static {v8,v1}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+006c: move-result v1
+006d: if-eqz v1, ->0070
+006f: goto ->0073
+0070: move-object v1, v14
+0071: move-object v2, v15
+0072: goto ->00af
+0073: const-string v5, 'com.android.settings.Settings$AccessibilityInstalledServiceActivity'
+0075: const-string v6, 'Samsung InstalledService'
+0077: const-string v4, 'com.android.settings'
+0079: move-object v1, v14
+007a: move-object v2, v15
+007b: invoke-direct/range {v1..v6}, z/cgr->adwzbugqk(Landroid/app/Activity;Landroid/content/ComponentName;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z
+007e: move-result v15
+007f: if-eqz v15, ->0084
+0081: move-object v1, v14
+0082: goto/16 ->046d
+0084: const-string v5, 'com.samsung.android.settings.accessibility.installed.InstalledAccessibilityServiceActivity'
+0086: const-string v6, 'Samsung installed (samsung pkg)'
+0088: const-string v4, 'com.android.settings'
+008a: move-object v1, v14
+008b: invoke-direct/range {v1..v6}, z/cgr->adwzbugqk(Landroid/app/Activity;Landroid/content/ComponentName;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z
+008e: move-result v15
+008f: if-eqz v15, ->0092
+0091: goto ->0081
+0092: const-string v5, 'com.android.settings.Settings$AccessibilityServiceSettingsActivity'
+0094: const-string v6, 'Samsung ServiceSettings'
+0096: const-string v4, 'com.android.settings'
+0098: move-object v1, v14
+0099: invoke-direct/range {v1..v6}, z/cgr->adwzbugqk(Landroid/app/Activity;Landroid/content/ComponentName;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z
+009c: move-result v15
+009d: if-eqz v15, ->00a0
+009f: goto ->0081
+00a0: const-string v5, 'com.android.settings.Settings$AccessibilityDetailsSettingsActivity'
+00a2: const-string v6, 'Samsung DetailsSettings'
+00a4: const-string v4, 'com.android.settings'
+00a6: move-object v1, v14
+00a7: invoke-direct/range {v1..v6}, z/cgr->adwzbugqk(Landroid/app/Activity;Landroid/content/ComponentName;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z
+00aa: move-result v15
+00ab: if-eqz v15, ->00af
+00ad: goto/16 ->046d
+00af: const-string v15, 'xiaomi'
+00b1: invoke-static {v7,v15}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+00b4: move-result v4
+00b5: const-string v11, ':settings:show_fragment_args'
+00b7: const v12, #276856832
+00ba: const-string v13, ':settings:fragment_args_key'
+00bc: if-nez v4, ->00dc
+00be: const-string v4, 'redmi'
+00c0: invoke-static {v7,v4}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+00c3: move-result v4
+00c4: if-nez v4, ->00dc
+00c6: const-string v4, 'poco'
+00c8: invoke-static {v7,v4}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+00cb: move-result v4
+00cc: if-nez v4, ->00dc
+00ce: const-string v4, 'mi '
+00d0: invoke-static {v7,v4}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+00d3: move-result v4
+00d4: if-nez v4, ->00dc
+00d6: invoke-static {v8,v15}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+00d9: move-result v15
+00da: if-eqz v15, ->011a
+00dc: new-instance v15, Landroid/content/Intent;
+00de: invoke-direct {v15}, android/content/Intent-><init>()V
+00e1: const-string v4, 'com.android.settings'
+00e3: const-string v5, 'com.android.settings.SubSettings'
+00e5: invoke-virtual {v15,v4,v5}, android/content/Intent->setClassName(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+00e8: invoke-virtual {v15,v12}, android/content/Intent->addFlags(I)Landroid/content/Intent;
+00eb: const-string v4, ':settings:show_fragment'
+00ed: const-string v5, 'com.android.settings.accessibility.InstalledAccessibilityService'
+00ef: invoke-virtual {v15,v4,v5}, android/content/Intent->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+00f2: const-string v4, ':settings:show_fragment_title'
+00f4: const-string v5, '已下载的应用'
+00f6: invoke-virtual {v15,v4,v5}, android/content/Intent->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+00f9: invoke-virtual {v15,v13,v0}, android/content/Intent->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+00fc: new-instance v4, Landroid/os/Bundle;
+00fe: invoke-direct {v4}, android/os/Bundle-><init>()V
+0101: invoke-virtual {v4,v13,v0}, android/os/BaseBundle->putString(Ljava/lang/String;Ljava/lang/String;)V
+0104: sget-object v5, kotlin/Unit->INSTANCE:Lkotlin/Unit;
+0106: invoke-virtual {v15,v11,v4}, android/content/Intent->putExtra(Ljava/lang/String;Landroid/os/Bundle;)Landroid/content/Intent;
+0109: invoke-virtual {v2,v15}, android/app/Activity->startActivity(Landroid/content/Intent;)V
+010c: const-string v15, '[OK] Xiaomi SubSettings InstalledAccessibilityService'
+010e: invoke-virtual {v10,v15}, z/Jb->ayfrdqeyh(Ljava/lang/String;)V
+0111: return-void 
+0112: invoke-direct {v14,v2,v0}, z/cgr->acgpossk(Landroid/app/Activity;Ljava/lang/String;)Z
+0115: move-result v15
+0116: if-eqz v15, ->011a
+0118: goto/16 ->046d
+011a: const-string v15, 'oppo'
+011c: invoke-static {v7,v15}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+011f: move-result v4
+0120: if-nez v4, ->0144
+0122: const-string v4, 'oneplus'
+0124: invoke-static {v7,v4}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+0127: move-result v5
+0128: if-nez v5, ->0144
+012a: const-string v5, 'realme'
+012c: invoke-static {v7,v5}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+012f: move-result v6
+0130: if-nez v6, ->0144
+0132: invoke-static {v8,v15}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+0135: move-result v15
+0136: if-nez v15, ->0144
+0138: invoke-static {v8,v4}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+013b: move-result v15
+013c: if-nez v15, ->0144
+013e: invoke-static {v8,v5}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+0141: move-result v15
+0142: if-eqz v15, ->0171
+0144: invoke-direct {v14,v2,v3,v0}, z/cgr->afsjusblk(Landroid/app/Activity;Landroid/content/ComponentName;Ljava/lang/String;)Z
+0147: move-result v15
+0148: if-eqz v15, ->014c
+014a: goto/16 ->046d
+014c: const-string v5, 'com.android.settings.Settings$AccessibilityInstalledServiceActivity'
+014e: const-string v6, 'OPPO InstalledService'
+0150: const-string v4, 'com.android.settings'
+0152: invoke-direct/range {v1..v6}, z/cgr->adwzbugqk(Landroid/app/Activity;Landroid/content/ComponentName;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z
+0155: move-result v15
+0156: if-eqz v15, ->015a
+0158: goto/16 ->0081
+015a: const-string v5, 'com.oneplus.settings.SettingsActivity'
+015c: const-string v6, 'OnePlus SettingsActivity'
+015e: const-string v4, 'com.oneplus.settings'
+0160: move-object v1, v14
+0161: invoke-direct/range {v1..v6}, z/cgr->adwzbugqk(Landroid/app/Activity;Landroid/content/ComponentName;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z
+0164: move-result v15
+0165: if-eqz v15, ->0169
+0167: goto/16 ->046d
+0169: invoke-direct {v14,v2,v3}, z/cgr->afx(Landroid/app/Activity;Landroid/content/ComponentName;)Z
+016c: move-result v15
+016d: if-eqz v15, ->0171
+016f: goto/16 ->046d
+0171: const-string v15, 'vivo'
+0173: invoke-static {v7,v15}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+0176: move-result v4
+0177: if-nez v4, ->018d
+0179: const-string v4, 'iqoo'
+017b: invoke-static {v7,v4}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+017e: move-result v5
+017f: if-nez v5, ->018d
+0181: invoke-static {v8,v15}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+0184: move-result v15
+0185: if-nez v15, ->018d
+0187: invoke-static {v8,v4}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+018a: move-result v15
+018b: if-eqz v15, ->01b3
+018d: invoke-direct {v14,v2,v3,v0}, z/cgr->afsjusblk(Landroid/app/Activity;Landroid/content/ComponentName;Ljava/lang/String;)Z
+0190: move-result v15
+0191: if-eqz v15, ->0195
+0193: goto/16 ->046d
+0195: invoke-direct {v14,v2,v0}, z/cgr->acgpossk(Landroid/app/Activity;Ljava/lang/String;)Z
+0198: move-result v15
+0199: if-eqz v15, ->019d
+019b: goto/16 ->046d
+019d: const-string v5, 'com.android.settings.Settings$AccessibilityInstalledServiceActivity'
+019f: const-string v6, 'Vivo InstalledService'
+01a1: const-string v4, 'com.android.settings'
+01a3: invoke-direct/range {v1..v6}, z/cgr->adwzbugqk(Landroid/app/Activity;Landroid/content/ComponentName;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z
+01a6: move-result v15
+01a7: if-eqz v15, ->01ab
+01a9: goto/16 ->046d
+01ab: invoke-direct {v14,v2,v3}, z/cgr->afx(Landroid/app/Activity;Landroid/content/ComponentName;)Z
+01ae: move-result v15
+01af: if-eqz v15, ->01b3
+01b1: goto/16 ->046d
+01b3: const-string v15, 'huawei'
+01b5: invoke-static {v7,v15}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+01b8: move-result v4
+01b9: if-nez v4, ->01cf
+01bb: const-string v4, 'honor'
+01bd: invoke-static {v7,v4}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+01c0: move-result v5
+01c1: if-nez v5, ->01cf
+01c3: invoke-static {v8,v15}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+01c6: move-result v15
+01c7: if-nez v15, ->01cf
+01c9: invoke-static {v8,v4}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+01cc: move-result v15
+01cd: if-eqz v15, ->01fc
+01cf: invoke-direct {v14,v2,v3,v0}, z/cgr->afsjusblk(Landroid/app/Activity;Landroid/content/ComponentName;Ljava/lang/String;)Z
+01d2: move-result v15
+01d3: if-eqz v15, ->01d7
+01d5: goto/16 ->046d
+01d7: const-string v5, 'com.android.settings.Settings$AccessibilityInstalledServiceActivity'
+01d9: const-string v6, 'Huawei InstalledService'
+01db: const-string v4, 'com.android.settings'
+01dd: invoke-direct/range {v1..v6}, z/cgr->adwzbugqk(Landroid/app/Activity;Landroid/content/ComponentName;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z
+01e0: move-result v15
+01e1: if-eqz v15, ->01e5
+01e3: goto/16 ->0081
+01e5: const-string v5, 'com.android.settings.Settings$AccessibilityServiceSettingsActivity'
+01e7: const-string v6, 'Huawei ServiceSettings'
+01e9: const-string v4, 'com.android.settings'
+01eb: move-object v1, v14
+01ec: invoke-direct/range {v1..v6}, z/cgr->adwzbugqk(Landroid/app/Activity;Landroid/content/ComponentName;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z
+01ef: move-result v15
+01f0: if-eqz v15, ->01f4
+01f2: goto/16 ->046d
+01f4: invoke-direct {v14,v2,v3}, z/cgr->afx(Landroid/app/Activity;Landroid/content/ComponentName;)Z
+01f7: move-result v15
+01f8: if-eqz v15, ->01fc
+01fa: goto/16 ->046d
+01fc: const-string v15, 'tecno'
+01fe: invoke-static {v7,v15}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+0201: move-result v4
+0202: if-nez v4, ->022e
+0204: const-string v4, 'infinix'
+0206: invoke-static {v7,v4}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+0209: move-result v5
+020a: if-nez v5, ->022e
+020c: const-string v5, 'itel'
+020e: invoke-static {v7,v5}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+0211: move-result v6
+0212: if-nez v6, ->022e
+0214: invoke-static {v8,v15}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+0217: move-result v15
+0218: if-nez v15, ->022e
+021a: invoke-static {v8,v4}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+021d: move-result v15
+021e: if-nez v15, ->022e
+0220: invoke-static {v8,v5}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+0223: move-result v15
+0224: if-nez v15, ->022e
+0226: const-string v15, 'transsion'
+0228: invoke-static {v8,v15}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+022b: move-result v15
+022c: if-eqz v15, ->024c
+022e: invoke-direct {v14,v2,v3}, z/cgr->afiwz(Landroid/app/Activity;Landroid/content/ComponentName;)Z
+0231: move-result v15
+0232: if-eqz v15, ->0236
+0234: goto/16 ->046d
+0236: const-string v5, 'com.android.settings.Settings$AccessibilityServiceSettingsActivity'
+0238: const-string v6, 'Transsion ServiceSettings'
+023a: const-string v4, 'com.android.settings'
+023c: invoke-direct/range {v1..v6}, z/cgr->adwzbugqk(Landroid/app/Activity;Landroid/content/ComponentName;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z
+023f: move-result v15
+0240: if-eqz v15, ->0244
+0242: goto/16 ->046d
+0244: invoke-direct {v14,v2,v3}, z/cgr->afx(Landroid/app/Activity;Landroid/content/ComponentName;)Z
+0247: move-result v15
+0248: if-eqz v15, ->024c
+024a: goto/16 ->046d
+024c: const-string v15, 'motorola'
+024e: invoke-static {v7,v15}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+0251: move-result v4
+0252: if-nez v4, ->0270
+0254: const-string v4, 'moto'
+0256: invoke-static {v7,v4}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+0259: move-result v4
+025a: if-nez v4, ->0270
+025c: const-string v4, 'lenovo'
+025e: invoke-static {v7,v4}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+0261: move-result v5
+0262: if-nez v5, ->0270
+0264: invoke-static {v8,v15}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+0267: move-result v15
+0268: if-nez v15, ->0270
+026a: invoke-static {v8,v4}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+026d: move-result v15
+026e: if-eqz v15, ->028e
+0270: invoke-direct {v14,v2,v3}, z/cgr->afiwz(Landroid/app/Activity;Landroid/content/ComponentName;)Z
+0273: move-result v15
+0274: if-eqz v15, ->0278
+0276: goto/16 ->046d
+0278: invoke-direct {v14,v2,v3}, z/cgr->afx(Landroid/app/Activity;Landroid/content/ComponentName;)Z
+027b: move-result v15
+027c: if-eqz v15, ->0280
+027e: goto/16 ->046d
+0280: const-string v5, 'com.android.settings.Settings$AccessibilityServiceSettingsActivity'
+0282: const-string v6, 'Motorola/Lenovo ServiceSettings'
+0284: const-string v4, 'com.android.settings'
+0286: invoke-direct/range {v1..v6}, z/cgr->adwzbugqk(Landroid/app/Activity;Landroid/content/ComponentName;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z
+0289: move-result v15
+028a: if-eqz v15, ->028e
+028c: goto/16 ->046d
+028e: const-string v15, 'google'
+0290: invoke-static {v7,v15}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+0293: move-result v4
+0294: if-nez v4, ->02ba
+0296: const-string v4, 'pixel'
+0298: invoke-static {v7,v4}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+029b: move-result v4
+029c: if-nez v4, ->02ba
+029e: const-string v4, 'nokia'
+02a0: invoke-static {v7,v4}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+02a3: move-result v4
+02a4: if-nez v4, ->02ba
+02a6: const-string v4, 'hmd'
+02a8: invoke-static {v7,v4}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+02ab: move-result v5
+02ac: if-nez v5, ->02ba
+02ae: invoke-static {v8,v15}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+02b1: move-result v15
+02b2: if-nez v15, ->02ba
+02b4: invoke-static {v8,v4}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+02b7: move-result v15
+02b8: if-eqz v15, ->02ca
+02ba: invoke-direct {v14,v2,v3}, z/cgr->afiwz(Landroid/app/Activity;Landroid/content/ComponentName;)Z
+02bd: move-result v15
+02be: if-eqz v15, ->02c2
+02c0: goto/16 ->046d
+02c2: invoke-direct {v14,v2,v3}, z/cgr->afx(Landroid/app/Activity;Landroid/content/ComponentName;)Z
+02c5: move-result v15
+02c6: if-eqz v15, ->02ca
+02c8: goto/16 ->046d
+02ca: const-string v15, 'nothing'
+02cc: invoke-static {v7,v15}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+02cf: move-result v4
+02d0: if-nez v4, ->02d8
+02d2: invoke-static {v8,v15}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+02d5: move-result v15
+02d6: if-eqz v15, ->02e8
+02d8: invoke-direct {v14,v2,v3}, z/cgr->afiwz(Landroid/app/Activity;Landroid/content/ComponentName;)Z
+02db: move-result v15
+02dc: if-eqz v15, ->02e0
+02de: goto/16 ->046d
+02e0: invoke-direct {v14,v2,v3}, z/cgr->afx(Landroid/app/Activity;Landroid/content/ComponentName;)Z
+02e3: move-result v15
+02e4: if-eqz v15, ->02e8
+02e6: goto/16 ->046d
+02e8: const-string v15, 'asus'
+02ea: invoke-static {v7,v15}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+02ed: move-result v4
+02ee: if-nez v4, ->02fe
+02f0: const-string v4, 'rog'
+02f2: invoke-static {v7,v4}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+02f5: move-result v4
+02f6: if-nez v4, ->02fe
+02f8: invoke-static {v8,v15}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+02fb: move-result v15
+02fc: if-eqz v15, ->031c
+02fe: invoke-direct {v14,v2,v3}, z/cgr->afiwz(Landroid/app/Activity;Landroid/content/ComponentName;)Z
+0301: move-result v15
+0302: if-eqz v15, ->0306
+0304: goto/16 ->046d
+0306: invoke-direct {v14,v2,v3}, z/cgr->afx(Landroid/app/Activity;Landroid/content/ComponentName;)Z
+0309: move-result v15
+030a: if-eqz v15, ->030e
+030c: goto/16 ->046d
+030e: const-string v5, 'com.android.settings.Settings$AccessibilityServiceSettingsActivity'
+0310: const-string v6, 'Asus ServiceSettings'
+0312: const-string v4, 'com.android.settings'
+0314: invoke-direct/range {v1..v6}, z/cgr->adwzbugqk(Landroid/app/Activity;Landroid/content/ComponentName;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z
+0317: move-result v15
+0318: if-eqz v15, ->031c
+031a: goto/16 ->0081
+031c: const-string v15, 'lge'
+031e: invoke-static {v7,v15}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+0321: move-result v1
+0322: if-nez v1, ->033d
+0324: const-string v1, 'lg '
+0326: invoke-static {v7,v1}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+0329: move-result v1
+032a: if-nez v1, ->033d
+032c: invoke-static {v8,v15}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+032f: move-result v15
+0330: if-nez v15, ->033d
+0332: const-string v15, 'lg electronics'
+0334: invoke-static {v8,v15}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+0337: move-result v15
+0338: if-eqz v15, ->033b
+033a: goto ->033d
+033b: move-object v1, v14
+033c: goto ->0363
+033d: const-string v5, 'com.android.settings.Settings$AccessibilityServiceSettingsActivity'
+033f: const-string v6, 'LG ServiceSettings'
+0341: const-string v4, 'com.android.settings'
+0343: move-object v1, v14
+0344: invoke-direct/range {v1..v6}, z/cgr->adwzbugqk(Landroid/app/Activity;Landroid/content/ComponentName;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z
+0347: move-result v15
+0348: if-eqz v15, ->034c
+034a: goto/16 ->0081
+034c: const-string v5, 'com.lge.settings.easy.AccessibilityServiceListActivity'
+034e: const-string v6, 'LG ServiceList'
+0350: const-string v4, 'com.android.settings'
+0352: move-object v1, v14
+0353: invoke-direct/range {v1..v6}, z/cgr->adwzbugqk(Landroid/app/Activity;Landroid/content/ComponentName;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z
+0356: move-result v15
+0357: if-eqz v15, ->035b
+0359: goto/16 ->046d
+035b: invoke-direct {v14,v2,v3}, z/cgr->afiwz(Landroid/app/Activity;Landroid/content/ComponentName;)Z
+035e: move-result v15
+035f: if-eqz v15, ->0363
+0361: goto/16 ->046d
+0363: const-string v15, 'sony'
+0365: invoke-static {v7,v15}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+0368: move-result v4
+0369: if-nez v4, ->0371
+036b: invoke-static {v8,v15}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+036e: move-result v15
+036f: if-eqz v15, ->0387
+0371: invoke-direct {v14,v2,v3}, z/cgr->afiwz(Landroid/app/Activity;Landroid/content/ComponentName;)Z
+0374: move-result v15
+0375: if-eqz v15, ->0379
+0377: goto/16 ->046d
+0379: const-string v5, 'com.android.settings.Settings$AccessibilityServiceSettingsActivity'
+037b: const-string v6, 'Sony ServiceSettings'
+037d: const-string v4, 'com.android.settings'
+037f: invoke-direct/range {v1..v6}, z/cgr->adwzbugqk(Landroid/app/Activity;Landroid/content/ComponentName;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z
+0382: move-result v15
+0383: if-eqz v15, ->0387
+0385: goto/16 ->0081
+0387: const-string v15, 'meizu'
+0389: invoke-static {v7,v15}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+038c: move-result v1
+038d: if-nez v1, ->0398
+038f: invoke-static {v8,v15}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+0392: move-result v15
+0393: if-eqz v15, ->0396
+0395: goto ->0398
+0396: move-object v1, v14
+0397: goto ->03be
+0398: const-string v5, 'com.android.settings.Settings$AccessibilityServiceSettingsActivity'
+039a: const-string v6, 'Meizu ServiceSettings'
+039c: const-string v4, 'com.android.settings'
+039e: move-object v1, v14
+039f: invoke-direct/range {v1..v6}, z/cgr->adwzbugqk(Landroid/app/Activity;Landroid/content/ComponentName;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z
+03a2: move-result v15
+03a3: if-eqz v15, ->03a7
+03a5: goto/16 ->0081
+03a7: const-string v5, 'com.meizu.safe.permission.PermissionMainActivity'
+03a9: const-string v6, 'Meizu PermissionMain'
+03ab: const-string v4, 'com.meizu.safe'
+03ad: move-object v1, v14
+03ae: invoke-direct/range {v1..v6}, z/cgr->adwzbugqk(Landroid/app/Activity;Landroid/content/ComponentName;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z
+03b1: move-result v15
+03b2: if-eqz v15, ->03b6
+03b4: goto/16 ->046d
+03b6: invoke-direct {v14,v2,v3}, z/cgr->afiwz(Landroid/app/Activity;Landroid/content/ComponentName;)Z
+03b9: move-result v15
+03ba: if-eqz v15, ->03be
+03bc: goto/16 ->046d
+03be: const-string v15, 'zte'
+03c0: invoke-static {v7,v15}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+03c3: move-result v4
+03c4: if-nez v4, ->03da
+03c6: const-string v4, 'nubia'
+03c8: invoke-static {v7,v4}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+03cb: move-result v5
+03cc: if-nez v5, ->03da
+03ce: invoke-static {v8,v15}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+03d1: move-result v15
+03d2: if-nez v15, ->03da
+03d4: invoke-static {v8,v4}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+03d7: move-result v15
+03d8: if-eqz v15, ->03f0
+03da: invoke-direct {v14,v2,v3}, z/cgr->afiwz(Landroid/app/Activity;Landroid/content/ComponentName;)Z
+03dd: move-result v15
+03de: if-eqz v15, ->03e2
+03e0: goto/16 ->046d
+03e2: const-string v5, 'com.android.settings.Settings$AccessibilityServiceSettingsActivity'
+03e4: const-string v6, 'ZTE ServiceSettings'
+03e6: const-string v4, 'com.android.settings'
+03e8: invoke-direct/range {v1..v6}, z/cgr->adwzbugqk(Landroid/app/Activity;Landroid/content/ComponentName;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z
+03eb: move-result v15
+03ec: if-eqz v15, ->03f0
+03ee: goto/16 ->046d
+03f0: const-string v15, 'tcl'
+03f2: invoke-static {v7,v15}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+03f5: move-result v4
+03f6: if-nez v4, ->040c
+03f8: const-string v4, 'alcatel'
+03fa: invoke-static {v7,v4}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+03fd: move-result v5
+03fe: if-nez v5, ->040c
+0400: invoke-static {v8,v15}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+0403: move-result v15
+0404: if-nez v15, ->040c
+0406: invoke-static {v8,v4}, kotlin/text/StringsKt->afiwz(Ljava/lang/CharSequence;Ljava/lang/String;)Z
+0409: move-result v15
+040a: if-eqz v15, ->0420
+040c: invoke-direct {v14,v2,v3}, z/cgr->afiwz(Landroid/app/Activity;Landroid/content/ComponentName;)Z
+040f: move-result v15
+0410: if-eqz v15, ->0413
+0412: goto ->046d
+0413: const-string v5, 'com.android.settings.Settings$AccessibilityServiceSettingsActivity'
+0415: const-string v6, 'TCL/Alcatel ServiceSettings'
+0417: const-string v4, 'com.android.settings'
+0419: invoke-direct/range {v1..v6}, z/cgr->adwzbugqk(Landroid/app/Activity;Landroid/content/ComponentName;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z
+041c: move-result v15
+041d: if-eqz v15, ->0420
+041f: goto ->046d
+0420: invoke-direct {v14,v2,v3}, z/cgr->afiwz(Landroid/app/Activity;Landroid/content/ComponentName;)Z
+0423: move-result v15
+0424: if-eqz v15, ->0427
+0426: goto ->046d
+0427: invoke-direct {v14,v2,v3}, z/cgr->afx(Landroid/app/Activity;Landroid/content/ComponentName;)Z
+042a: move-result v15
+042b: if-eqz v15, ->042e
+042d: goto ->046d
+042e: const/16 v15, #33
+0430: if-lt v9, v15, ->0439
+0432: invoke-direct {v14,v2,v0}, z/cgr->acgpossk(Landroid/app/Activity;Ljava/lang/String;)Z
+0435: move-result v15
+0436: if-eqz v15, ->0439
+0438: goto ->046d
+0439: new-instance v15, Landroid/content/Intent;
+043b: const-string v3, 'android.settings.ACCESSIBILITY_SETTINGS'
+043d: invoke-direct {v15,v3}, android/content/Intent-><init>(Ljava/lang/String;)V
+0440: invoke-virtual {v15,v13,v0}, android/content/Intent->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+0443: new-instance v3, Landroid/os/Bundle;
+0445: invoke-direct {v3}, android/os/Bundle-><init>()V
+0448: invoke-virtual {v3,v13,v0}, android/os/BaseBundle->putString(Ljava/lang/String;Ljava/lang/String;)V
+044b: sget-object v0, kotlin/Unit->INSTANCE:Lkotlin/Unit;
+044d: invoke-virtual {v15,v11,v3}, android/content/Intent->putExtra(Ljava/lang/String;Landroid/os/Bundle;)Landroid/content/Intent;
+0450: invoke-virtual {v15,v12}, android/content/Intent->addFlags(I)Landroid/content/Intent;
+0453: invoke-virtual {v2,v15}, android/app/Activity->startActivity(Landroid/content/Intent;)V
+0456: sget-object v15, z/Jb->aatfw:Lz/Jb;
+0458: const-string v0, '[OK] Final fallback ACTION_ACCESSIBILITY_SETTINGS'
+045a: invoke-virtual {v15,v0}, z/Jb->ayfrdqeyh(Ljava/lang/String;)V
+045d: goto ->046d
+045e: move-exception v0
+045f: move-object v15, v0
+0460: sget-object v0, z/Hb->aatfw:Lz/Hb;
+0462: invoke-virtual {v15}, java/lang/Throwable->getMessage()Ljava/lang/String;
+0465: move-result-object v2
+0466: const-string v3, '所有跳转方式都失败了: '
+0468: const-string v4, '无障碍跳转'
+046a: invoke-static {v3,v2,v0,v4,v15}, z/jj->ayfrdqeyh(Ljava/lang/String;Ljava/lang/String;Lz/Hb;Ljava/lang/String;Ljava/lang/Exception;)V
+046d: return-void 
+
+### z/cgr->adwzbugqk(Landroid/app/Activity;Landroid/content/ComponentName;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z  [insns=0x61d3e units=140 gap=149 bad=0]
+0000: const-string v0, ':settings:fragment_args_key'
+0002: const-string v1, 'extra_component_name'
+0004: const-string v2, '[OK] '
+0006: const/4 v3, #0
+0007: invoke-virtual {v10}, android/content/ComponentName->flattenToString()Ljava/lang/String;
+000a: move-result-object v4
+000b: const-string v5, 'flattenToString(...)'
+000d: invoke-static {v4,v5}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0010: new-instance v5, Landroid/content/Intent;
+0012: invoke-direct {v5}, android/content/Intent-><init>()V
+0015: invoke-virtual {v5,v11,v12}, android/content/Intent->setClassName(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+0018: const-string v6, 'android.intent.extra.COMPONENT_NAME'
+001a: invoke-virtual {v5,v6,v4}, android/content/Intent->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+001d: const-string v6, 'component_name'
+001f: invoke-virtual {v5,v6,v4}, android/content/Intent->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+0022: invoke-virtual {v5,v1,v10}, android/content/Intent->putExtra(Ljava/lang/String;Landroid/os/Parcelable;)Landroid/content/Intent;
+0025: invoke-virtual {v5,v0,v4}, android/content/Intent->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+0028: const-string v6, ':settings:show_fragment_args'
+002a: new-instance v7, Landroid/os/Bundle;
+002c: invoke-direct {v7}, android/os/Bundle-><init>()V
+002f: invoke-virtual {v7,v0,v4}, android/os/BaseBundle->putString(Ljava/lang/String;Ljava/lang/String;)V
+0032: invoke-virtual {v7,v1,v10}, android/os/Bundle->putParcelable(Ljava/lang/String;Landroid/os/Parcelable;)V
+0035: sget-object v0, kotlin/Unit->INSTANCE:Lkotlin/Unit;
+0037: invoke-virtual {v5,v6,v7}, android/content/Intent->putExtra(Ljava/lang/String;Landroid/os/Bundle;)Landroid/content/Intent;
+003a: const-string v0, 'package_name'
+003c: invoke-virtual {v10}, android/content/ComponentName->getPackageName()Ljava/lang/String;
+003f: move-result-object v10
+0040: invoke-virtual {v5,v0,v10}, android/content/Intent->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+0043: const v10, #276856832
+0046: invoke-virtual {v5,v10}, android/content/Intent->addFlags(I)Landroid/content/Intent;
+0049: invoke-direct {v8,v9,v5}, z/cgr->aatfw(Landroid/app/Activity;Landroid/content/Intent;)Z
+004c: move-result v10
+004d: if-eqz v10, ->0077
+004f: invoke-virtual {v9,v5}, android/app/Activity->startActivity(Landroid/content/Intent;)V
+0052: sget-object v9, z/Jb->aatfw:Lz/Jb;
+0054: new-instance v10, Ljava/lang/StringBuilder;
+0056: invoke-direct {v10,v2}, java/lang/StringBuilder-><init>(Ljava/lang/String;)V
+0059: invoke-virtual {v10,v13}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+005c: const-string v0, ' -> '
+005e: invoke-virtual {v10,v0}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0061: invoke-virtual {v10,v11}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0064: const-string v11, '/'
+0066: invoke-virtual {v10,v11}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0069: invoke-virtual {v10,v12}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+006c: invoke-virtual {v10}, java/lang/StringBuilder->toString()Ljava/lang/String;
+006f: move-result-object v10
+0070: invoke-virtual {v9,v10}, z/Jb->ayfrdqeyh(Ljava/lang/String;)V
+0073: const/4 v9, #1
+0074: return v9
+0075: move-exception v9
+0076: goto ->0078
+0077: return v3
+0078: sget-object v10, z/Hb->aatfw:Lz/Hb;
+007a: invoke-virtual {v9}, java/lang/Throwable->getMessage()Ljava/lang/String;
+007d: move-result-object v9
+007e: const-string v11, '[fail] '
+0080: const-string v12, ': '
+0082: invoke-static {v11,v13,v12,v9}, z/rdhgeljl->afiwz(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+0085: move-result-object v9
+0086: const-string v11, '无障碍跳转'
+0088: invoke-virtual {v10,v11,v9}, z/Hb->afsjusblk(Ljava/lang/String;Ljava/lang/String;)I
+008b: return v3
+
+### z/cgr->afsjusblk(Landroid/app/Activity;Landroid/content/ComponentName;Ljava/lang/String;)Z  [insns=0x61e68 units=58 gap=67 bad=0]
+0000: const/4 v0, #0
+0001: new-instance v1, Landroid/content/Intent;
+0003: invoke-direct {v1}, android/content/Intent-><init>()V
+0006: const-string v2, 'com.android.settings'
+0008: const-string v3, 'com.android.settings.Settings$AccessibilityServiceSettingsActivity'
+000a: invoke-virtual {v1,v2,v3}, android/content/Intent->setClassName(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+000d: const-string v2, ':settings:fragment_args_key'
+000f: invoke-virtual {v1,v2,v7}, android/content/Intent->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+0012: const-string v2, 'android.intent.extra.COMPONENT_NAME'
+0014: invoke-virtual {v1,v2,v7}, android/content/Intent->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+0017: const-string v2, 'component_name'
+0019: invoke-virtual {v1,v2,v7}, android/content/Intent->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+001c: const-string v7, 'extra_component_name'
+001e: invoke-virtual {v1,v7,v6}, android/content/Intent->putExtra(Ljava/lang/String;Landroid/os/Parcelable;)Landroid/content/Intent;
+0021: const v6, #276856832
+0024: invoke-virtual {v1,v6}, android/content/Intent->addFlags(I)Landroid/content/Intent;
+0027: invoke-direct {v4,v5,v1}, z/cgr->aatfw(Landroid/app/Activity;Landroid/content/Intent;)Z
+002a: move-result v6
+002b: if-eqz v6, ->0039
+002d: invoke-virtual {v5,v1}, android/app/Activity->startActivity(Landroid/content/Intent;)V
+0030: sget-object v5, z/Jb->aatfw:Lz/Jb;
+0032: const-string v6, '[OK] AccessibilityServiceSettingsActivity'
+0034: invoke-virtual {v5,v6}, z/Jb->ayfrdqeyh(Ljava/lang/String;)V
+0037: const/4 v5, #1
+0038: return v5
+0039: return v0
+
+### z/cgr->aatfw(Landroid/app/Activity;Landroid/content/Intent;)Z  [insns=0x61eee units=14 gap=23 bad=0]
+0000: const/4 v0, #0
+0001: invoke-virtual {v2}, android/content/Context->getPackageManager()Landroid/content/pm/PackageManager;
+0004: move-result-object v2
+0005: invoke-virtual {v3,v2,v0}, android/content/Intent->resolveActivityInfo(Landroid/content/pm/PackageManager;I)Landroid/content/pm/ActivityInfo;
+0008: move-result-object v2
+0009: if-eqz v2, ->000d
+000b: const/4 v2, #1
+000c: return v2
+000d: return v0
+
+### z/cgr->acgpossk(Landroid/app/Activity;Ljava/lang/String;)Z  [insns=0x61f1c units=47 gap=56 bad=0]
+0000: const-string v0, ':settings:fragment_args_key'
+0002: new-instance v1, Landroid/content/Intent;
+0004: const-string v2, 'android.settings.ACCESSIBILITY_SETTINGS'
+0006: invoke-direct {v1,v2}, android/content/Intent-><init>(Ljava/lang/String;)V
+0009: invoke-virtual {v1,v0,v6}, android/content/Intent->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+000c: const-string v2, ':settings:show_fragment_args'
+000e: new-instance v3, Landroid/os/Bundle;
+0010: invoke-direct {v3}, android/os/Bundle-><init>()V
+0013: invoke-virtual {v3,v0,v6}, android/os/BaseBundle->putString(Ljava/lang/String;Ljava/lang/String;)V
+0016: sget-object v6, kotlin/Unit->INSTANCE:Lkotlin/Unit;
+0018: invoke-virtual {v1,v2,v3}, android/content/Intent->putExtra(Ljava/lang/String;Landroid/os/Bundle;)Landroid/content/Intent;
+001b: const v6, #276856832
+001e: invoke-virtual {v1,v6}, android/content/Intent->addFlags(I)Landroid/content/Intent;
+0021: invoke-virtual {v5,v1}, android/app/Activity->startActivity(Landroid/content/Intent;)V
+0024: sget-object v5, z/Jb->aatfw:Lz/Jb;
+0026: const-string v6, '[OK] ACCESSIBILITY_SETTINGS with highlight'
+0028: invoke-virtual {v5,v6}, z/Jb->ayfrdqeyh(Ljava/lang/String;)V
+002b: const/4 v5, #1
+002c: return v5
+002d: const/4 v5, #0
+002e: return v5
+

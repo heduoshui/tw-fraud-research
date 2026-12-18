@@ -1,0 +1,729 @@
+### z/Mp->awabjxeyau(Ljava/lang/String;)Ljava/lang/String;  [insns=0x73910 units=7 gap=16 bad=0]
+0000: const-string v0, 'UTF-8'
+0002: invoke-static {v2,v0}, java/net/URLEncoder->encode(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+0005: move-result-object v2
+0006: return-object v2
+
+### z/Mp->aqgh()V  [insns=0x73930 units=31 gap=43 bad=0]
+0000: monitor-enter v3
+0001: const/4 v0, #1
+0002: iput-boolean v0, v3, z/Mp->afiwz:Z
+0004: iget-object v0, v3, z/Mp->abwuff:Lz/Nu;
+0006: if-eqz v0, ->0014
+0008: const-string v1, 'bye'
+000a: check-cast v0, Lz/Gk;
+000c: const/16 v2, #1000
+000e: invoke-virtual {v0,v2,v1}, z/Gk->abwuff(ILjava/lang/String;)Z
+0011: goto ->0014
+0012: move-exception v0
+0013: goto ->001d
+0014: const/4 v0, #0
+0015: iput-boolean v0, v3, z/Mp->acgpossk:Z
+0017: sget-object v0, z/Mp$acgpossk->ffxhxfettt:Lz/Mp$acgpossk;
+0019: iput-object v0, v3, z/Mp->adwzbugqk:Lz/Mp$acgpossk;
+001b: monitor-exit v3
+001c: return-void 
+001d: monitor-exit v3
+001e: throw v0
+
+### z/Mp->ay(Ljava/lang/String;)V  [insns=0x73986 units=92 gap=112 bad=0]
+0000: const-string v0, '强制重连'
+0002: const-string v1, ': '
+0004: monitor-enter v5
+0005: const-string v2, 'reason'
+0007: invoke-static {v6,v2}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+000a: iget-boolean v2, v5, z/Mp->afiwz:Z
+000c: if-eqz v2, ->0010
+000e: monitor-exit v5
+000f: return-void 
+0010: sget-object v2, z/uzujomxnke->aatfw:Lz/uzujomxnke;
+0012: iget-object v3, v5, z/Mp->aatfw:Landroid/content/Context;
+0014: invoke-virtual {v2,v3}, z/uzujomxnke->aatfw(Landroid/content/Context;)Z
+0017: move-result v2
+0018: if-eqz v2, ->002a
+001a: const/4 v6, #1
+001b: iput-boolean v6, v5, z/Mp->afiwz:Z
+001d: sget-object v6, z/Hb->aatfw:Lz/Hb;
+001f: const-string v0, 'SocketClient'
+0021: const-string v1, '设备已被服务端拉黑，忽略强制重连'
+0023: invoke-virtual {v6,v0,v1}, z/Hb->afsjusblk(Ljava/lang/String;Ljava/lang/String;)I
+0026: monitor-exit v5
+0027: return-void 
+0028: move-exception v6
+0029: goto ->005a
+002a: sget-object v2, z/Hb->aatfw:Lz/Hb;
+002c: const-string v3, 'SocketClient'
+002e: invoke-interface {v6}, java/lang/CharSequence->length()I
+0031: move-result v4
+0032: if-lez v4, ->0041
+0034: new-instance v4, Ljava/lang/StringBuilder;
+0036: invoke-direct {v4,v1}, java/lang/StringBuilder-><init>(Ljava/lang/String;)V
+0039: invoke-virtual {v4,v6}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+003c: invoke-virtual {v4}, java/lang/StringBuilder->toString()Ljava/lang/String;
+003f: move-result-object v6
+0040: goto ->0043
+0041: const-string v6, ''
+0043: new-instance v1, Ljava/lang/StringBuilder;
+0045: invoke-direct {v1,v0}, java/lang/StringBuilder-><init>(Ljava/lang/String;)V
+0048: invoke-virtual {v1,v6}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+004b: invoke-virtual {v1}, java/lang/StringBuilder->toString()Ljava/lang/String;
+004e: move-result-object v6
+004f: invoke-virtual {v2,v3,v6}, z/Hb->afsjusblk(Ljava/lang/String;Ljava/lang/String;)I
+0052: invoke-direct {v5}, z/Mp->bcllp()V
+0055: invoke-virtual {v5}, z/Mp->apnge()V
+0058: monitor-exit v5
+0059: return-void 
+005a: monitor-exit v5
+005b: throw v6
+
+### z/Mp->avhryddcoh(Ljava/lang/String;Lorg/json/JSONObject;[B)V  [insns=0x73a66 units=115 gap=133 bad=0]
+0000: const-string v0, 'event'
+0002: invoke-static {v5,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: const-string v0, 'binary'
+0007: invoke-static {v7,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+000a: iget-object v0, v4, z/Mp->abwuff:Lz/Nu;
+000c: if-nez v0, ->000f
+000e: return-void 
+000f: iget-object v1, v4, z/Mp->afsjusblk:Ljava/lang/Object;
+0011: monitor-enter v1
+0012: new-instance v2, Lorg/json/JSONObject;
+0014: invoke-direct {v2}, org/json/JSONObject-><init>()V
+0017: const-string v3, 'type'
+0019: invoke-virtual {v2,v3,v5}, org/json/JSONObject->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+001c: if-eqz v6, ->0026
+001e: const-string v3, 'payload'
+0020: invoke-virtual {v2,v3,v6}, org/json/JSONObject->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+0023: goto ->0026
+0024: move-exception v6
+0025: goto ->005d
+0026: const-string v6, 'binary'
+0028: const/4 v3, #1
+0029: invoke-virtual {v2,v6,v3}, org/json/JSONObject->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
+002c: invoke-virtual {v2}, org/json/JSONObject->toString()Ljava/lang/String;
+002f: move-result-object v6
+0030: const-string v2, 'toString(...)'
+0032: invoke-static {v6,v2}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0035: check-cast v0, Lz/Gk;
+0037: const-string v2, 'text'
+0039: invoke-static {v6,v2}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+003c: sget-object v2, z/rgkau->fpistwzdj:Lz/rgkau;
+003e: invoke-static {v6}, z/h7->ajtwyktop(Ljava/lang/String;)Lz/rgkau;
+0041: move-result-object v6
+0042: invoke-virtual {v0,v3,v6}, z/Gk->afx(ILz/rgkau;)Z
+0045: sget-object v6, z/rgkau->fpistwzdj:Lz/rgkau;
+0047: array-length v6, v7
+0048: invoke-static {v7,v6}, java/util/Arrays->copyOf([BI)[B
+004b: move-result-object v6
+004c: invoke-static {v6}, z/h7->ayfrdqeyh([B)Lz/rgkau;
+004f: move-result-object v6
+0050: const-string v7, 'bytes'
+0052: invoke-static {v6,v7}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0055: const/4 v7, #2
+0056: invoke-virtual {v0,v7,v6}, z/Gk->afx(ILz/rgkau;)Z
+0059: monitor-exit v1
+005a: return-void 
+005b: move-exception v6
+005c: goto ->005f
+005d: monitor-exit v1
+005e: throw v6
+005f: sget-object v7, z/Hb->aatfw:Lz/Hb;
+0061: const-string v0, 'SocketClient'
+0063: invoke-virtual {v6}, java/lang/Throwable->getMessage()Ljava/lang/String;
+0066: move-result-object v1
+0067: const-string v2, '发送二进制数据失败['
+0069: const-string v3, ']: '
+006b: invoke-static {v2,v5,v3,v1}, z/rdhgeljl->afiwz(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+006e: move-result-object v5
+006f: invoke-virtual {v7,v0,v5,v6}, z/Hb->afx(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+0072: return-void 
+
+### z/Mp->bidzel()V  [insns=0x73b70 units=13 gap=25 bad=0]
+0000: const-class v0, Lz/Mp;
+0002: monitor-enter v0
+0003: sget-object v1, z/Mp->aklt:Lz/Mp$aatfw;
+0005: invoke-virtual {v1}, z/Mp$aatfw->acgpossk()V
+0008: monitor-exit v0
+0009: return-void 
+000a: move-exception v1
+000b: monitor-exit v0
+000c: throw v1
+
+### z/Mp->bsocljmojg(Ljava/lang/String;Lorg/json/JSONObject;)Z  [insns=0x73ba2 units=76 gap=85 bad=0]
+0000: const-string v0, 'type'
+0002: invoke-static {v6,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: const-string v1, 'payload'
+0007: invoke-static {v7,v1}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+000a: iget-object v2, v5, z/Mp->abwuff:Lz/Nu;
+000c: const/4 v3, #0
+000d: if-nez v2, ->0010
+000f: return v3
+0010: new-instance v4, Lorg/json/JSONObject;
+0012: invoke-direct {v4}, org/json/JSONObject-><init>()V
+0015: invoke-virtual {v4,v0,v6}, org/json/JSONObject->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+0018: invoke-virtual {v4,v1,v7}, org/json/JSONObject->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+001b: invoke-virtual {v4}, org/json/JSONObject->toString()Ljava/lang/String;
+001e: move-result-object v7
+001f: const-string v0, 'toString(...)'
+0021: invoke-static {v7,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0024: check-cast v2, Lz/Gk;
+0026: const-string v0, 'text'
+0028: invoke-static {v7,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+002b: sget-object v0, z/rgkau->fpistwzdj:Lz/rgkau;
+002d: invoke-static {v7}, z/h7->ajtwyktop(Ljava/lang/String;)Lz/rgkau;
+0030: move-result-object v7
+0031: const/4 v0, #1
+0032: invoke-virtual {v2,v0,v7}, z/Gk->afx(ILz/rgkau;)Z
+0035: move-result v6
+0036: return v6
+0037: move-exception v7
+0038: sget-object v0, z/Hb->aatfw:Lz/Hb;
+003a: invoke-virtual {v7}, java/lang/Throwable->getMessage()Ljava/lang/String;
+003d: move-result-object v1
+003e: const-string v2, '发送原始消息失败['
+0040: const-string v4, ']: '
+0042: invoke-static {v2,v6,v4,v1}, z/rdhgeljl->afiwz(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+0045: move-result-object v6
+0046: const-string v1, 'SocketClient'
+0048: invoke-virtual {v0,v1,v6,v7}, z/Hb->afx(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+004b: return v3
+
+### z/Mp->apnge()V  [insns=0x73c4c units=243 gap=288 bad=0]
+0000: const-string v0, '正在连接: '
+0002: monitor-enter v10
+0003: iget-boolean v1, v10, z/Mp->afiwz:Z
+0005: if-eqz v1, ->0009
+0007: monitor-exit v10
+0008: return-void 
+0009: sget-object v1, z/uzujomxnke->aatfw:Lz/uzujomxnke;
+000b: iget-object v2, v10, z/Mp->aatfw:Landroid/content/Context;
+000d: invoke-virtual {v1,v2}, z/uzujomxnke->aatfw(Landroid/content/Context;)Z
+0010: move-result v1
+0011: const/4 v2, #1
+0012: if-eqz v1, ->0024
+0014: iput-boolean v2, v10, z/Mp->afiwz:Z
+0016: sget-object v0, z/Hb->aatfw:Lz/Hb;
+0018: const-string v1, 'SocketClient'
+001a: const-string v2, '设备已被服务端拉黑，停止连接'
+001c: invoke-virtual {v0,v1,v2}, z/Hb->afsjusblk(Ljava/lang/String;Ljava/lang/String;)I
+001f: monitor-exit v10
+0020: return-void 
+0021: move-exception v0
+0022: goto/16 ->00f1
+0024: invoke-static {}, java/lang/System->currentTimeMillis()J
+0027: move-result-wide v3
+0028: iget-object v1, v10, z/Mp->adwzbugqk:Lz/Mp$acgpossk;
+002a: sget-object v5, z/Mp$acgpossk->fpekqu:Lz/Mp$acgpossk;
+002c: if-ne v1, v5, ->0037
+002e: iget-object v1, v10, z/Mp->abwuff:Lz/Nu;
+0030: if-eqz v1, ->0037
+0032: monitor-exit v10
+0033: return-void 
+0034: move-exception v0
+0035: goto/16 ->00de
+0037: iget-object v1, v10, z/Mp->adwzbugqk:Lz/Mp$acgpossk;
+0039: sget-object v5, z/Mp$acgpossk->fgxivodr:Lz/Mp$acgpossk;
+003b: if-ne v1, v5, ->0049
+003d: iget-wide v6, v10, z/Mp->ajtwyktop:J
+003f: sub-long v6, v3, v6
+0041: const-wide/16 v8, #15000
+0043: cmp-long v1, v6, v8
+0045: if-gez v1, ->0049
+0047: monitor-exit v10
+0048: return-void 
+0049: iget-object v1, v10, z/Mp->adwzbugqk:Lz/Mp$acgpossk;
+004b: if-ne v1, v5, ->005a
+004d: sget-object v1, z/Hb->aatfw:Lz/Hb;
+004f: const-string v5, 'SocketClient'
+0051: const-string v6, '连接超时 强制重置'
+0053: invoke-virtual {v1,v5,v6}, z/Hb->afsjusblk(Ljava/lang/String;Ljava/lang/String;)I
+0056: invoke-direct {v10}, z/Mp->bcllp()V
+0059: goto ->0061
+005a: iget-object v1, v10, z/Mp->abwuff:Lz/Nu;
+005c: if-eqz v1, ->0061
+005e: invoke-direct {v10}, z/Mp->bcllp()V
+0061: invoke-direct {v10}, z/Mp->anhzavru()Ljava/lang/String;
+0064: move-result-object v1
+0065: invoke-virtual {v1}, java/lang/String->length()I
+0068: move-result v5
+0069: if-nez v5, ->006d
+006b: monitor-exit v10
+006c: return-void 
+006d: iget-object v5, v10, z/Mp->ajlywc:Ljava/lang/String;
+006f: invoke-static {v5}, com/wave/zero/flow/security/NativeAuth->getHmacSignature(Ljava/lang/String;)Ljava/lang/String;
+0072: move-result-object v5
+0073: goto ->0076
+0074: const-string v5, ''
+0076: invoke-virtual {v5}, java/lang/String->length()I
+0079: move-result v6
+007a: if-lez v6, ->0091
+007c: new-instance v6, Ljava/lang/StringBuilder;
+007e: invoke-direct {v6}, java/lang/StringBuilder-><init>()V
+0081: invoke-virtual {v6,v1}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0084: const-string v7, '&xv='
+0086: invoke-virtual {v6,v7}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0089: invoke-virtual {v6,v5}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+008c: invoke-virtual {v6}, java/lang/StringBuilder->toString()Ljava/lang/String;
+008f: move-result-object v6
+0090: goto ->0092
+0091: move-object v6, v1
+0092: new-instance v7, Lz/Bl;
+0094: invoke-direct {v7}, z/Bl-><init>()V
+0097: invoke-virtual {v7,v6}, z/Bl->afsjusblk(Ljava/lang/String;)V
+009a: invoke-virtual {v7}, z/Bl->aatfw()Lz/Cl;
+009d: move-result-object v6
+009e: iget-object v7, v10, z/Mp->afx:Lz/eh;
+00a0: new-instance v8, Lz/Mp$adwzbugqk;
+00a2: invoke-direct {v8,v10}, z/Mp$adwzbugqk-><init>(Lz/Mp;)V
+00a5: invoke-virtual {v7,v6,v8}, z/eh->abwuff(Lz/Cl;Lz/Pu;)Lz/Gk;
+00a8: move-result-object v6
+00a9: iput-object v6, v10, z/Mp->abwuff:Lz/Nu;
+00ab: sget-object v6, z/Mp$acgpossk->fgxivodr:Lz/Mp$acgpossk;
+00ad: iput-object v6, v10, z/Mp->adwzbugqk:Lz/Mp$acgpossk;
+00af: const/4 v6, #0
+00b0: iput-boolean v6, v10, z/Mp->acgpossk:Z
+00b2: iput-wide v3, v10, z/Mp->ajtwyktop:J
+00b4: sget-object v3, z/Hb->aatfw:Lz/Hb;
+00b6: const-string v4, 'SocketClient'
+00b8: const-string v7, '?'
+00ba: invoke-static {v1,v7}, kotlin/text/StringsKt->bypu(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+00bd: move-result-object v1
+00be: invoke-virtual {v5}, java/lang/String->length()I
+00c1: move-result v5
+00c2: if-lez v5, ->00c5
+00c4: goto ->00c6
+00c5: move v2, v6
+00c6: new-instance v5, Ljava/lang/StringBuilder;
+00c8: invoke-direct {v5,v0}, java/lang/StringBuilder-><init>(Ljava/lang/String;)V
+00cb: invoke-virtual {v5,v1}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+00ce: const-string v0, ' X-V='
+00d0: invoke-virtual {v5,v0}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+00d3: invoke-virtual {v5,v2}, java/lang/StringBuilder->append(Z)Ljava/lang/StringBuilder;
+00d6: invoke-virtual {v5}, java/lang/StringBuilder->toString()Ljava/lang/String;
+00d9: move-result-object v0
+00da: invoke-virtual {v3,v4,v0}, z/Hb->adwzbugqk(Ljava/lang/String;Ljava/lang/String;)I
+00dd: goto ->00ef
+00de: sget-object v1, z/Hb->aatfw:Lz/Hb;
+00e0: const-string v2, 'SocketClient'
+00e2: const-string v3, '连接失败'
+00e4: invoke-virtual {v1,v2,v3,v0}, z/Hb->acgpossk(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+00e7: invoke-direct {v10}, z/Mp->bcllp()V
+00ea: const-wide/16 v0, #5000
+00ec: invoke-direct {v10,v0,v1}, z/Mp->bjbfx(J)V
+00ef: monitor-exit v10
+00f0: return-void 
+00f1: monitor-exit v10
+00f2: throw v0
+
+### z/Mp->bfg()V  [insns=0x73e8c units=19 gap=19 bad=0]
+0000: sget-object v0, z/uzujomxnke->aatfw:Lz/uzujomxnke;
+0002: iget-object v1, v2, z/Mp->aatfw:Landroid/content/Context;
+0004: invoke-virtual {v0,v1}, z/uzujomxnke->aatfw(Landroid/content/Context;)Z
+0007: move-result v0
+0008: if-eqz v0, ->000b
+000a: goto ->0012
+000b: iget-boolean v0, v2, z/Mp->acgpossk:Z
+000d: if-nez v0, ->0012
+000f: invoke-virtual {v2}, z/Mp->apnge()V
+0012: return-void 
+
+### z/Mp->btzcnjle(Lorg/json/JSONObject;)V  [insns=0x73eb2 units=11 gap=11 bad=0]
+0000: const-string v0, 'json'
+0002: invoke-static {v2,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: const-string v0, 'ui_hierarchy'
+0007: invoke-virtual {v1,v0,v2}, z/Mp->atann(Ljava/lang/String;Lorg/json/JSONObject;)V
+000a: return-void 
+
+### z/Mp->ayvgesiiaw(Landroid/content/Context;)Lz/Mp;  [insns=0x73ec8 units=14 gap=26 bad=0]
+0000: const-class v0, Lz/Mp;
+0002: monitor-enter v0
+0003: sget-object v1, z/Mp->aklt:Lz/Mp$aatfw;
+0005: invoke-virtual {v1,v2}, z/Mp$aatfw->aatfw(Landroid/content/Context;)Lz/Mp;
+0008: move-result-object v2
+0009: monitor-exit v0
+000a: return-object v2
+000b: move-exception v2
+000c: monitor-exit v0
+000d: throw v2
+
+### z/Mp->ap(Ljava/lang/String;Ljava/lang/String;)V  [insns=0x73efc units=15 gap=15 bad=0]
+0000: const-string v0, 'url'
+0002: invoke-static {v2,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: const-string v0, 'id'
+0007: invoke-static {v3,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+000a: iput-object v2, v1, z/Mp->ajdxikfuw:Ljava/lang/String;
+000c: iput-object v3, v1, z/Mp->ajlywc:Ljava/lang/String;
+000e: return-void 
+
+### z/Mp->atann(Ljava/lang/String;Lorg/json/JSONObject;)V  [insns=0x73f1a units=101 gap=110 bad=0]
+0000: const-string v0, 'event'
+0002: invoke-static {v6,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: iget-object v0, v5, z/Mp->abwuff:Lz/Nu;
+0007: const-string v1, 'SocketClient'
+0009: if-nez v0, ->0024
+000b: sget-object v7, z/Hb->aatfw:Lz/Hb;
+000d: new-instance v0, Ljava/lang/StringBuilder;
+000f: const-string v2, '发送失败['
+0011: invoke-direct {v0,v2}, java/lang/StringBuilder-><init>(Ljava/lang/String;)V
+0014: invoke-virtual {v0,v6}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0017: const-string v6, ']: WebSocket未连接'
+0019: invoke-virtual {v0,v6}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+001c: invoke-virtual {v0}, java/lang/StringBuilder->toString()Ljava/lang/String;
+001f: move-result-object v6
+0020: invoke-virtual {v7,v1,v6}, z/Hb->afsjusblk(Ljava/lang/String;Ljava/lang/String;)I
+0023: return-void 
+0024: new-instance v2, Lorg/json/JSONObject;
+0026: invoke-direct {v2}, org/json/JSONObject-><init>()V
+0029: const-string v3, 'type'
+002b: invoke-virtual {v2,v3,v6}, org/json/JSONObject->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+002e: if-eqz v7, ->0038
+0030: const-string v3, 'payload'
+0032: invoke-virtual {v2,v3,v7}, org/json/JSONObject->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+0035: goto ->0038
+0036: move-exception v7
+0037: goto ->0053
+0038: invoke-virtual {v2}, org/json/JSONObject->toString()Ljava/lang/String;
+003b: move-result-object v7
+003c: const-string v2, 'toString(...)'
+003e: invoke-static {v7,v2}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0041: check-cast v0, Lz/Gk;
+0043: const-string v2, 'text'
+0045: invoke-static {v7,v2}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0048: sget-object v2, z/rgkau->fpistwzdj:Lz/rgkau;
+004a: invoke-static {v7}, z/h7->ajtwyktop(Ljava/lang/String;)Lz/rgkau;
+004d: move-result-object v7
+004e: const/4 v2, #1
+004f: invoke-virtual {v0,v2,v7}, z/Gk->afx(ILz/rgkau;)Z
+0052: return-void 
+0053: sget-object v0, z/Hb->aatfw:Lz/Hb;
+0055: invoke-virtual {v7}, java/lang/Throwable->getMessage()Ljava/lang/String;
+0058: move-result-object v2
+0059: const-string v3, '发送消息失败['
+005b: const-string v4, ']: '
+005d: invoke-static {v3,v6,v4,v2}, z/rdhgeljl->afiwz(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+0060: move-result-object v6
+0061: invoke-virtual {v0,v1,v6,v7}, z/Hb->afx(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+0064: return-void 
+
+### z/Mp->bd(Ljava/lang/String;)V  [insns=0x73ff6 units=11 gap=11 bad=0]
+0000: const-string v0, 'event'
+0002: invoke-static {v2,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: iget-object v0, v1, z/Mp->aitdjevuve:Ljava/util/concurrent/ConcurrentHashMap;
+0007: invoke-virtual {v0,v2}, java/util/concurrent/ConcurrentHashMap->remove(Ljava/lang/Object;)Ljava/lang/Object;
+000a: return-void 
+
+### z/Mp->bcllp()V  [insns=0x7400c units=29 gap=38 bad=0]
+0000: iget-object v0, v2, z/Mp->abwuff:Lz/Nu;
+0002: if-eqz v0, ->000e
+0004: check-cast v0, Lz/Gk;
+0006: iget-object v0, v0, z/Gk->afx:Lz/wk;
+0008: invoke-static {v0}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;)V
+000b: invoke-virtual {v0}, z/wk->adwzbugqk()V
+000e: const/4 v0, #0
+000f: iput-object v0, v2, z/Mp->abwuff:Lz/Nu;
+0011: const/4 v0, #0
+0012: iput-boolean v0, v2, z/Mp->acgpossk:Z
+0014: sget-object v0, z/Mp$acgpossk->ffxhxfettt:Lz/Mp$acgpossk;
+0016: iput-object v0, v2, z/Mp->adwzbugqk:Lz/Mp$acgpossk;
+0018: const-wide/16 v0, #0
+001a: iput-wide v0, v2, z/Mp->ajtwyktop:J
+001c: return-void 
+
+### z/Mp->bfbyn(Ljava/lang/String;)V  [insns=0x74058 units=57 gap=69 bad=0]
+0000: const-string v0, '收到服务端拉黑信号，持久化停连: '
+0002: monitor-enter v4
+0003: sget-object v1, z/Hb->aatfw:Lz/Hb;
+0005: const-string v2, 'SocketClient'
+0007: new-instance v3, Ljava/lang/StringBuilder;
+0009: invoke-direct {v3,v0}, java/lang/StringBuilder-><init>(Ljava/lang/String;)V
+000c: invoke-virtual {v3,v5}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+000f: invoke-virtual {v3}, java/lang/StringBuilder->toString()Ljava/lang/String;
+0012: move-result-object v0
+0013: invoke-virtual {v1,v2,v0}, z/Hb->afsjusblk(Ljava/lang/String;Ljava/lang/String;)I
+0016: sget-object v0, z/uzujomxnke->aatfw:Lz/uzujomxnke;
+0018: iget-object v1, v4, z/Mp->aatfw:Landroid/content/Context;
+001a: invoke-virtual {v0,v1,v5}, z/uzujomxnke->abwuff(Landroid/content/Context;Ljava/lang/String;)V
+001d: const/4 v5, #1
+001e: iput-boolean v5, v4, z/Mp->afiwz:Z
+0020: iget-object v5, v4, z/Mp->ajquo:Ljava/lang/Runnable;
+0022: if-eqz v5, ->002c
+0024: iget-object v0, v4, z/Mp->ahf:Landroid/os/Handler;
+0026: invoke-virtual {v0,v5}, android/os/Handler->removeCallbacks(Ljava/lang/Runnable;)V
+0029: goto ->002c
+002a: move-exception v5
+002b: goto ->0037
+002c: const/4 v5, #0
+002d: iput-object v5, v4, z/Mp->ajquo:Ljava/lang/Runnable;
+002f: invoke-direct {v4}, z/Mp->bcllp()V
+0032: invoke-direct {v4}, z/Mp->ccde()V
+0035: monitor-exit v4
+0036: return-void 
+0037: monitor-exit v4
+0038: throw v5
+
+### z/Mp->bbsaicu()Z  [insns=0x740e2 units=12 gap=12 bad=0]
+0000: iget-boolean v0, v1, z/Mp->acgpossk:Z
+0002: if-eqz v0, ->000a
+0004: iget-object v0, v1, z/Mp->abwuff:Lz/Nu;
+0006: if-eqz v0, ->000a
+0008: const/4 v0, #1
+0009: return v0
+000a: const/4 v0, #0
+000b: return v0
+
+### z/Mp->bej(Ljava/lang/String;Lz/Mp$abwuff;)V  [insns=0x740fa units=16 gap=16 bad=0]
+0000: const-string v0, 'event'
+0002: invoke-static {v2,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: const-string v0, 'listener'
+0007: invoke-static {v3,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+000a: iget-object v0, v1, z/Mp->aitdjevuve:Ljava/util/concurrent/ConcurrentHashMap;
+000c: invoke-interface {v0,v2,v3}, java/util/Map->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+000f: return-void 
+
+### z/Mp->anhzavru()Ljava/lang/String;  [insns=0x7411a units=114 gap=123 bad=0]
+0000: const-string v0, ''
+0002: iget-object v1, v4, z/Mp->ajlywc:Ljava/lang/String;
+0004: invoke-interface {v1}, java/lang/CharSequence->length()I
+0007: move-result v2
+0008: if-nez v2, ->001a
+000a: iget-object v1, v4, z/Mp->aatfw:Landroid/content/Context;
+000c: invoke-virtual {v1}, android/content/Context->getContentResolver()Landroid/content/ContentResolver;
+000f: move-result-object v1
+0010: const-string v2, 'android_id'
+0012: invoke-static {v1,v2}, android/provider/Settings$Secure->getString(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;
+0015: move-result-object v1
+0016: if-nez v1, ->001a
+0018: const-string v1, 'unknown'
+001a: iget-object v2, v4, z/Mp->aatfw:Landroid/content/Context;
+001c: invoke-static {v2,v1}, com/wave/zero/flow/security/NativeAuth->adwzbugqk(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+001f: move-result-object v1
+0020: goto ->0022
+0021: move-object v1, v0
+0022: invoke-interface {v1}, java/lang/CharSequence->length()I
+0025: move-result v2
+0026: if-nez v2, ->0029
+0028: return-object v0
+0029: new-instance v0, Ljava/lang/StringBuilder;
+002b: const-string v2, '&model='
+002d: invoke-direct {v0,v2}, java/lang/StringBuilder-><init>(Ljava/lang/String;)V
+0030: sget-object v2, android/os/Build->MODEL:Ljava/lang/String;
+0032: const-string v3, 'MODEL'
+0034: invoke-static {v2,v3}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+0037: invoke-direct {v4,v2}, z/Mp->awabjxeyau(Ljava/lang/String;)Ljava/lang/String;
+003a: move-result-object v2
+003b: invoke-virtual {v0,v2}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+003e: const-string v2, '&manf='
+0040: invoke-virtual {v0,v2}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0043: sget-object v2, android/os/Build->MANUFACTURER:Ljava/lang/String;
+0045: const-string v3, 'MANUFACTURER'
+0047: invoke-static {v2,v3}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+004a: invoke-direct {v4,v2}, z/Mp->awabjxeyau(Ljava/lang/String;)Ljava/lang/String;
+004d: move-result-object v2
+004e: invoke-virtual {v0,v2}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0051: const-string v2, '&release='
+0053: invoke-virtual {v0,v2}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0056: sget-object v2, android/os/Build$VERSION->RELEASE:Ljava/lang/String;
+0058: const-string v3, 'RELEASE'
+005a: invoke-static {v2,v3}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+005d: invoke-direct {v4,v2}, z/Mp->awabjxeyau(Ljava/lang/String;)Ljava/lang/String;
+0060: move-result-object v2
+0061: invoke-virtual {v0,v2}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0064: invoke-virtual {v0}, java/lang/StringBuilder->toString()Ljava/lang/String;
+0067: move-result-object v0
+0068: const-string v2, 'toString(...)'
+006a: invoke-static {v0,v2}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+006d: invoke-static {v1,v0}, z/jj->ahf(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+0070: move-result-object v0
+0071: return-object v0
+
+### z/Mp->bqyxran([B)Z  [insns=0x74210 units=54 gap=63 bad=0]
+0000: const-string v0, 'data'
+0002: invoke-static {v6,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: iget-object v0, v5, z/Mp->abwuff:Lz/Nu;
+0007: const/4 v1, #0
+0008: if-eqz v0, ->0035
+000a: iget-boolean v2, v5, z/Mp->acgpossk:Z
+000c: if-nez v2, ->000f
+000e: goto ->0035
+000f: sget-object v2, z/rgkau->fpistwzdj:Lz/rgkau;
+0011: array-length v2, v6
+0012: invoke-static {v6,v2}, java/util/Arrays->copyOf([BI)[B
+0015: move-result-object v6
+0016: invoke-static {v6}, z/h7->ayfrdqeyh([B)Lz/rgkau;
+0019: move-result-object v6
+001a: check-cast v0, Lz/Gk;
+001c: const-string v2, 'bytes'
+001e: invoke-static {v6,v2}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0021: const/4 v2, #2
+0022: invoke-virtual {v0,v2,v6}, z/Gk->afx(ILz/rgkau;)Z
+0025: move-result v6
+0026: return v6
+0027: move-exception v6
+0028: sget-object v0, z/Hb->aatfw:Lz/Hb;
+002a: invoke-virtual {v6}, java/lang/Throwable->getMessage()Ljava/lang/String;
+002d: move-result-object v2
+002e: const-string v3, '发送二进制帧失败: '
+0030: const-string v4, 'SocketClient'
+0032: invoke-static {v3,v2,v0,v4,v6}, z/rdhgeljl->ay(Ljava/lang/String;Ljava/lang/String;Lz/Hb;Ljava/lang/String;Ljava/lang/Exception;)V
+0035: return v1
+
+### z/Mp->bypu()V  [insns=0x7428e units=37 gap=55 bad=0]
+0000: monitor-enter v2
+0001: const/4 v0, #1
+0002: iput-boolean v0, v2, z/Mp->afiwz:Z
+0004: invoke-direct {v2}, z/Mp->bcllp()V
+0007: iget-object v0, v2, z/Mp->aitdjevuve:Ljava/util/concurrent/ConcurrentHashMap;
+0009: invoke-virtual {v0}, java/util/concurrent/ConcurrentHashMap->clear()V
+000c: invoke-direct {v2}, z/Mp->ccde()V
+000f: iget-object v0, v2, z/Mp->ahf:Landroid/os/Handler;
+0011: const/4 v1, #0
+0012: invoke-virtual {v0,v1}, android/os/Handler->removeCallbacksAndMessages(Ljava/lang/Object;)V
+0015: iput-object v1, v2, z/Mp->abwuff:Lz/Nu;
+0017: sput-object v1, z/Mp->aqgh:Lz/Mp;
+0019: iget-object v0, v2, z/Mp->ahdpsbxig:Landroid/os/HandlerThread;
+001b: invoke-virtual {v0}, android/os/HandlerThread->quitSafely()Z
+001e: goto ->0021
+001f: move-exception v0
+0020: goto ->0023
+0021: monitor-exit v2
+0022: return-void 
+0023: monitor-exit v2
+0024: throw v0
+
+### z/Mp->bolzggiu(Lz/Mp;)V  [insns=0x742fc units=15 gap=15 bad=0]
+0000: const/4 v0, #0
+0001: iput-object v0, v1, z/Mp->ajquo:Ljava/lang/Runnable;
+0003: iget-boolean v0, v1, z/Mp->afiwz:Z
+0005: if-nez v0, ->000e
+0007: iget-boolean v0, v1, z/Mp->acgpossk:Z
+0009: if-nez v0, ->000e
+000b: invoke-virtual {v1}, z/Mp->apnge()V
+000e: return-void 
+
+### z/Mp->ccde()V  [insns=0x7431a units=34 gap=43 bad=0]
+0000: iget-object v0, v4, z/Mp->agdkcbl:Landroid/net/ConnectivityManager$NetworkCallback;
+0002: const/4 v1, #0
+0003: if-eqz v0, ->001f
+0005: iget-object v2, v4, z/Mp->aatfw:Landroid/content/Context;
+0007: const-string v3, 'connectivity'
+0009: invoke-virtual {v2,v3}, android/content/Context->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+000c: move-result-object v2
+000d: instance-of v3, v2, Landroid/net/ConnectivityManager;
+000f: if-eqz v3, ->0014
+0011: check-cast v2, Landroid/net/ConnectivityManager;
+0013: goto ->0015
+0014: move-object v2, v1
+0015: if-eqz v2, ->001f
+0017: invoke-virtual {v2,v0}, android/net/ConnectivityManager->unregisterNetworkCallback(Landroid/net/ConnectivityManager$NetworkCallback;)V
+001a: sget-object v0, kotlin/Unit->INSTANCE:Lkotlin/Unit;
+001c: goto ->001f
+001d: sget-object v0, kotlin/Unit->INSTANCE:Lkotlin/Unit;
+001f: iput-object v1, v4, z/Mp->agdkcbl:Landroid/net/ConnectivityManager$NetworkCallback;
+0021: return-void 
+
+### z/Mp->bjbfx(J)V  [insns=0x74370 units=39 gap=39 bad=0]
+0000: iget-boolean v0, v2, z/Mp->afiwz:Z
+0002: if-eqz v0, ->0005
+0004: goto ->000f
+0005: sget-object v0, z/uzujomxnke->aatfw:Lz/uzujomxnke;
+0007: iget-object v1, v2, z/Mp->aatfw:Landroid/content/Context;
+0009: invoke-virtual {v0,v1}, z/uzujomxnke->aatfw(Landroid/content/Context;)Z
+000c: move-result v0
+000d: if-eqz v0, ->0010
+000f: return-void 
+0010: iget-object v0, v2, z/Mp->ajquo:Ljava/lang/Runnable;
+0012: if-eqz v0, ->0019
+0014: iget-object v1, v2, z/Mp->ahf:Landroid/os/Handler;
+0016: invoke-virtual {v1,v0}, android/os/Handler->removeCallbacks(Ljava/lang/Runnable;)V
+0019: new-instance v0, Lz/Lp;
+001b: const/4 v1, #0
+001c: invoke-direct {v0,v2,v1}, z/Lp-><init>(Lz/Mp;I)V
+001f: iput-object v0, v2, z/Mp->ajquo:Ljava/lang/Runnable;
+0021: iget-object v1, v2, z/Mp->ahf:Landroid/os/Handler;
+0023: invoke-virtual {v1,v0,v3,v4}, android/os/Handler->postDelayed(Ljava/lang/Runnable;J)Z
+0026: return-void 
+
+### z/Mp->bsu([B)Z  [insns=0x743be units=97 gap=106 bad=0]
+0000: const-string v0, 'payload'
+0002: invoke-static {v9,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: iget-object v0, v8, z/Mp->abwuff:Lz/Nu;
+0007: const/4 v1, #0
+0008: if-eqz v0, ->0060
+000a: iget-boolean v2, v8, z/Mp->acgpossk:Z
+000c: if-nez v2, ->000f
+000e: goto ->0060
+000f: array-length v2, v9
+0010: const/4 v3, #5
+0011: add-int/2addr v2, v3
+0012: new-array v4, v2, [B
+0014: const/4 v5, #2
+0015: aput-byte v5, v4, v1
+0017: array-length v6, v9
+0018: shr-int/lit8 v6, v6, #24
+001a: and-int/lit16 v6, v6, #255
+001c: int-to-byte v6, v6
+001d: const/4 v7, #1
+001e: aput-byte v6, v4, v7
+0020: array-length v6, v9
+0021: shr-int/lit8 v6, v6, #16
+0023: and-int/lit16 v6, v6, #255
+0025: int-to-byte v6, v6
+0026: aput-byte v6, v4, v5
+0028: array-length v6, v9
+0029: shr-int/lit8 v6, v6, #8
+002b: and-int/lit16 v6, v6, #255
+002d: int-to-byte v6, v6
+002e: const/4 v7, #3
+002f: aput-byte v6, v4, v7
+0031: array-length v6, v9
+0032: and-int/lit16 v6, v6, #255
+0034: int-to-byte v6, v6
+0035: const/4 v7, #4
+0036: aput-byte v6, v4, v7
+0038: array-length v6, v9
+0039: invoke-static {v9,v1,v4,v3,v6}, java/lang/System->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
+003c: sget-object v9, z/rgkau->fpistwzdj:Lz/rgkau;
+003e: invoke-static {v4,v2}, java/util/Arrays->copyOf([BI)[B
+0041: move-result-object v9
+0042: invoke-static {v9}, z/h7->ayfrdqeyh([B)Lz/rgkau;
+0045: move-result-object v9
+0046: check-cast v0, Lz/Gk;
+0048: const-string v2, 'bytes'
+004a: invoke-static {v9,v2}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+004d: invoke-virtual {v0,v5,v9}, z/Gk->afx(ILz/rgkau;)Z
+0050: move-result v9
+0051: return v9
+0052: move-exception v9
+0053: sget-object v0, z/Hb->aatfw:Lz/Hb;
+0055: invoke-virtual {v9}, java/lang/Throwable->getMessage()Ljava/lang/String;
+0058: move-result-object v9
+0059: const-string v2, '发送UI树失败: '
+005b: const-string v3, 'SocketClient'
+005d: invoke-static {v2,v9,v0,v3}, z/rdhgeljl->awabjxeyau(Ljava/lang/String;Ljava/lang/String;Lz/Hb;Ljava/lang/String;)V
+0060: return v1
+
+### z/Mp->bvkuyawo()V  [insns=0x74492 units=48 gap=57 bad=0]
+0000: iget-object v0, v3, z/Mp->aatfw:Landroid/content/Context;
+0002: const-string v1, 'connectivity'
+0004: invoke-virtual {v0,v1}, android/content/Context->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+0007: move-result-object v0
+0008: instance-of v1, v0, Landroid/net/ConnectivityManager;
+000a: if-eqz v1, ->000f
+000c: check-cast v0, Landroid/net/ConnectivityManager;
+000e: goto ->0010
+000f: const/4 v0, #0
+0010: if-nez v0, ->0013
+0012: goto ->002f
+0013: invoke-direct {v3}, z/Mp->ccde()V
+0016: new-instance v1, Landroid/net/NetworkRequest$Builder;
+0018: invoke-direct {v1}, android/net/NetworkRequest$Builder-><init>()V
+001b: const/16 v2, #12
+001d: invoke-virtual {v1,v2}, android/net/NetworkRequest$Builder->addCapability(I)Landroid/net/NetworkRequest$Builder;
+0020: move-result-object v1
+0021: invoke-virtual {v1}, android/net/NetworkRequest$Builder->build()Landroid/net/NetworkRequest;
+0024: move-result-object v1
+0025: new-instance v2, Lz/Mp$afiwz;
+0027: invoke-direct {v2,v3}, z/Mp$afiwz-><init>(Lz/Mp;)V
+002a: iput-object v2, v3, z/Mp->agdkcbl:Landroid/net/ConnectivityManager$NetworkCallback;
+002c: invoke-virtual {v0,v1,v2}, android/net/ConnectivityManager->registerNetworkCallback(Landroid/net/NetworkRequest;Landroid/net/ConnectivityManager$NetworkCallback;)V
+002f: return-void 
+

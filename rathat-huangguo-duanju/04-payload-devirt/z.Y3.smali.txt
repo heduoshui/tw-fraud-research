@@ -1,0 +1,96 @@
+### z/Y3->aatfw(Landroid/content/Intent;)V  [insns=0x5b1f8 units=108 gap=117 bad=0]
+0000: iget-object v0, v4, z/Y3->ffxhxfettt:Ljava/util/ArrayDeque;
+0002: const/4 v1, #0
+0003: invoke-virtual {v5}, android/content/Intent->getExtras()Landroid/os/Bundle;
+0006: move-result-object v5
+0007: if-eqz v5, ->002d
+0009: const-string v2, 'google.message_id'
+000b: invoke-virtual {v5,v2}, android/os/BaseBundle->getString(Ljava/lang/String;)Ljava/lang/String;
+000e: move-result-object v2
+000f: if-nez v2, ->0017
+0011: const-string v2, 'message_id'
+0013: invoke-virtual {v5,v2}, android/os/BaseBundle->getString(Ljava/lang/String;)Ljava/lang/String;
+0016: move-result-object v2
+0017: invoke-static {v2}, android/text/TextUtils->isEmpty(Ljava/lang/CharSequence;)Z
+001a: move-result v3
+001b: if-nez v3, ->0027
+001d: invoke-virtual {v0,v2}, java/util/ArrayDeque->contains(Ljava/lang/Object;)Z
+0020: move-result v3
+0021: if-eqz v3, ->0024
+0023: goto ->006b
+0024: invoke-virtual {v0,v2}, java/util/ArrayDeque->add(Ljava/lang/Object;)Z
+0027: const-string v0, 'gcm.n.analytics_data'
+0029: invoke-virtual {v5,v0}, android/os/Bundle->getBundle(Ljava/lang/String;)Landroid/os/Bundle;
+002c: move-result-object v1
+002d: const-string v5, '1'
+002f: if-nez v1, ->0033
+0031: const/4 v0, #0
+0032: goto ->003d
+0033: const-string v0, 'google.c.a.e'
+0035: invoke-virtual {v1,v0}, android/os/BaseBundle->getString(Ljava/lang/String;)Ljava/lang/String;
+0038: move-result-object v0
+0039: invoke-virtual {v5,v0}, java/lang/String->equals(Ljava/lang/Object;)Z
+003c: move-result v0
+003d: if-eqz v0, ->006b
+003f: if-nez v1, ->0042
+0041: goto ->0066
+0042: const-string v0, 'google.c.a.tc'
+0044: invoke-virtual {v1,v0}, android/os/BaseBundle->getString(Ljava/lang/String;)Ljava/lang/String;
+0047: move-result-object v0
+0048: invoke-virtual {v5,v0}, java/lang/String->equals(Ljava/lang/Object;)Z
+004b: move-result v5
+004c: if-eqz v5, ->0066
+004e: invoke-static {}, z/u4->acgpossk()Lz/u4;
+0051: move-result-object v5
+0052: invoke-virtual {v5}, z/u4->aatfw()V
+0055: iget-object v5, v5, z/u4->adwzbugqk:Lz/usqhj;
+0057: const-class v0, Lz/gi;
+0059: invoke-interface {v5,v0}, z/uq->aatfw(Ljava/lang/Class;)Ljava/lang/Object;
+005c: move-result-object v5
+005d: if-nez v5, ->0060
+005f: goto ->0066
+0060: new-instance v5, Ljava/lang/ClassCastException;
+0062: invoke-direct {v5}, java/lang/ClassCastException-><init>()V
+0065: throw v5
+0066: const-string v5, '_no'
+0068: invoke-static {v1,v5}, z/zkbhv->bvkuyawo(Landroid/os/Bundle;Ljava/lang/String;)V
+006b: return-void 
+
+### z/Y3->onActivityPaused(Landroid/app/Activity;)V  [insns=0x5b2e2 units=1 gap=1 bad=0]
+0000: return-void 
+
+### z/Y3->onActivityResumed(Landroid/app/Activity;)V  [insns=0x5b2e4 units=1 gap=1 bad=0]
+0000: return-void 
+
+### z/Y3->onActivityCreated(Landroid/app/Activity;Landroid/os/Bundle;)V  [insns=0x5b2e6 units=37 gap=37 bad=0]
+0000: invoke-virtual {v3}, android/app/Activity->getIntent()Landroid/content/Intent;
+0003: move-result-object v3
+0004: if-nez v3, ->0007
+0006: return-void 
+0007: sget v4, android/os/Build$VERSION->SDK_INT:I
+0009: const/16 v0, #25
+000b: if-gt v4, v0, ->0021
+000d: new-instance v4, Landroid/os/Handler;
+000f: invoke-static {}, android/os/Looper->getMainLooper()Landroid/os/Looper;
+0012: move-result-object v0
+0013: invoke-direct {v4,v0}, android/os/Handler-><init>(Landroid/os/Looper;)V
+0016: new-instance v0, Lz/ji;
+0018: const/16 v1, #11
+001a: invoke-direct {v0,v1,v2,v3}, z/ji-><init>(ILjava/lang/Object;Ljava/lang/Object;)V
+001d: invoke-virtual {v4,v0}, android/os/Handler->post(Ljava/lang/Runnable;)Z
+0020: return-void 
+0021: invoke-virtual {v2,v3}, z/Y3->aatfw(Landroid/content/Intent;)V
+0024: return-void 
+
+### z/Y3->onActivitySaveInstanceState(Landroid/app/Activity;Landroid/os/Bundle;)V  [insns=0x5b330 units=1 gap=1 bad=0]
+0000: return-void 
+
+### z/Y3->onActivityDestroyed(Landroid/app/Activity;)V  [insns=0x5b332 units=1 gap=1 bad=0]
+0000: return-void 
+
+### z/Y3->onActivityStopped(Landroid/app/Activity;)V  [insns=0x5b334 units=1 gap=1 bad=0]
+0000: return-void 
+
+### z/Y3->onActivityStarted(Landroid/app/Activity;)V  [insns=0x5b336 units=1 gap=1 bad=0]
+0000: return-void 
+

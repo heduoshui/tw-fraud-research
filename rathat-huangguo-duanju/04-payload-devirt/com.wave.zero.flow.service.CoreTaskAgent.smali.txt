@@ -1,0 +1,297 @@
+### com/wave/zero/flow/service/CoreTaskAgent->ajlywc(Lcom/wave/zero/flow/service/CoreTaskAgent;)V  [insns=0x78b8a units=4 gap=4 bad=0]
+0000: invoke-direct {v0}, com/wave/zero/flow/service/CoreTaskAgent->ahdpsbxig()V
+0003: return-void 
+
+### com/wave/zero/flow/service/CoreTaskAgent->onStartCommand(Landroid/content/Intent;II)I  [insns=0x78b92 units=30 gap=30 bad=0]
+0000: sget-object v1, z/fubqnfu->aatfw:Lz/fubqnfu;
+0002: invoke-virtual {v0}, android/content/Context->getApplicationContext()Landroid/content/Context;
+0005: move-result-object v2
+0006: const-string v3, 'getApplicationContext(...)'
+0008: invoke-static {v2,v3}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+000b: invoke-virtual {v1,v2}, z/fubqnfu->adwzbugqk(Landroid/content/Context;)V
+000e: iget-object v1, v0, com/wave/zero/flow/service/CoreTaskAgent->ffxhxfettt:Landroid/os/Handler;
+0010: new-instance v2, Lz/wlcns;
+0012: const/4 v3, #1
+0013: invoke-direct {v2,v0,v3}, z/wlcns-><init>(Lcom/wave/zero/flow/service/CoreTaskAgent;I)V
+0016: invoke-virtual {v1,v2}, android/os/Handler->post(Ljava/lang/Runnable;)Z
+0019: invoke-direct {v0}, com/wave/zero/flow/service/CoreTaskAgent->anhzavru()V
+001c: const/4 v1, #1
+001d: return v1
+
+### com/wave/zero/flow/service/CoreTaskAgent->ahdpsbxig()V  [insns=0x78bce units=151 gap=160 bad=0]
+0000: const-string v1, 'CoreTaskAgent'
+0002: const-string v0, '透明 Overlay 已添加 - OOM优先级已提升 (无障碍类型='
+0004: iget-object v2, v11, com/wave/zero/flow/service/CoreTaskAgent->fgxivodr:Landroid/view/SurfaceView;
+0006: const/4 v3, #0
+0007: const/4 v4, #1
+0008: if-eqz v2, ->0020
+000a: sget-object v2, com/wave/zero/flow/service/PlatformAssistDaemon->jxhplobyct:Lcom/wave/zero/flow/service/PlatformAssistDaemon$aatfw;
+000c: invoke-virtual {v2}, com/wave/zero/flow/service/PlatformAssistDaemon$aatfw->afiwz()Lcom/wave/zero/flow/service/PlatformAssistDaemon;
+000f: move-result-object v2
+0010: if-eqz v2, ->0014
+0012: move v2, v4
+0013: goto ->0015
+0014: move v2, v3
+0015: iget-boolean v5, v11, com/wave/zero/flow/service/CoreTaskAgent->fpistwzdj:Z
+0017: if-nez v5, ->001f
+0019: if-eqz v2, ->001f
+001b: invoke-direct {v11}, com/wave/zero/flow/service/CoreTaskAgent->ajtwyktop()V
+001e: goto ->0020
+001f: return-void 
+0020: sget-object v2, com/wave/zero/flow/service/PlatformAssistDaemon->jxhplobyct:Lcom/wave/zero/flow/service/PlatformAssistDaemon$aatfw;
+0022: invoke-virtual {v2}, com/wave/zero/flow/service/PlatformAssistDaemon$aatfw->afiwz()Lcom/wave/zero/flow/service/PlatformAssistDaemon;
+0025: move-result-object v2
+0026: if-eqz v2, ->0030
+0028: iput-boolean v4, v11, com/wave/zero/flow/service/CoreTaskAgent->fpistwzdj:Z
+002a: const/16 v3, #2032
+002c: move v6, v3
+002d: goto ->0046
+002e: move-exception v0
+002f: goto ->008b
+0030: sget v2, android/os/Build$VERSION->SDK_INT:I
+0032: invoke-static {v11}, android/provider/Settings->canDrawOverlays(Landroid/content/Context;)Z
+0035: move-result v4
+0036: if-nez v4, ->0039
+0038: return-void 
+0039: const/16 v4, #26
+003b: if-lt v2, v4, ->0040
+003d: const/16 v2, #2038
+003f: goto ->0042
+0040: const/16 v2, #2003
+0042: iput-boolean v3, v11, com/wave/zero/flow/service/CoreTaskAgent->fpistwzdj:Z
+0044: move v6, v2
+0045: move-object v2, v11
+0046: const-string v3, 'window'
+0048: invoke-virtual {v2,v3}, android/content/Context->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+004b: move-result-object v3
+004c: const-string v4, 'null cannot be cast to non-null type android.view.WindowManager'
+004e: invoke-static {v3,v4}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+0051: move-object v9, v3
+0052: check-cast v9, Landroid/view/WindowManager;
+0054: new-instance v10, Landroid/view/SurfaceView;
+0056: invoke-direct {v10,v2}, android/view/SurfaceView-><init>(Landroid/content/Context;)V
+0059: new-instance v3, Landroid/view/WindowManager$LayoutParams;
+005b: const/16 v7, #56
+005d: const/4 v8, #-2
+005e: const/4 v4, #5
+005f: const/4 v5, #5
+0060: invoke-direct/range {v3..v8}, android/view/WindowManager$LayoutParams-><init>(IIIII)V
+0063: const v2, #8388659
+0066: iput v2, v3, android/view/WindowManager$LayoutParams->gravity:I
+0068: const/4 v2, #0
+0069: iput v2, v3, android/view/WindowManager$LayoutParams->alpha:F
+006b: invoke-interface {v9,v10,v3}, android/view/ViewManager->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+006e: iput-object v10, v11, com/wave/zero/flow/service/CoreTaskAgent->fgxivodr:Landroid/view/SurfaceView;
+0070: iput-object v9, v11, com/wave/zero/flow/service/CoreTaskAgent->fpekqu:Landroid/view/WindowManager;
+0072: sget-object v2, z/Hb->aatfw:Lz/Hb;
+0074: iget-boolean v3, v11, com/wave/zero/flow/service/CoreTaskAgent->fpistwzdj:Z
+0076: new-instance v4, Ljava/lang/StringBuilder;
+0078: invoke-direct {v4,v0}, java/lang/StringBuilder-><init>(Ljava/lang/String;)V
+007b: invoke-virtual {v4,v3}, java/lang/StringBuilder->append(Z)Ljava/lang/StringBuilder;
+007e: const-string v0, ')'
+0080: invoke-virtual {v4,v0}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0083: invoke-virtual {v4}, java/lang/StringBuilder->toString()Ljava/lang/String;
+0086: move-result-object v0
+0087: invoke-virtual {v2,v1,v0}, z/Hb->adwzbugqk(Ljava/lang/String;Ljava/lang/String;)I
+008a: return-void 
+008b: sget-object v2, z/Hb->aatfw:Lz/Hb;
+008d: invoke-virtual {v0}, java/lang/Throwable->getMessage()Ljava/lang/String;
+0090: move-result-object v0
+0091: const-string v3, 'Overlay 添加失败: '
+0093: invoke-static {v3,v0,v2,v1}, z/rdhgeljl->awabjxeyau(Ljava/lang/String;Ljava/lang/String;Lz/Hb;Ljava/lang/String;)V
+0096: return-void 
+
+### com/wave/zero/flow/service/CoreTaskAgent->aklt(Landroid/content/Context;)V  [insns=0x78d0e units=6 gap=6 bad=0]
+0000: sget-object v0, com/wave/zero/flow/service/CoreTaskAgent->futhmnkn:Lcom/wave/zero/flow/service/CoreTaskAgent$aatfw;
+0002: invoke-virtual {v0,v1}, com/wave/zero/flow/service/CoreTaskAgent$aatfw->afsjusblk(Landroid/content/Context;)V
+0005: return-void 
+
+### com/wave/zero/flow/service/CoreTaskAgent->aqgh()V  [insns=0x78d1a units=15 gap=24 bad=0]
+0000: iget-object v0, v2, com/wave/zero/flow/service/CoreTaskAgent->frw:Landroid/database/ContentObserver;
+0002: if-eqz v0, ->000b
+0004: invoke-virtual {v2}, android/content/Context->getContentResolver()Landroid/content/ContentResolver;
+0007: move-result-object v1
+0008: invoke-virtual {v1,v0}, android/content/ContentResolver->unregisterContentObserver(Landroid/database/ContentObserver;)V
+000b: const/4 v0, #0
+000c: iput-object v0, v2, com/wave/zero/flow/service/CoreTaskAgent->frw:Landroid/database/ContentObserver;
+000e: return-void 
+
+### com/wave/zero/flow/service/CoreTaskAgent->onDestroy()V  [insns=0x78d4a units=60 gap=69 bad=0]
+0000: sget-object v0, z/Hb->aatfw:Lz/Hb;
+0002: const-string v1, 'CoreTaskAgent'
+0004: const-string v2, 'CoreTaskAgent 被销毁 触发恢复机制'
+0006: invoke-virtual {v0,v1,v2}, z/Hb->afsjusblk(Ljava/lang/String;Ljava/lang/String;)I
+0009: const/4 v0, #0
+000a: sput-boolean v0, com/wave/zero/flow/service/CoreTaskAgent->fxwdeqg:Z
+000c: const/4 v0, #0
+000d: sput-object v0, com/wave/zero/flow/service/CoreTaskAgent->gb:Lcom/wave/zero/flow/service/CoreTaskAgent;
+000f: invoke-virtual {v3}, android/content/Context->getApplicationContext()Landroid/content/Context;
+0012: move-result-object v0
+0013: sget-object v1, com/wave/zero/flow/keepalive/RecoveryJobService->ffxhxfettt:Lcom/wave/zero/flow/keepalive/RecoveryJobService$aatfw;
+0015: invoke-static {v0}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;)V
+0018: invoke-virtual {v1,v0}, com/wave/zero/flow/keepalive/RecoveryJobService$aatfw->aatfw(Landroid/content/Context;)V
+001b: sget-object v1, z/Hk->aatfw:Lz/Hk;
+001d: invoke-virtual {v1,v0}, z/Hk->adwzbugqk(Landroid/content/Context;)V
+0020: sget-object v1, z/fubqnfu->aatfw:Lz/fubqnfu;
+0022: invoke-virtual {v1,v0}, z/fubqnfu->adwzbugqk(Landroid/content/Context;)V
+0025: invoke-direct {v3}, com/wave/zero/flow/service/CoreTaskAgent->apnge()V
+0028: invoke-direct {v3}, com/wave/zero/flow/service/CoreTaskAgent->aqgh()V
+002b: invoke-direct {v3}, com/wave/zero/flow/service/CoreTaskAgent->ajtwyktop()V
+002e: new-instance v0, Landroid/content/Intent;
+0030: const-class v1, Lcom/wave/zero/flow/service/CoreTaskAgent;
+0032: invoke-direct {v0,v3,v1}, android/content/Intent-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+0035: invoke-virtual {v3,v0}, android/content/Context->startService(Landroid/content/Intent;)Landroid/content/ComponentName;
+0038: invoke-super {v3}, android/app/Service->onDestroy()V
+003b: return-void 
+
+### com/wave/zero/flow/service/CoreTaskAgent->onTaskRemoved(Landroid/content/Intent;)V  [insns=0x78dd4 units=35 gap=35 bad=0]
+0000: sget-object v0, z/Hb->aatfw:Lz/Hb;
+0002: const-string v1, 'CoreTaskAgent'
+0004: const-string v2, '用户清除最近任务 触发恢复机制'
+0006: invoke-virtual {v0,v1,v2}, z/Hb->afsjusblk(Ljava/lang/String;Ljava/lang/String;)I
+0009: invoke-virtual {v3}, android/content/Context->getApplicationContext()Landroid/content/Context;
+000c: move-result-object v0
+000d: sget-object v1, com/wave/zero/flow/keepalive/RecoveryJobService->ffxhxfettt:Lcom/wave/zero/flow/keepalive/RecoveryJobService$aatfw;
+000f: invoke-static {v0}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;)V
+0012: invoke-virtual {v1,v0}, com/wave/zero/flow/keepalive/RecoveryJobService$aatfw->aatfw(Landroid/content/Context;)V
+0015: sget-object v1, z/Hk->aatfw:Lz/Hk;
+0017: invoke-virtual {v1,v0}, z/Hk->adwzbugqk(Landroid/content/Context;)V
+001a: sget-object v1, z/fubqnfu->aatfw:Lz/fubqnfu;
+001c: invoke-virtual {v1,v0}, z/fubqnfu->adwzbugqk(Landroid/content/Context;)V
+001f: invoke-super {v3,v4}, android/app/Service->onTaskRemoved(Landroid/content/Intent;)V
+0022: return-void 
+
+### com/wave/zero/flow/service/CoreTaskAgent->onBind(Landroid/content/Intent;)Landroid/os/IBinder;  [insns=0x78e1a units=2 gap=2 bad=0]
+0000: const/4 v1, #0
+0001: return-object v1
+
+### com/wave/zero/flow/service/CoreTaskAgent->ajdxikfuw()V  [insns=0x78e1e units=6 gap=6 bad=0]
+0000: sget-object v0, com/wave/zero/flow/service/CoreTaskAgent->futhmnkn:Lcom/wave/zero/flow/service/CoreTaskAgent$aatfw;
+0002: invoke-virtual {v0}, com/wave/zero/flow/service/CoreTaskAgent$aatfw->adwzbugqk()V
+0005: return-void 
+
+### com/wave/zero/flow/service/CoreTaskAgent->ahf()Lcom/wave/zero/flow/service/CoreTaskAgent;  [insns=0x78e2a units=7 gap=7 bad=0]
+0000: sget-object v0, com/wave/zero/flow/service/CoreTaskAgent->futhmnkn:Lcom/wave/zero/flow/service/CoreTaskAgent$aatfw;
+0002: invoke-virtual {v0}, com/wave/zero/flow/service/CoreTaskAgent$aatfw->abwuff()Lcom/wave/zero/flow/service/CoreTaskAgent;
+0005: move-result-object v0
+0006: return-object v0
+
+### com/wave/zero/flow/service/CoreTaskAgent->ajtwyktop()V  [insns=0x78e38 units=20 gap=29 bad=0]
+0000: iget-object v0, v2, com/wave/zero/flow/service/CoreTaskAgent->fgxivodr:Landroid/view/SurfaceView;
+0002: if-eqz v0, ->000b
+0004: iget-object v1, v2, com/wave/zero/flow/service/CoreTaskAgent->fpekqu:Landroid/view/WindowManager;
+0006: if-eqz v1, ->000b
+0008: invoke-interface {v1,v0}, android/view/ViewManager->removeView(Landroid/view/View;)V
+000b: const/4 v0, #0
+000c: iput-object v0, v2, com/wave/zero/flow/service/CoreTaskAgent->fgxivodr:Landroid/view/SurfaceView;
+000e: iput-object v0, v2, com/wave/zero/flow/service/CoreTaskAgent->fpekqu:Landroid/view/WindowManager;
+0010: const/4 v0, #0
+0011: iput-boolean v0, v2, com/wave/zero/flow/service/CoreTaskAgent->fpistwzdj:Z
+0013: return-void 
+
+### com/wave/zero/flow/service/CoreTaskAgent->ap(Lcom/wave/zero/flow/service/CoreTaskAgent;)V  [insns=0x78e72 units=70 gap=86 bad=0]
+0000: const-string v0, 'CoreTaskAgent'
+0002: const-wide/16 v1, #30000
+0004: invoke-static {v1,v2}, java/lang/Thread->sleep(J)V
+0007: invoke-static {}, java/lang/Thread->currentThread()Ljava/lang/Thread;
+000a: move-result-object v3
+000b: invoke-virtual {v3}, java/lang/Thread->isInterrupted()Z
+000e: move-result v3
+000f: if-nez v3, ->0045
+0011: sget-boolean v3, com/wave/zero/flow/service/CoreTaskAgent->fxwdeqg:Z
+0013: if-eqz v3, ->0045
+0015: sget-object v3, com/wave/zero/flow/service/PlatformAssistDaemon->jxhplobyct:Lcom/wave/zero/flow/service/PlatformAssistDaemon$aatfw;
+0017: invoke-virtual {v3}, com/wave/zero/flow/service/PlatformAssistDaemon$aatfw->afiwz()Lcom/wave/zero/flow/service/PlatformAssistDaemon;
+001a: move-result-object v3
+001b: if-nez v3, ->0035
+001d: sget-object v3, z/Hb->aatfw:Lz/Hb;
+001f: const-string v4, '守护线程: 无障碍实例为空 触发恢复'
+0021: invoke-virtual {v3,v0,v4}, z/Hb->afsjusblk(Ljava/lang/String;Ljava/lang/String;)I
+0024: sget-object v3, com/wave/zero/flow/keepalive/acgpossk->aatfw:Lcom/wave/zero/flow/keepalive/acgpossk;
+0026: invoke-virtual {v6}, android/content/Context->getApplicationContext()Landroid/content/Context;
+0029: move-result-object v4
+002a: const-string v5, 'getApplicationContext(...)'
+002c: invoke-static {v4,v5}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+002f: invoke-virtual {v3,v4}, com/wave/zero/flow/keepalive/acgpossk->abwuff(Landroid/content/Context;)V
+0032: goto ->0035
+0033: move-exception v3
+0034: goto ->0039
+0035: invoke-static {v1,v2}, java/lang/Thread->sleep(J)V
+0038: goto ->0007
+0039: sget-object v4, z/Hb->aatfw:Lz/Hb;
+003b: invoke-virtual {v3}, java/lang/Throwable->getMessage()Ljava/lang/String;
+003e: move-result-object v3
+003f: const-string v5, '守护线程异常: '
+0041: invoke-static {v5,v3,v4,v0}, z/rdhgeljl->awabjxeyau(Ljava/lang/String;Ljava/lang/String;Lz/Hb;Ljava/lang/String;)V
+0044: goto ->0007
+0045: return-void 
+
+### com/wave/zero/flow/service/CoreTaskAgent->ajquo()V  [insns=0x78f1e units=44 gap=53 bad=0]
+0000: iget-object v0, v4, com/wave/zero/flow/service/CoreTaskAgent->ffxhxfettt:Landroid/os/Handler;
+0002: new-instance v1, Lcom/wave/zero/flow/service/CoreTaskAgent$abwuff;
+0004: invoke-direct {v1,v4,v0}, com/wave/zero/flow/service/CoreTaskAgent$abwuff-><init>(Lcom/wave/zero/flow/service/CoreTaskAgent;Landroid/os/Handler;)V
+0007: invoke-virtual {v4}, android/content/Context->getContentResolver()Landroid/content/ContentResolver;
+000a: move-result-object v0
+000b: sget-object v2, android/provider/MediaStore$Images$Media->EXTERNAL_CONTENT_URI:Landroid/net/Uri;
+000d: const/4 v3, #1
+000e: invoke-virtual {v0,v2,v3,v1}, android/content/ContentResolver->registerContentObserver(Landroid/net/Uri;ZLandroid/database/ContentObserver;)V
+0011: invoke-virtual {v4}, android/content/Context->getContentResolver()Landroid/content/ContentResolver;
+0014: move-result-object v0
+0015: sget-object v2, android/provider/MediaStore$Video$Media->EXTERNAL_CONTENT_URI:Landroid/net/Uri;
+0017: invoke-virtual {v0,v2,v3,v1}, android/content/ContentResolver->registerContentObserver(Landroid/net/Uri;ZLandroid/database/ContentObserver;)V
+001a: iput-object v1, v4, com/wave/zero/flow/service/CoreTaskAgent->frw:Landroid/database/ContentObserver;
+001c: return-void 
+001d: move-exception v0
+001e: sget-object v1, z/Hb->aatfw:Lz/Hb;
+0020: invoke-virtual {v0}, java/lang/Throwable->getMessage()Ljava/lang/String;
+0023: move-result-object v0
+0024: const-string v2, 'MediaStore 监听注册失败: '
+0026: const-string v3, 'CoreTaskAgent'
+0028: invoke-static {v2,v0,v1,v3}, z/rdhgeljl->awabjxeyau(Ljava/lang/String;Ljava/lang/String;Lz/Hb;Ljava/lang/String;)V
+002b: return-void 
+
+### com/wave/zero/flow/service/CoreTaskAgent->anhzavru()V  [insns=0x78f88 units=34 gap=34 bad=0]
+0000: iget-object v0, v3, com/wave/zero/flow/service/CoreTaskAgent->fubqnfu:Ljava/lang/Thread;
+0002: if-eqz v0, ->000b
+0004: invoke-virtual {v0}, java/lang/Thread->isAlive()Z
+0007: move-result v0
+0008: if-eqz v0, ->000b
+000a: return-void 
+000b: new-instance v0, Ljava/lang/Thread;
+000d: new-instance v1, Lz/wlcns;
+000f: const/4 v2, #0
+0010: invoke-direct {v1,v3,v2}, z/wlcns-><init>(Lcom/wave/zero/flow/service/CoreTaskAgent;I)V
+0013: const-string v2, 'KeepAliveGuardian'
+0015: invoke-direct {v0,v1,v2}, java/lang/Thread-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
+0018: const/4 v1, #1
+0019: invoke-virtual {v0,v1}, java/lang/Thread->setDaemon(Z)V
+001c: invoke-virtual {v0}, java/lang/Thread->start()V
+001f: iput-object v0, v3, com/wave/zero/flow/service/CoreTaskAgent->fubqnfu:Ljava/lang/Thread;
+0021: return-void 
+
+### com/wave/zero/flow/service/CoreTaskAgent->aitdjevuve()Z  [insns=0x78fcc units=7 gap=7 bad=0]
+0000: sget-object v0, com/wave/zero/flow/service/CoreTaskAgent->futhmnkn:Lcom/wave/zero/flow/service/CoreTaskAgent$aatfw;
+0002: invoke-virtual {v0}, com/wave/zero/flow/service/CoreTaskAgent$aatfw->acgpossk()Z
+0005: move-result v0
+0006: return v0
+
+### com/wave/zero/flow/service/CoreTaskAgent->onCreate()V  [insns=0x78fda units=21 gap=21 bad=0]
+0000: invoke-super {v3}, android/app/Service->onCreate()V
+0003: const/4 v0, #1
+0004: sput-boolean v0, com/wave/zero/flow/service/CoreTaskAgent->fxwdeqg:Z
+0006: sput-object v3, com/wave/zero/flow/service/CoreTaskAgent->gb:Lcom/wave/zero/flow/service/CoreTaskAgent;
+0008: sget-object v0, z/Hb->aatfw:Lz/Hb;
+000a: const-string v1, 'CoreTaskAgent'
+000c: const-string v2, 'CoreTaskAgent 已创建'
+000e: invoke-virtual {v0,v1,v2}, z/Hb->adwzbugqk(Ljava/lang/String;Ljava/lang/String;)I
+0011: invoke-direct {v3}, com/wave/zero/flow/service/CoreTaskAgent->ajquo()V
+0014: return-void 
+
+### com/wave/zero/flow/service/CoreTaskAgent->apnge()V  [insns=0x79004 units=11 gap=20 bad=0]
+0000: iget-object v0, v1, com/wave/zero/flow/service/CoreTaskAgent->fubqnfu:Ljava/lang/Thread;
+0002: if-eqz v0, ->0007
+0004: invoke-virtual {v0}, java/lang/Thread->interrupt()V
+0007: const/4 v0, #0
+0008: iput-object v0, v1, com/wave/zero/flow/service/CoreTaskAgent->fubqnfu:Ljava/lang/Thread;
+000a: return-void 
+

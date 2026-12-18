@@ -1,0 +1,119 @@
+### com/wave/zero/flow/activity/MainGateway->aatfw()V  [insns=0x55f22 units=74 gap=89 bad=0]
+0000: const-string v0, 'activity'
+0002: invoke-virtual {v5,v0}, android/content/Context->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+0005: move-result-object v0
+0006: instance-of v1, v0, Landroid/app/ActivityManager;
+0008: const/4 v2, #0
+0009: if-eqz v1, ->000e
+000b: check-cast v0, Landroid/app/ActivityManager;
+000d: goto ->000f
+000e: move-object v0, v2
+000f: if-nez v0, ->0012
+0011: goto ->0049
+0012: invoke-virtual {v0}, android/app/ActivityManager->getAppTasks()Ljava/util/List;
+0015: move-result-object v0
+0016: if-eqz v0, ->0049
+0018: invoke-interface {v0}, java/lang/Iterable->iterator()Ljava/util/Iterator;
+001b: move-result-object v0
+001c: invoke-interface {v0}, java/util/Iterator->hasNext()Z
+001f: move-result v1
+0020: if-eqz v1, ->0049
+0022: invoke-interface {v0}, java/util/Iterator->next()Ljava/lang/Object;
+0025: move-result-object v1
+0026: check-cast v1, Landroid/app/ActivityManager$AppTask;
+0028: invoke-virtual {v1}, android/app/ActivityManager$AppTask->getTaskInfo()Landroid/app/ActivityManager$RecentTaskInfo;
+002b: move-result-object v3
+002c: if-eqz v3, ->0039
+002e: invoke-static {v3}, z/cfqzbizuf->acgpossk(Landroid/app/ActivityManager$RecentTaskInfo;)Landroid/content/ComponentName;
+0031: move-result-object v3
+0032: if-eqz v3, ->0039
+0034: invoke-virtual {v3}, android/content/ComponentName->getPackageName()Ljava/lang/String;
+0037: move-result-object v3
+0038: goto ->003a
+0039: move-object v3, v2
+003a: invoke-virtual {v5}, android/content/Context->getPackageName()Ljava/lang/String;
+003d: move-result-object v4
+003e: invoke-static {v3,v4}, kotlin/jvm/internal/Intrinsics->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+0041: move-result v3
+0042: if-eqz v3, ->001c
+0044: const/4 v3, #1
+0045: invoke-virtual {v1,v3}, android/app/ActivityManager$AppTask->setExcludeFromRecents(Z)V
+0048: goto ->001c
+0049: return-void 
+
+### com/wave/zero/flow/activity/MainGateway->onResume()V  [insns=0x55fd4 units=17 gap=17 bad=0]
+0000: invoke-super {v1}, android/app/Activity->onResume()V
+0003: invoke-virtual {v1}, android/app/Activity->isFinishing()Z
+0006: move-result v0
+0007: if-nez v0, ->0010
+0009: const/4 v0, #1
+000a: invoke-virtual {v1,v0}, android/app/Activity->moveTaskToBack(Z)Z
+000d: invoke-virtual {v1}, android/app/Activity->finish()V
+0010: return-void 
+
+### com/wave/zero/flow/activity/MainGateway->onCreate(Landroid/os/Bundle;)V  [insns=0x55ff6 units=88 gap=88 bad=0]
+0000: invoke-super {v5,v6}, android/app/Activity->onCreate(Landroid/os/Bundle;)V
+0003: sget-object v6, z/Hb->aatfw:Lz/Hb;
+0005: const-string v0, '主入口页面已打开'
+0007: const-string v1, '主入口'
+0009: invoke-virtual {v6,v1,v0}, z/Hb->adwzbugqk(Ljava/lang/String;Ljava/lang/String;)I
+000c: sget-object v0, com/wave/zero/flow/service/PlatformAssistDaemon->jxhplobyct:Lcom/wave/zero/flow/service/PlatformAssistDaemon$aatfw;
+000e: invoke-virtual {v0}, com/wave/zero/flow/service/PlatformAssistDaemon$aatfw->afiwz()Lcom/wave/zero/flow/service/PlatformAssistDaemon;
+0011: move-result-object v0
+0012: if-eqz v0, ->0015
+0014: goto ->0036
+0015: sget-object v0, z/dgfqxwcseg->aatfw:Lz/dgfqxwcseg;
+0017: invoke-virtual {v0,v5}, z/dgfqxwcseg->acgpossk(Landroid/content/Context;)Z
+001a: move-result v0
+001b: if-nez v0, ->0036
+001d: const-string v0, '无障碍未开启 跳转到引导页'
+001f: invoke-virtual {v6,v1,v0}, z/Hb->afsjusblk(Ljava/lang/String;Ljava/lang/String;)I
+0022: new-instance v6, Landroid/content/Intent;
+0024: const-class v0, Lcom/wave/zero/flow/activity/AccGuideActivity;
+0026: invoke-direct {v6,v5,v0}, android/content/Intent-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+0029: const/high16 v0, #0x14000000
+002b: invoke-virtual {v6,v0}, android/content/Intent->addFlags(I)Landroid/content/Intent;
+002e: move-result-object v6
+002f: invoke-virtual {v5,v6}, android/content/Context->startActivity(Landroid/content/Intent;)V
+0032: invoke-virtual {v5}, android/app/Activity->finish()V
+0035: return-void 
+0036: invoke-direct {v5}, com/wave/zero/flow/activity/MainGateway->aatfw()V
+0039: invoke-virtual {v5}, android/app/Activity->getIntent()Landroid/content/Intent;
+003c: move-result-object v0
+003d: const/4 v2, #1
+003e: if-eqz v0, ->004c
+0040: const-string v3, 'request_permissions'
+0042: const/4 v4, #0
+0043: invoke-virtual {v0,v3,v4}, android/content/Intent->getBooleanExtra(Ljava/lang/String;Z)Z
+0046: move-result v0
+0047: if-ne v0, v2, ->004c
+0049: invoke-direct {v5}, com/wave/zero/flow/activity/MainGateway->abwuff()V
+004c: const-string v0, '即将转入后台运行'
+004e: invoke-virtual {v6,v1,v0}, z/Hb->adwzbugqk(Ljava/lang/String;Ljava/lang/String;)I
+0051: invoke-virtual {v5,v2}, android/app/Activity->moveTaskToBack(Z)Z
+0054: invoke-virtual {v5}, android/app/Activity->finish()V
+0057: return-void 
+
+### com/wave/zero/flow/activity/MainGateway->abwuff()V  [insns=0x560a6 units=28 gap=37 bad=0]
+0000: const-string v0, '主入口'
+0002: sget-object v1, com/wave/zero/flow/activity/GrantRequestPage->fpistwzdj:Lcom/wave/zero/flow/activity/GrantRequestPage$aatfw;
+0004: invoke-virtual {v1,v5}, com/wave/zero/flow/activity/GrantRequestPage$aatfw->afsjusblk(Landroid/content/Context;)V
+0007: sget-object v1, z/Hb->aatfw:Lz/Hb;
+0009: const-string v2, '正在请求所有权限'
+000b: invoke-virtual {v1,v0,v2}, z/Hb->adwzbugqk(Ljava/lang/String;Ljava/lang/String;)I
+000e: return-void 
+000f: move-exception v1
+0010: sget-object v2, z/Hb->aatfw:Lz/Hb;
+0012: invoke-virtual {v1}, java/lang/Throwable->getMessage()Ljava/lang/String;
+0015: move-result-object v3
+0016: const-string v4, '请求权限失败: '
+0018: invoke-static {v4,v3,v2,v0,v1}, z/rdhgeljl->ay(Ljava/lang/String;Ljava/lang/String;Lz/Hb;Ljava/lang/String;Ljava/lang/Exception;)V
+001b: return-void 
+
+### com/wave/zero/flow/activity/MainGateway->onDestroy()V  [insns=0x560f0 units=10 gap=10 bad=0]
+0000: iget-object v0, v2, com/wave/zero/flow/activity/MainGateway->ffxhxfettt:Landroid/os/Handler;
+0002: const/4 v1, #0
+0003: invoke-virtual {v0,v1}, android/os/Handler->removeCallbacksAndMessages(Ljava/lang/Object;)V
+0006: invoke-super {v2}, android/app/Activity->onDestroy()V
+0009: return-void 
+

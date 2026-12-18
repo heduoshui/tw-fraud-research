@@ -1,0 +1,13 @@
+### z/Qj->afiwz(Ljava/lang/Object;)V  [insns=0x7fd4e units=23 gap=23 bad=0]
+0000: check-cast v3, Ljava/lang/Void;
+0002: iget-object v3, v2, z/Qj->ffxhxfettt:Landroid/content/Context;
+0004: invoke-static {v3}, z/Yh->awabjxeyau(Landroid/content/Context;)Landroid/content/SharedPreferences;
+0007: move-result-object v3
+0008: invoke-interface {v3}, android/content/SharedPreferences->edit()Landroid/content/SharedPreferences$Editor;
+000b: move-result-object v3
+000c: const-string v0, 'proxy_retention'
+000e: iget-boolean v1, v2, z/Qj->fgxivodr:Z
+0010: invoke-interface {v3,v0,v1}, android/content/SharedPreferences$Editor->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
+0013: invoke-interface {v3}, android/content/SharedPreferences$Editor->apply()V
+0016: return-void 
+

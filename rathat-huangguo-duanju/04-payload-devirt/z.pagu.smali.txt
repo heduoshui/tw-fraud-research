@@ -1,0 +1,337 @@
+### z/pagu->afsjusblk()Lkotlin/jvm/functions/Function2;  [insns=0x87608 units=3 gap=3 bad=0]
+0000: iget-object v0, v1, z/pagu->afsjusblk:Lkotlin/jvm/functions/Function2;
+0002: return-object v0
+
+### z/pagu->agdkcbl()Lkotlinx/coroutines/CoroutineScope;  [insns=0x8760e units=3 gap=3 bad=0]
+0000: iget-object v0, v1, z/pagu->acgpossk:Lkotlinx/coroutines/CoroutineScope;
+0002: return-object v0
+
+### z/pagu->aatfw()V  [insns=0x87614 units=11 gap=11 bad=0]
+0000: iget-object v0, v3, z/pagu->acgpossk:Lkotlinx/coroutines/CoroutineScope;
+0002: const/4 v1, #0
+0003: const/4 v2, #1
+0004: invoke-static {v0,v1,v2,v1}, kotlinx/coroutines/CoroutineScopeKt->cancel$default(Lkotlinx/coroutines/CoroutineScope;Ljava/util/concurrent/CancellationException;ILjava/lang/Object;)V
+0007: const/4 v0, #0
+0008: iput-boolean v0, v3, z/pagu->adwzbugqk:Z
+000a: return-void 
+
+### z/pagu->aitdjevuve()Z  [insns=0x8762a units=3 gap=3 bad=0]
+0000: iget-boolean v0, v1, z/pagu->adwzbugqk:Z
+0002: return v0
+
+### z/pagu->acgpossk()Landroid/content/Context;  [insns=0x87630 units=3 gap=3 bad=0]
+0000: iget-object v0, v1, z/pagu->abwuff:Landroid/content/Context;
+0002: return-object v0
+
+### z/pagu->awabjxeyau(Ljava/util/List;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;  [insns=0x87636 units=141 gap=141 bad=0]
+0000: instance-of v0, v15, Lz/pagu$adwzbugqk;
+0002: if-eqz v0, ->0013
+0004: move-object v0, v15
+0005: check-cast v0, Lz/pagu$adwzbugqk;
+0007: iget v1, v0, z/pagu$adwzbugqk->fubqnfu:I
+0009: const/high16 v2, #0x80000000
+000b: and-int v3, v1, v2
+000d: if-eqz v3, ->0013
+000f: sub-int/2addr v1, v2
+0010: iput v1, v0, z/pagu$adwzbugqk->fubqnfu:I
+0012: goto ->0018
+0013: new-instance v0, Lz/pagu$adwzbugqk;
+0015: invoke-direct {v0,v11,v15}, z/pagu$adwzbugqk-><init>(Lz/pagu;Lkotlin/coroutines/Continuation;)V
+0018: iget-object v15, v0, z/pagu$adwzbugqk->frw:Ljava/lang/Object;
+001a: invoke-static {}, kotlin/coroutines/intrinsics/IntrinsicsKt->getCOROUTINE_SUSPENDED()Ljava/lang/Object;
+001d: move-result-object v1
+001e: iget v2, v0, z/pagu$adwzbugqk->fubqnfu:I
+0020: const/4 v3, #2
+0021: const/4 v4, #1
+0022: if-eqz v2, ->0041
+0024: if-eq v2, v4, ->0031
+0026: if-ne v2, v3, ->0029
+0028: goto ->0031
+0029: new-instance v12, Ljava/lang/IllegalStateException;
+002b: const-string v13, "call to 'resume' before 'invoke' with coroutine"
+002d: invoke-direct {v12,v13}, java/lang/IllegalStateException-><init>(Ljava/lang/String;)V
+0030: throw v12
+0031: iget-wide v12, v0, z/pagu$adwzbugqk->fpistwzdj:J
+0033: iget-wide v5, v0, z/pagu$adwzbugqk->fpekqu:J
+0035: iget-object v14, v0, z/pagu$adwzbugqk->fgxivodr:Ljava/lang/Object;
+0037: check-cast v14, Ljava/util/List;
+0039: iget-object v2, v0, z/pagu$adwzbugqk->ffxhxfettt:Ljava/lang/Object;
+003b: check-cast v2, Lz/pagu;
+003d: invoke-static {v15}, kotlin/ResultKt->throwOnFailure(Ljava/lang/Object;)V
+0040: goto ->004d
+0041: invoke-static {v15}, kotlin/ResultKt->throwOnFailure(Ljava/lang/Object;)V
+0044: invoke-static {}, java/lang/System->currentTimeMillis()J
+0047: move-result-wide v5
+0048: move-wide v9, v13
+0049: move-object v14, v12
+004a: move-wide v12, v5
+004b: move-wide v5, v9
+004c: move-object v2, v11
+004d: invoke-static {}, java/lang/System->currentTimeMillis()J
+0050: move-result-wide v7
+0051: sub-long/2addr v7, v12
+0052: cmp-long v15, v7, v5
+0054: if-gez v15, ->008b
+0056: invoke-virtual {v2}, z/pagu->afx()Landroid/view/accessibility/AccessibilityNodeInfo;
+0059: move-result-object v15
+005a: if-nez v15, ->006f
+005c: iput-object v2, v0, z/pagu$adwzbugqk->ffxhxfettt:Ljava/lang/Object;
+005e: iput-object v14, v0, z/pagu$adwzbugqk->fgxivodr:Ljava/lang/Object;
+0060: iput-wide v5, v0, z/pagu$adwzbugqk->fpekqu:J
+0062: iput-wide v12, v0, z/pagu$adwzbugqk->fpistwzdj:J
+0064: iput v4, v0, z/pagu$adwzbugqk->fubqnfu:I
+0066: const-wide/16 v7, #300
+0068: invoke-static {v7,v8,v0}, kotlinx/coroutines/DelayKt->delay(JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+006b: move-result-object v15
+006c: if-ne v15, v1, ->004d
+006e: goto ->008a
+006f: sget-object v7, z/rg->aatfw:Lz/rg;
+0071: invoke-virtual {v7,v15,v14}, z/rg->anhzavru(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/util/List;)Landroid/view/accessibility/AccessibilityNodeInfo;
+0074: move-result-object v15
+0075: if-eqz v15, ->0078
+0077: return-object v15
+0078: iput-object v2, v0, z/pagu$adwzbugqk->ffxhxfettt:Ljava/lang/Object;
+007a: iput-object v14, v0, z/pagu$adwzbugqk->fgxivodr:Ljava/lang/Object;
+007c: iput-wide v5, v0, z/pagu$adwzbugqk->fpekqu:J
+007e: iput-wide v12, v0, z/pagu$adwzbugqk->fpistwzdj:J
+0080: iput v3, v0, z/pagu$adwzbugqk->fubqnfu:I
+0082: const-wide/16 v7, #500
+0084: invoke-static {v7,v8,v0}, kotlinx/coroutines/DelayKt->delay(JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+0087: move-result-object v15
+0088: if-ne v15, v1, ->004d
+008a: return-object v1
+008b: const/4 v12, #0
+008c: return-object v12
+
+### z/pagu->ajlywc(Ljava/lang/String;JLkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;  [insns=0x87750 units=17 gap=17 bad=0]
+0000: sget-object v0, z/L6->aatfw:Lz/L6;
+0002: iget-object v1, v8, z/pagu->aatfw:Landroid/accessibilityservice/AccessibilityService;
+0004: invoke-virtual {v8}, z/pagu->ahf()Ljava/lang/String;
+0007: move-result-object v2
+0008: move-object v3, v9
+0009: move-wide v4, v10
+000a: move-object v6, v12
+000b: move-object v7, v13
+000c: invoke-virtual/range {v0..v7}, z/L6->aatfw(Landroid/accessibilityservice/AccessibilityService;Ljava/lang/String;Ljava/lang/String;JLkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+000f: move-result-object v9
+0010: return-object v9
+
+### z/pagu->apnge(JLkotlin/coroutines/Continuation;)Ljava/lang/Object;  [insns=0x87772 units=103 gap=103 bad=0]
+0000: instance-of v0, v13, Lz/pagu$abwuff;
+0002: if-eqz v0, ->0013
+0004: move-object v0, v13
+0005: check-cast v0, Lz/pagu$abwuff;
+0007: iget v1, v0, z/pagu$abwuff->ftrwp:I
+0009: const/high16 v2, #0x80000000
+000b: and-int v3, v1, v2
+000d: if-eqz v3, ->0013
+000f: sub-int/2addr v1, v2
+0010: iput v1, v0, z/pagu$abwuff->ftrwp:I
+0012: goto ->0018
+0013: new-instance v0, Lz/pagu$abwuff;
+0015: invoke-direct {v0,v10,v13}, z/pagu$abwuff-><init>(Lz/pagu;Lkotlin/coroutines/Continuation;)V
+0018: iget-object v13, v0, z/pagu$abwuff->fpistwzdj:Ljava/lang/Object;
+001a: invoke-static {}, kotlin/coroutines/intrinsics/IntrinsicsKt->getCOROUTINE_SUSPENDED()Ljava/lang/Object;
+001d: move-result-object v1
+001e: iget v2, v0, z/pagu$abwuff->ftrwp:I
+0020: const/4 v3, #1
+0021: if-eqz v2, ->0039
+0023: if-ne v2, v3, ->0031
+0025: iget-wide v11, v0, z/pagu$abwuff->fpekqu:J
+0027: iget-wide v4, v0, z/pagu$abwuff->fgxivodr:J
+0029: iget-object v2, v0, z/pagu$abwuff->ffxhxfettt:Ljava/lang/Object;
+002b: check-cast v2, Lz/pagu;
+002d: invoke-static {v13}, kotlin/ResultKt->throwOnFailure(Ljava/lang/Object;)V
+0030: goto ->0044
+0031: new-instance v11, Ljava/lang/IllegalStateException;
+0033: const-string v12, "call to 'resume' before 'invoke' with coroutine"
+0035: invoke-direct {v11,v12}, java/lang/IllegalStateException-><init>(Ljava/lang/String;)V
+0038: throw v11
+0039: invoke-static {v13}, kotlin/ResultKt->throwOnFailure(Ljava/lang/Object;)V
+003c: invoke-static {}, java/lang/System->currentTimeMillis()J
+003f: move-result-wide v4
+0040: move-wide v8, v4
+0041: move-wide v4, v11
+0042: move-wide v11, v8
+0043: move-object v2, v10
+0044: invoke-static {}, java/lang/System->currentTimeMillis()J
+0047: move-result-wide v6
+0048: sub-long/2addr v6, v11
+0049: cmp-long v13, v6, v4
+004b: if-gez v13, ->0065
+004d: invoke-virtual {v2}, z/pagu->afx()Landroid/view/accessibility/AccessibilityNodeInfo;
+0050: move-result-object v13
+0051: if-eqz v13, ->0054
+0053: return-object v13
+0054: iput-object v2, v0, z/pagu$abwuff->ffxhxfettt:Ljava/lang/Object;
+0056: iput-wide v4, v0, z/pagu$abwuff->fgxivodr:J
+0058: iput-wide v11, v0, z/pagu$abwuff->fpekqu:J
+005a: iput v3, v0, z/pagu$abwuff->ftrwp:I
+005c: const-wide/16 v6, #200
+005e: invoke-static {v6,v7,v0}, kotlinx/coroutines/DelayKt->delay(JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+0061: move-result-object v13
+0062: if-ne v13, v1, ->0044
+0064: return-object v1
+0065: const/4 v11, #0
+0066: return-object v11
+
+### z/pagu->ayfrdqeyh(JLkotlin/coroutines/Continuation;)Ljava/lang/Object;  [insns=0x87840 units=5 gap=5 bad=0]
+0000: invoke-static {v0,v1,v2,v3}, z/pagu->bbsaicu(Lz/pagu;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+0003: move-result-object v1
+0004: return-object v1
+
+### z/pagu->afx()Landroid/view/accessibility/AccessibilityNodeInfo;  [insns=0x8784a units=7 gap=7 bad=0]
+0000: iget-object v0, v1, z/pagu->aatfw:Landroid/accessibilityservice/AccessibilityService;
+0002: invoke-virtual {v0}, android/accessibilityservice/AccessibilityService->getRootInActiveWindow()Landroid/view/accessibility/AccessibilityNodeInfo;
+0005: move-result-object v0
+0006: return-object v0
+
+### z/pagu->ap()V  [insns=0x87858 units=24 gap=24 bad=0]
+0000: iget-boolean v0, v7, z/pagu->adwzbugqk:Z
+0002: if-eqz v0, ->0005
+0004: return-void 
+0005: const/4 v0, #1
+0006: iput-boolean v0, v7, z/pagu->adwzbugqk:Z
+0008: iget-object v1, v7, z/pagu->acgpossk:Lkotlinx/coroutines/CoroutineScope;
+000a: new-instance v4, Lz/pagu$aatfw;
+000c: const/4 v0, #0
+000d: invoke-direct {v4,v7,v0}, z/pagu$aatfw-><init>(Lz/pagu;Lkotlin/coroutines/Continuation;)V
+0010: const/4 v5, #3
+0011: const/4 v6, #0
+0012: const/4 v2, #0
+0013: const/4 v3, #0
+0014: invoke-static/range {v1..v6}, kotlinx/coroutines/BuildersKt->launch$default(Lkotlinx/coroutines/CoroutineScope;Lkotlin/coroutines/CoroutineContext;Lkotlinx/coroutines/CoroutineStart;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lkotlinx/coroutines/Job;
+0017: return-void 
+
+### z/pagu->adwzbugqk()Lz/cp;  [insns=0x87888 units=3 gap=3 bad=0]
+0000: iget-object v0, v1, z/pagu->afiwz:Lz/cp;
+0002: return-object v0
+
+### z/pagu->afiwz()Lkotlin/jvm/functions/Function1;  [insns=0x8788e units=3 gap=3 bad=0]
+0000: iget-object v0, v1, z/pagu->afx:Lkotlin/jvm/functions/Function1;
+0002: return-object v0
+
+### z/pagu->aklt(Lkotlin/jvm/functions/Function2;)V  [insns=0x87894 units=3 gap=3 bad=0]
+0000: iput-object v1, v0, z/pagu->afsjusblk:Lkotlin/jvm/functions/Function2;
+0002: return-void 
+
+### z/pagu->ajquo(Lz/cp;)V  [insns=0x8789a units=8 gap=8 bad=0]
+0000: const-string v0, '<set-?>'
+0002: invoke-static {v2,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: iput-object v2, v1, z/pagu->afiwz:Lz/cp;
+0007: return-void 
+
+### z/pagu->ajdxikfuw(Lz/cp;Ljava/lang/String;)V  [insns=0x878aa units=47 gap=47 bad=0]
+0000: const-string v0, 'phase'
+0002: invoke-static {v4,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: const-string v0, 'msg'
+0007: invoke-static {v5,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+000a: iput-object v4, v3, z/pagu->afiwz:Lz/cp;
+000c: sget-object v0, z/Jb->aatfw:Lz/Jb;
+000e: new-instance v1, Ljava/lang/StringBuilder;
+0010: const-string v2, '['
+0012: invoke-direct {v1,v2}, java/lang/StringBuilder-><init>(Ljava/lang/String;)V
+0015: invoke-virtual {v1,v4}, java/lang/StringBuilder->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+0018: const-string v2, '] '
+001a: invoke-virtual {v1,v2}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+001d: invoke-virtual {v1,v5}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0020: invoke-virtual {v1}, java/lang/StringBuilder->toString()Ljava/lang/String;
+0023: move-result-object v1
+0024: invoke-virtual {v0,v1}, z/Jb->ayfrdqeyh(Ljava/lang/String;)V
+0027: iget-object v0, v3, z/pagu->afsjusblk:Lkotlin/jvm/functions/Function2;
+0029: if-eqz v0, ->002e
+002b: invoke-interface {v0,v4,v5}, kotlin/jvm/functions/Function2->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+002e: return-void 
+
+### z/pagu->atann(Ljava/lang/String;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;  [insns=0x87908 units=141 gap=141 bad=0]
+0000: instance-of v0, v15, Lz/pagu$acgpossk;
+0002: if-eqz v0, ->0013
+0004: move-object v0, v15
+0005: check-cast v0, Lz/pagu$acgpossk;
+0007: iget v1, v0, z/pagu$acgpossk->fubqnfu:I
+0009: const/high16 v2, #0x80000000
+000b: and-int v3, v1, v2
+000d: if-eqz v3, ->0013
+000f: sub-int/2addr v1, v2
+0010: iput v1, v0, z/pagu$acgpossk->fubqnfu:I
+0012: goto ->0018
+0013: new-instance v0, Lz/pagu$acgpossk;
+0015: invoke-direct {v0,v11,v15}, z/pagu$acgpossk-><init>(Lz/pagu;Lkotlin/coroutines/Continuation;)V
+0018: iget-object v15, v0, z/pagu$acgpossk->frw:Ljava/lang/Object;
+001a: invoke-static {}, kotlin/coroutines/intrinsics/IntrinsicsKt->getCOROUTINE_SUSPENDED()Ljava/lang/Object;
+001d: move-result-object v1
+001e: iget v2, v0, z/pagu$acgpossk->fubqnfu:I
+0020: const/4 v3, #2
+0021: const/4 v4, #1
+0022: if-eqz v2, ->0041
+0024: if-eq v2, v4, ->0031
+0026: if-ne v2, v3, ->0029
+0028: goto ->0031
+0029: new-instance v12, Ljava/lang/IllegalStateException;
+002b: const-string v13, "call to 'resume' before 'invoke' with coroutine"
+002d: invoke-direct {v12,v13}, java/lang/IllegalStateException-><init>(Ljava/lang/String;)V
+0030: throw v12
+0031: iget-wide v12, v0, z/pagu$acgpossk->fpistwzdj:J
+0033: iget-wide v5, v0, z/pagu$acgpossk->fpekqu:J
+0035: iget-object v14, v0, z/pagu$acgpossk->fgxivodr:Ljava/lang/Object;
+0037: check-cast v14, Ljava/lang/String;
+0039: iget-object v2, v0, z/pagu$acgpossk->ffxhxfettt:Ljava/lang/Object;
+003b: check-cast v2, Lz/pagu;
+003d: invoke-static {v15}, kotlin/ResultKt->throwOnFailure(Ljava/lang/Object;)V
+0040: goto ->004d
+0041: invoke-static {v15}, kotlin/ResultKt->throwOnFailure(Ljava/lang/Object;)V
+0044: invoke-static {}, java/lang/System->currentTimeMillis()J
+0047: move-result-wide v5
+0048: move-wide v9, v13
+0049: move-object v14, v12
+004a: move-wide v12, v5
+004b: move-wide v5, v9
+004c: move-object v2, v11
+004d: invoke-static {}, java/lang/System->currentTimeMillis()J
+0050: move-result-wide v7
+0051: sub-long/2addr v7, v12
+0052: cmp-long v15, v7, v5
+0054: if-gez v15, ->008b
+0056: invoke-virtual {v2}, z/pagu->afx()Landroid/view/accessibility/AccessibilityNodeInfo;
+0059: move-result-object v15
+005a: if-nez v15, ->006f
+005c: iput-object v2, v0, z/pagu$acgpossk->ffxhxfettt:Ljava/lang/Object;
+005e: iput-object v14, v0, z/pagu$acgpossk->fgxivodr:Ljava/lang/Object;
+0060: iput-wide v5, v0, z/pagu$acgpossk->fpekqu:J
+0062: iput-wide v12, v0, z/pagu$acgpossk->fpistwzdj:J
+0064: iput v4, v0, z/pagu$acgpossk->fubqnfu:I
+0066: const-wide/16 v7, #300
+0068: invoke-static {v7,v8,v0}, kotlinx/coroutines/DelayKt->delay(JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+006b: move-result-object v15
+006c: if-ne v15, v1, ->004d
+006e: goto ->008a
+006f: sget-object v7, z/rg->aatfw:Lz/rg;
+0071: invoke-virtual {v7,v15,v14}, z/rg->aklt(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;)Landroid/view/accessibility/AccessibilityNodeInfo;
+0074: move-result-object v15
+0075: if-eqz v15, ->0078
+0077: return-object v15
+0078: iput-object v2, v0, z/pagu$acgpossk->ffxhxfettt:Ljava/lang/Object;
+007a: iput-object v14, v0, z/pagu$acgpossk->fgxivodr:Ljava/lang/Object;
+007c: iput-wide v5, v0, z/pagu$acgpossk->fpekqu:J
+007e: iput-wide v12, v0, z/pagu$acgpossk->fpistwzdj:J
+0080: iput v3, v0, z/pagu$acgpossk->fubqnfu:I
+0082: const-wide/16 v7, #500
+0084: invoke-static {v7,v8,v0}, kotlinx/coroutines/DelayKt->delay(JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+0087: move-result-object v15
+0088: if-ne v15, v1, ->004d
+008a: return-object v1
+008b: const/4 v12, #0
+008c: return-object v12
+
+### z/pagu->ahdpsbxig()Landroid/accessibilityservice/AccessibilityService;  [insns=0x87a22 units=3 gap=3 bad=0]
+0000: iget-object v0, v1, z/pagu->aatfw:Landroid/accessibilityservice/AccessibilityService;
+0002: return-object v0
+
+### z/pagu->ajtwyktop(Lkotlin/jvm/functions/Function1;)V  [insns=0x87a28 units=3 gap=3 bad=0]
+0000: iput-object v1, v0, z/pagu->afx:Lkotlin/jvm/functions/Function1;
+0002: return-void 
+
+### z/pagu->anhzavru(Z)V  [insns=0x87a2e units=3 gap=3 bad=0]
+0000: iput-boolean v1, v0, z/pagu->adwzbugqk:Z
+0002: return-void 
+

@@ -1,0 +1,172 @@
+### z/pi->afsjusblk(Ljava/lang/String;)Z  [insns=0x5af7c units=50 gap=50 bad=0]
+0000: const-string v0, 'pkg'
+0002: invoke-static {v2,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: const-string v0, 'permissioncontroller'
+0007: invoke-static {v2,v0}, kotlin/text/StringsKt->acgpossk(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+000a: move-result v0
+000b: if-nez v0, ->0030
+000d: const-string v0, 'packageinstaller'
+000f: invoke-static {v2,v0}, kotlin/text/StringsKt->acgpossk(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+0012: move-result v0
+0013: if-nez v0, ->0030
+0015: const-string v0, 'com.miui.securitycenter'
+0017: invoke-static {v2,v0}, kotlin/jvm/internal/Intrinsics->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+001a: move-result v0
+001b: if-nez v0, ->0030
+001d: const-string v0, 'com.lbe.security.miui'
+001f: invoke-static {v2,v0}, kotlin/jvm/internal/Intrinsics->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+0022: move-result v0
+0023: if-nez v0, ->0030
+0025: const-string v0, 'permissionmanager'
+0027: invoke-static {v2,v0}, kotlin/text/StringsKt->acgpossk(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+002a: move-result v2
+002b: if-eqz v2, ->002e
+002d: goto ->0030
+002e: const/4 v2, #0
+002f: return v2
+0030: const/4 v2, #1
+0031: return v2
+
+### z/pi->acgpossk(Landroid/view/accessibility/AccessibilityNodeInfo;)Z  [insns=0x5afe0 units=48 gap=48 bad=0]
+0000: invoke-virtual {v6}, android/view/accessibility/AccessibilityNodeInfo->isClickable()Z
+0003: move-result v0
+0004: const/16 v1, #16
+0006: const/4 v2, #1
+0007: if-eqz v0, ->0010
+0009: invoke-virtual {v6,v1}, android/view/accessibility/AccessibilityNodeInfo->performAction(I)Z
+000c: move-result v0
+000d: if-eqz v0, ->0010
+000f: return v2
+0010: invoke-virtual {v6}, android/view/accessibility/AccessibilityNodeInfo->getParent()Landroid/view/accessibility/AccessibilityNodeInfo;
+0013: move-result-object v6
+0014: const/4 v0, #0
+0015: move v3, v0
+0016: if-eqz v6, ->002f
+0018: const/4 v4, #5
+0019: if-ge v3, v4, ->002f
+001b: invoke-virtual {v6}, android/view/accessibility/AccessibilityNodeInfo->isClickable()Z
+001e: move-result v4
+001f: if-eqz v4, ->0028
+0021: invoke-virtual {v6,v1}, android/view/accessibility/AccessibilityNodeInfo->performAction(I)Z
+0024: move-result v4
+0025: if-eqz v4, ->0028
+0027: return v2
+0028: invoke-virtual {v6}, android/view/accessibility/AccessibilityNodeInfo->getParent()Landroid/view/accessibility/AccessibilityNodeInfo;
+002b: move-result-object v6
+002c: add-int/lit8 v3, v3, #1
+002e: goto ->0016
+002f: return v0
+
+### z/pi->adwzbugqk(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;I)Landroid/view/accessibility/AccessibilityNodeInfo;  [insns=0x5b040 units=50 gap=65 bad=0]
+0000: const/16 v0, #30
+0002: const/4 v1, #0
+0003: if-le v8, v0, ->0006
+0005: goto ->0031
+0006: invoke-virtual {v6}, android/view/accessibility/AccessibilityNodeInfo->getViewIdResourceName()Ljava/lang/String;
+0009: move-result-object v0
+000a: goto ->000c
+000b: move-object v0, v1
+000c: if-eqz v0, ->0015
+000e: invoke-static {v0,v7}, kotlin/text/StringsKt->ahdpsbxig(Ljava/lang/String;Ljava/lang/String;)Z
+0011: move-result v0
+0012: if-eqz v0, ->0015
+0014: return-object v6
+0015: invoke-virtual {v6}, android/view/accessibility/AccessibilityNodeInfo->getChildCount()I
+0018: move-result v0
+0019: const/4 v2, #0
+001a: if-ge v2, v0, ->0031
+001c: invoke-virtual {v6,v2}, android/view/accessibility/AccessibilityNodeInfo->getChild(I)Landroid/view/accessibility/AccessibilityNodeInfo;
+001f: move-result-object v3
+0020: goto ->0022
+0021: move-object v3, v1
+0022: if-nez v3, ->0025
+0024: goto ->002e
+0025: add-int/lit8 v4, v8, #1
+0027: invoke-direct {v5,v3,v7,v4}, z/pi->adwzbugqk(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;I)Landroid/view/accessibility/AccessibilityNodeInfo;
+002a: move-result-object v3
+002b: if-eqz v3, ->002e
+002d: return-object v3
+002e: add-int/lit8 v2, v2, #1
+0030: goto ->001a
+0031: return-object v1
+
+### z/pi->aatfw(Landroid/view/accessibility/AccessibilityNodeInfo;Lkotlin/jvm/functions/Function1;)Z  [insns=0x5b0c2 units=146 gap=155 bad=0]
+0000: const-string v0, 'root'
+0002: invoke-static {v10,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: sget-object v0, z/pi->abwuff:Ljava/util/List;
+0007: invoke-interface {v0}, java/util/List->iterator()Ljava/util/Iterator;
+000a: move-result-object v0
+000b: invoke-interface {v0}, java/util/Iterator->hasNext()Z
+000e: move-result v1
+000f: const/4 v2, #1
+0010: if-eqz v1, ->0040
+0012: invoke-interface {v0}, java/util/Iterator->next()Ljava/lang/Object;
+0015: move-result-object v1
+0016: move-object v5, v1
+0017: check-cast v5, Ljava/lang/String;
+0019: const/4 v7, #4
+001a: const/4 v8, #0
+001b: const/4 v6, #0
+001c: move-object v3, v9
+001d: move-object v4, v10
+001e: invoke-static/range {v3..v8}, z/pi->afiwz(Lz/pi;Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;IILjava/lang/Object;)Landroid/view/accessibility/AccessibilityNodeInfo;
+0021: move-result-object v10
+0022: if-nez v10, ->0026
+0024: move-object v10, v4
+0025: goto ->000b
+0026: invoke-direct {v9,v10}, z/pi->acgpossk(Landroid/view/accessibility/AccessibilityNodeInfo;)Z
+0029: move-result v10
+002a: if-eqz v10, ->0024
+002c: if-eqz v11, ->003f
+002e: new-instance v10, Ljava/lang/StringBuilder;
+0030: const-string v0, '权限弹窗 点击ID后缀 '
+0032: invoke-direct {v10,v0}, java/lang/StringBuilder-><init>(Ljava/lang/String;)V
+0035: invoke-virtual {v10,v5}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0038: invoke-virtual {v10}, java/lang/StringBuilder->toString()Ljava/lang/String;
+003b: move-result-object v10
+003c: invoke-interface {v11,v10}, kotlin/jvm/functions/Function1->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+003f: return v2
+0040: move-object v3, v9
+0041: move-object v4, v10
+0042: sget-object v10, z/pi->acgpossk:Ljava/util/List;
+0044: invoke-interface {v10}, java/util/List->iterator()Ljava/util/Iterator;
+0047: move-result-object v10
+0048: invoke-interface {v10}, java/util/Iterator->hasNext()Z
+004b: move-result v0
+004c: if-eqz v0, ->0090
+004e: invoke-interface {v10}, java/util/Iterator->next()Ljava/lang/Object;
+0051: move-result-object v0
+0052: check-cast v0, Ljava/lang/String;
+0054: invoke-virtual {v4,v0}, android/view/accessibility/AccessibilityNodeInfo->findAccessibilityNodeInfosByViewId(Ljava/lang/String;)Ljava/util/List;
+0057: move-result-object v1
+0058: goto ->005a
+0059: const/4 v1, #0
+005a: if-nez v1, ->005d
+005c: goto ->0048
+005d: invoke-interface {v1}, java/util/List->iterator()Ljava/util/Iterator;
+0060: move-result-object v1
+0061: invoke-interface {v1}, java/util/Iterator->hasNext()Z
+0064: move-result v5
+0065: if-eqz v5, ->0048
+0067: invoke-interface {v1}, java/util/Iterator->next()Ljava/lang/Object;
+006a: move-result-object v5
+006b: check-cast v5, Landroid/view/accessibility/AccessibilityNodeInfo;
+006d: invoke-virtual {v5}, android/view/accessibility/AccessibilityNodeInfo->isVisibleToUser()Z
+0070: move-result v6
+0071: if-eqz v6, ->0061
+0073: invoke-static {v5}, kotlin/jvm/internal/Intrinsics->checkNotNull(Ljava/lang/Object;)V
+0076: invoke-direct {v9,v5}, z/pi->acgpossk(Landroid/view/accessibility/AccessibilityNodeInfo;)Z
+0079: move-result v5
+007a: if-eqz v5, ->0061
+007c: if-eqz v11, ->008f
+007e: new-instance v10, Ljava/lang/StringBuilder;
+0080: const-string v1, '权限弹窗 点击ViewId '
+0082: invoke-direct {v10,v1}, java/lang/StringBuilder-><init>(Ljava/lang/String;)V
+0085: invoke-virtual {v10,v0}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0088: invoke-virtual {v10}, java/lang/StringBuilder->toString()Ljava/lang/String;
+008b: move-result-object v10
+008c: invoke-interface {v11,v10}, kotlin/jvm/functions/Function1->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+008f: return v2
+0090: const/4 v10, #0
+0091: return v10
+

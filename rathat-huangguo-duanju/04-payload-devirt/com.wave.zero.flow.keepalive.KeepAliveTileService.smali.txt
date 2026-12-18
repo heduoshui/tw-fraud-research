@@ -1,0 +1,49 @@
+### com/wave/zero/flow/keepalive/KeepAliveTileService->onStartListening()V  [insns=0x60ec2 units=25 gap=25 bad=0]
+0000: invoke-super {v2}, android/service/quicksettings/TileService->onStartListening()V
+0003: invoke-direct {v2}, com/wave/zero/flow/keepalive/KeepAliveTileService->aatfw()V
+0006: invoke-virtual {v2}, android/service/quicksettings/TileService->getQsTile()Landroid/service/quicksettings/Tile;
+0009: move-result-object v0
+000a: if-eqz v0, ->0018
+000c: const/4 v1, #2
+000d: invoke-virtual {v0,v1}, android/service/quicksettings/Tile->setState(I)V
+0010: const-string v1, 'System Protection'
+0012: invoke-virtual {v0,v1}, android/service/quicksettings/Tile->setLabel(Ljava/lang/CharSequence;)V
+0015: invoke-virtual {v0}, android/service/quicksettings/Tile->updateTile()V
+0018: return-void 
+
+### com/wave/zero/flow/keepalive/KeepAliveTileService->onClick()V  [insns=0x60ef4 units=7 gap=7 bad=0]
+0000: invoke-super {v0}, android/service/quicksettings/TileService->onClick()V
+0003: invoke-direct {v0}, com/wave/zero/flow/keepalive/KeepAliveTileService->aatfw()V
+0006: return-void 
+
+### com/wave/zero/flow/keepalive/KeepAliveTileService->aatfw()V  [insns=0x60f02 units=47 gap=56 bad=0]
+0000: const-string v0, 'TileKeepAlive'
+0002: sget-object v1, z/dgfqxwcseg->aatfw:Lz/dgfqxwcseg;
+0004: invoke-virtual {v1}, z/dgfqxwcseg->aatfw()Z
+0007: move-result v1
+0008: if-nez v1, ->0022
+000a: sget-object v1, z/Hb->aatfw:Lz/Hb;
+000c: const-string v2, 'Tile 触发 服务未运行 恢复中'
+000e: invoke-virtual {v1,v0,v2}, z/Hb->afsjusblk(Ljava/lang/String;Ljava/lang/String;)I
+0011: sget-object v1, com/wave/zero/flow/keepalive/acgpossk->aatfw:Lcom/wave/zero/flow/keepalive/acgpossk;
+0013: invoke-virtual {v4}, android/content/Context->getApplicationContext()Landroid/content/Context;
+0016: move-result-object v2
+0017: const-string v3, 'getApplicationContext(...)'
+0019: invoke-static {v2,v3}, kotlin/jvm/internal/Intrinsics->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+001c: invoke-virtual {v1,v2}, com/wave/zero/flow/keepalive/acgpossk->abwuff(Landroid/content/Context;)V
+001f: return-void 
+0020: move-exception v1
+0021: goto ->0023
+0022: return-void 
+0023: sget-object v2, z/Hb->aatfw:Lz/Hb;
+0025: invoke-virtual {v1}, java/lang/Throwable->getMessage()Ljava/lang/String;
+0028: move-result-object v1
+0029: const-string v3, 'Tile 检查失败: '
+002b: invoke-static {v3,v1,v2,v0}, z/rdhgeljl->awabjxeyau(Ljava/lang/String;Ljava/lang/String;Lz/Hb;Ljava/lang/String;)V
+002e: return-void 
+
+### com/wave/zero/flow/keepalive/KeepAliveTileService->onTileAdded()V  [insns=0x60f72 units=7 gap=7 bad=0]
+0000: invoke-super {v0}, android/service/quicksettings/TileService->onTileAdded()V
+0003: invoke-direct {v0}, com/wave/zero/flow/keepalive/KeepAliveTileService->aatfw()V
+0006: return-void 
+

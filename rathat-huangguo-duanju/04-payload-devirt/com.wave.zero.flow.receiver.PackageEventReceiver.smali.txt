@@ -1,0 +1,243 @@
+### com/wave/zero/flow/receiver/PackageEventReceiver->abwuff(Landroid/content/Context;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;  [insns=0x8df18 units=134 gap=134 bad=0]
+0000: instance-of v0, v7, Lcom/wave/zero/flow/receiver/PackageEventReceiver$abwuff;
+0002: if-eqz v0, ->0013
+0004: move-object v0, v7
+0005: check-cast v0, Lcom/wave/zero/flow/receiver/PackageEventReceiver$abwuff;
+0007: iget v1, v0, com/wave/zero/flow/receiver/PackageEventReceiver$abwuff->frw:I
+0009: const/high16 v2, #0x80000000
+000b: and-int v3, v1, v2
+000d: if-eqz v3, ->0013
+000f: sub-int/2addr v1, v2
+0010: iput v1, v0, com/wave/zero/flow/receiver/PackageEventReceiver$abwuff->frw:I
+0012: goto ->0018
+0013: new-instance v0, Lcom/wave/zero/flow/receiver/PackageEventReceiver$abwuff;
+0015: invoke-direct {v0,v4,v7}, com/wave/zero/flow/receiver/PackageEventReceiver$abwuff-><init>(Lcom/wave/zero/flow/receiver/PackageEventReceiver;Lkotlin/coroutines/Continuation;)V
+0018: iget-object v7, v0, com/wave/zero/flow/receiver/PackageEventReceiver$abwuff->fpekqu:Ljava/lang/Object;
+001a: invoke-static {}, kotlin/coroutines/intrinsics/IntrinsicsKt->getCOROUTINE_SUSPENDED()Ljava/lang/Object;
+001d: move-result-object v1
+001e: iget v2, v0, com/wave/zero/flow/receiver/PackageEventReceiver$abwuff->frw:I
+0020: const/4 v3, #1
+0021: if-eqz v2, ->003a
+0023: if-ne v2, v3, ->0032
+0025: iget-object v5, v0, com/wave/zero/flow/receiver/PackageEventReceiver$abwuff->fgxivodr:Ljava/lang/Object;
+0027: move-object v6, v5
+0028: check-cast v6, Ljava/lang/String;
+002a: iget-object v5, v0, com/wave/zero/flow/receiver/PackageEventReceiver$abwuff->ffxhxfettt:Ljava/lang/Object;
+002c: check-cast v5, Landroid/content/Context;
+002e: invoke-static {v7}, kotlin/ResultKt->throwOnFailure(Ljava/lang/Object;)V
+0031: goto ->0057
+0032: new-instance v5, Ljava/lang/IllegalStateException;
+0034: const-string v6, "call to 'resume' before 'invoke' with coroutine"
+0036: invoke-direct {v5,v6}, java/lang/IllegalStateException-><init>(Ljava/lang/String;)V
+0039: throw v5
+003a: invoke-static {v7}, kotlin/ResultKt->throwOnFailure(Ljava/lang/Object;)V
+003d: sget-object v7, com/wave/zero/flow/receiver/PackageEventReceiver->adwzbugqk:Ljava/util/Set;
+003f: invoke-interface {v7,v6}, java/util/Set->contains(Ljava/lang/Object;)Z
+0042: move-result v7
+0043: if-nez v7, ->0048
+0045: sget-object v5, kotlin/Unit->INSTANCE:Lkotlin/Unit;
+0047: return-object v5
+0048: iput-object v5, v0, com/wave/zero/flow/receiver/PackageEventReceiver$abwuff->ffxhxfettt:Ljava/lang/Object;
+004a: iput-object v6, v0, com/wave/zero/flow/receiver/PackageEventReceiver$abwuff->fgxivodr:Ljava/lang/Object;
+004c: iput v3, v0, com/wave/zero/flow/receiver/PackageEventReceiver$abwuff->frw:I
+004e: const-wide/16 v2, #500
+0050: invoke-static {v2,v3,v0}, kotlinx/coroutines/DelayKt->delay(JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+0053: move-result-object v7
+0054: if-ne v7, v1, ->0057
+0056: return-object v1
+0057: sget-object v7, z/Hb->aatfw:Lz/Hb;
+0059: new-instance v0, Ljava/lang/StringBuilder;
+005b: const-string v1, '包事件触发恢复检查 action='
+005d: invoke-direct {v0,v1}, java/lang/StringBuilder-><init>(Ljava/lang/String;)V
+0060: invoke-virtual {v0,v6}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0063: invoke-virtual {v0}, java/lang/StringBuilder->toString()Ljava/lang/String;
+0066: move-result-object v6
+0067: const-string v0, '包事件恢复'
+0069: invoke-virtual {v7,v0,v6}, z/Hb->adwzbugqk(Ljava/lang/String;Ljava/lang/String;)I
+006c: sget-object v6, z/pjpfrf->aatfw:Lz/pjpfrf;
+006e: invoke-virtual {v6,v5}, z/pjpfrf->aatfw(Landroid/content/Context;)V
+0071: sget-object v6, com/wave/zero/flow/keepalive/acgpossk->aatfw:Lcom/wave/zero/flow/keepalive/acgpossk;
+0073: invoke-virtual {v6,v5}, com/wave/zero/flow/keepalive/acgpossk->abwuff(Landroid/content/Context;)V
+0076: sget-object v5, com/wave/zero/flow/service/PlatformAssistDaemon->jxhplobyct:Lcom/wave/zero/flow/service/PlatformAssistDaemon$aatfw;
+0078: invoke-virtual {v5}, com/wave/zero/flow/service/PlatformAssistDaemon$aatfw->afiwz()Lcom/wave/zero/flow/service/PlatformAssistDaemon;
+007b: move-result-object v5
+007c: if-eqz v5, ->0083
+007e: const-string v6, 'package_event'
+0080: invoke-virtual {v5,v6}, com/wave/zero/flow/service/PlatformAssistDaemon->jkeox(Ljava/lang/String;)V
+0083: sget-object v5, kotlin/Unit->INSTANCE:Lkotlin/Unit;
+0085: return-object v5
+
+### com/wave/zero/flow/receiver/PackageEventReceiver->onReceive(Landroid/content/Context;Landroid/content/Intent;)V  [insns=0x8e024 units=257 gap=8192 bad=18]
+0000: const-string v0, 'context'
+0002: invoke-static {v13,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+0005: const-string v0, 'intent'
+0007: invoke-static {v14,v0}, kotlin/jvm/internal/Intrinsics->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+000a: invoke-virtual {v14}, android/content/Intent->getAction()Ljava/lang/String;
+000d: move-result-object v4
+000e: if-nez v4, ->0011
+0010: goto ->0019
+0011: sget-object v14, com/wave/zero/flow/receiver/PackageEventReceiver->acgpossk:Ljava/util/Set;
+0013: invoke-interface {v14,v4}, java/util/Set->contains(Ljava/lang/Object;)Z
+0016: move-result v14
+0017: if-nez v14, ->001a
+0019: return-void 
+001a: invoke-virtual {v12}, android/content/BroadcastReceiver->goAsync()Landroid/content/BroadcastReceiver$PendingResult;
+001d: move-result-object v5
+001e: const/4 v14, #1
+001f: const/4 v0, #0
+0020: invoke-static {v0,v14,v0}, kotlinx/coroutines/SupervisorKt->SupervisorJob$default(Lkotlinx/coroutines/Job;ILjava/lang/Object;)Lkotlinx/coroutines/CompletableJob;
+0023: move-result-object v14
+0024: invoke-static {}, kotlinx/coroutines/Dispatchers->getIO()Lkotlinx/coroutines/CoroutineDispatcher;
+0027: move-result-object v0
+0028: invoke-interface {v14,v0}, kotlin/coroutines/CoroutineContext->plus(Lkotlin/coroutines/CoroutineContext;)Lkotlin/coroutines/CoroutineContext;
+002b: move-result-object v14
+002c: invoke-static {v14}, kotlinx/coroutines/CoroutineScopeKt->CoroutineScope(Lkotlin/coroutines/CoroutineContext;)Lkotlinx/coroutines/CoroutineScope;
+002f: move-result-object v14
+0030: new-instance v1, Lcom/wave/zero/flow/receiver/PackageEventReceiver$acgpossk;
+0032: const/4 v6, #0
+0033: move-object v2, v12
+0034: move-object v3, v13
+0035: invoke-direct/range {v1..v6}, com/wave/zero/flow/receiver/PackageEventReceiver$acgpossk-><init>(Lcom/wave/zero/flow/receiver/PackageEventReceiver;Landroid/content/Context;Ljava/lang/String;Landroid/content/BroadcastReceiver$PendingResult;Lkotlin/coroutines/Continuation;)V
+0038: const/4 v10, #3
+0039: const/4 v11, #0
+003a: const/4 v7, #0
+003b: const/4 v8, #0
+003c: move-object v6, v14
+003d: move-object v9, v1
+003e: invoke-static/range {v6..v11}, kotlinx/coroutines/BuildersKt->launch$default(Lkotlinx/coroutines/CoroutineScope;Lkotlin/coroutines/CoroutineContext;Lkotlinx/coroutines/CoroutineStart;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lkotlinx/coroutines/Job;
+0041: return-void 
+0042: mul-int v27, v3, v59
+0044: ??? raw=0xf4 29f4
+0045: nop 
+0046: rsub-int/lit8 v5, v0, #0
+0048: float-to-int v11, v2
+0049: mul-int v0, v12, v42
+004b: nop 
+004c: iget-boolean v11, v2, android/accessibilityservice/AccessibilityServiceInfo->feedbackType:I
+004e: rem-double v42, v0, v0
+0050: ??? raw=0xdc 2bdc
+0051: mul-int v0, v52, v42
+0053: nop 
+0054: shl-int/2addr v11, v2
+0055: mul-int v0, v72, v42
+0057: nop 
+0058: ??? raw=0xf8 2bf8
+0059: mul-int v0, v92, v42
+005b: nop 
+005c: ??? raw=0x14 2c14
+005d: mul-int v0, v112, v42
+005f: nop 
+0060: if-nez v44, ->0061
+0062: ??? raw=0x9c 2a9c
+0063: nop 
+0064: rem-double v46, v1, v0
+0066: shl-int/2addr v10, v2
+0067: nop 
+0068: const/4 v14, #2
+0069: mul-int v0, v36, v43
+006b: nop 
+006c: shr-long v47, v1, v0
+006e: add-float v43, v0, v0
+0070: ushr-int/2addr v15, v2
+0071: mul-int v0, v128, v43
+0073: nop 
+0074: goto/32 ->2bb00075
+0077: nop 
+0078: float-to-long v1, v3
+0079: mul-int v0, v220, v43
+007b: nop 
+007c: rem-int/lit8 v49, v1, #0
+007e: double-to-int v12, v2
+007f: nop 
+0080: mul-long/2addr v2, v3
+0081: mul-int v0, v60, v44
+0083: nop 
+0084: const-class v50, C
+0086: iget-byte v12, v2, android/accessibilityservice/AccessibilityServiceInfo->eventTypes:I
+0088: int-to-long v3, v3
+0089: mul-int v0, v156, v44
+008b: nop 
+008c: int-to-byte v3, v3
+008d: mul-int v0, v204, v44
+008f: nop 
+0090: ??? raw=0x7c 347c
+0091: mul-int v0, v248, v44
+0093: nop 
+0094: nop 
+0095: mul-int v0, v40, v45
+0097: nop 
+0098: if-eqz v53, ->0099
+009a: ??? raw=0x58 2d58
+009b: nop 
+009c: ??? raw=0x14 3614
+009d: mul-int v0, v132, v45
+009f: nop 
+00a0: if-gez v54, ->00a1
+00a2: if-lez v45, ->00a2
+00a4: iput-object v7, v3, android/accessibilityservice/AccessibilityServiceInfo->feedbackType:I
+00a6: ??? raw=0xe0 2de0
+00a7: nop 
+00a8: float-to-int v7, v3
+00a9: mul-int v0, v16, v46
+00ab: nop 
+00ac: add-float v56, v1, v0
+00ae: ??? raw=0x40 2e40
+00af: nop 
+00b0: ??? raw=0xf8 38f8
+00b1: mul-int v0, v112, v46
+00b3: nop 
+00b4: if-eqz v57, ->00b5
+00b6: if-gez v46, ->00b6
+00b8: float-to-long v10, v3
+00b9: mul-int v0, v208, v46
+00bb: nop 
+00bc: shr-long/2addr v10, v3
+00bd: mul-int v0, v0, v47
+00bf: nop 
+00c0: ??? raw=0x28 3b28
+00c1: mul-int v0, v44, v47
+00c3: nop 
+00c4: if-lez v59, ->00c5
+00c6: ??? raw=0x58 2f58
+00c7: nop 
+00c8: mul-long/2addr v12, v3
+00c9: mul-int v0, v136, v47
+00cb: nop 
+00cc: ??? raw=0xe0 3ce0
+00cd: mul-int v0, v184, v47
+00cf: nop 
+00d0: neg-double v13, v3
+00d1: mul-int v0, v232, v47
+00d3: nop 
+00d4: nop 
+00d5: mul-int v0, v24, v48
+00d7: nop 
+00d8: iget-short v14, v3, android/accessibilityservice/AccessibilityServiceInfo->feedbackType:I
+00da: mul-long/2addr v0, v3
+00db: nop 
+00dc: cmpl-double v63, v1, v0
+00de: shr-long v48, v0, v0
+00e0: iget-boolean v15, v3, android/accessibilityservice/AccessibilityServiceInfo->feedbackType:I
+00e2: if-lez v48, ->00e2
+00e4: ??? raw=0x58 4058
+00e5: mul-int v0, v224, v48
+00e7: nop 
+00e8: monitor-enter v64
+00e9: mul-int v0, v12, v49
+00eb: nop 
+00ec: iget-byte v1, v4, android/accessibilityservice/AccessibilityServiceInfo->feedbackType:I
+00ee: goto/16 ->00ee
+00f0: int-to-byte v1, v4
+00f1: mul-int v0, v104, v49
+00f3: nop 
+00f4: or-int/lit8 v66, v1, #0
+00f6: const/16 v49, #0
+00f8: float-to-long v3, v4
+00f9: mul-int v0, v200, v49
+00fb: nop 
+00fc: if-gez v67, ->00fd
+00fe: ??? raw=0xf4 31f4
+00ff: nop 
+0100: if-eq v4, v4, ->0101
+
+

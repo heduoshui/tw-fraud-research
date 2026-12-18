@@ -1,0 +1,67 @@
+### z/Ku->acgpossk(Landroid/content/Context;Landroid/content/Intent;)Landroid/content/ComponentName;  [insns=0x55412 units=43 gap=51 bad=0]
+0000: sget-object v0, z/Ku->abwuff:Ljava/lang/Object;
+0002: monitor-enter v0
+0003: invoke-static {v4}, z/Ku->aatfw(Landroid/content/Context;)V
+0006: const-string v1, 'com.google.firebase.iid.WakeLockHolder.wakefulintent'
+0008: const/4 v2, #0
+0009: invoke-virtual {v5,v1,v2}, android/content/Intent->getBooleanExtra(Ljava/lang/String;Z)Z
+000c: move-result v1
+000d: const-string v2, 'com.google.firebase.iid.WakeLockHolder.wakefulintent'
+000f: const/4 v3, #1
+0010: invoke-virtual {v5,v2,v3}, android/content/Intent->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
+0013: invoke-virtual {v4,v5}, android/content/Context->startService(Landroid/content/Intent;)Landroid/content/ComponentName;
+0016: move-result-object v4
+0017: if-nez v4, ->001e
+0019: const/4 v4, #0
+001a: monitor-exit v0
+001b: return-object v4
+001c: move-exception v4
+001d: goto ->0029
+001e: if-nez v1, ->0027
+0020: sget-object v5, z/Ku->acgpossk:Lz/Ju;
+0022: sget-wide v1, z/Ku->aatfw:J
+0024: invoke-virtual {v5,v1,v2}, z/Ju->aatfw(J)V
+0027: monitor-exit v0
+0028: return-object v4
+0029: monitor-exit v0
+002a: throw v4
+
+### z/Ku->abwuff(Landroid/content/Intent;)V  [insns=0x55478 units=33 gap=41 bad=0]
+0000: sget-object v0, z/Ku->abwuff:Ljava/lang/Object;
+0002: monitor-enter v0
+0003: sget-object v1, z/Ku->acgpossk:Lz/Ju;
+0005: if-eqz v1, ->001d
+0007: const-string v1, 'com.google.firebase.iid.WakeLockHolder.wakefulintent'
+0009: const/4 v2, #0
+000a: invoke-virtual {v3,v1,v2}, android/content/Intent->getBooleanExtra(Ljava/lang/String;Z)Z
+000d: move-result v1
+000e: if-eqz v1, ->001d
+0010: const-string v1, 'com.google.firebase.iid.WakeLockHolder.wakefulintent'
+0012: invoke-virtual {v3,v1,v2}, android/content/Intent->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
+0015: sget-object v3, z/Ku->acgpossk:Lz/Ju;
+0017: invoke-virtual {v3}, z/Ju->acgpossk()V
+001a: goto ->001d
+001b: move-exception v3
+001c: goto ->001f
+001d: monitor-exit v0
+001e: return-void 
+001f: monitor-exit v0
+0020: throw v3
+
+### z/Ku->aatfw(Landroid/content/Context;)V  [insns=0x554ca units=23 gap=31 bad=0]
+0000: sget-object v0, z/Ku->acgpossk:Lz/Ju;
+0002: if-nez v0, ->0016
+0004: new-instance v0, Lz/Ju;
+0006: invoke-direct {v0,v2}, z/Ju-><init>(Landroid/content/Context;)V
+0009: sput-object v0, z/Ku->acgpossk:Lz/Ju;
+000b: iget-object v2, v0, z/Ju->aatfw:Ljava/lang/Object;
+000d: monitor-enter v2
+000e: const/4 v1, #1
+000f: iput-boolean v1, v0, z/Ju->afx:Z
+0011: monitor-exit v2
+0012: return-void 
+0013: move-exception v0
+0014: monitor-exit v2
+0015: throw v0
+0016: return-void 
+

@@ -1,0 +1,28 @@
+### z/txkzmmyn->invoke()Ljava/lang/Object;  [insns=0x5b728 units=54 gap=54 bad=0]
+0000: iget v0, v4, z/txkzmmyn->ffxhxfettt:I
+0002: packed-switch v0, ->0030
+0005: iget-object v0, v4, z/txkzmmyn->fgxivodr:Ljava/lang/Object;
+0007: check-cast v0, Lcom/wave/zero/flow/service/PlatformAssistDaemon;
+0009: iget-object v1, v4, z/txkzmmyn->fpekqu:Ljava/lang/Object;
+000b: check-cast v1, Landroid/accessibilityservice/GestureDescription;
+000d: iget-object v2, v4, z/txkzmmyn->fpistwzdj:Ljava/lang/Object;
+000f: check-cast v2, Ljava/util/concurrent/CountDownLatch;
+0011: iget-object v3, v4, z/txkzmmyn->frw:Ljava/lang/Object;
+0013: check-cast v3, Lkotlin/jvm/internal/Ref$BooleanRef;
+0015: invoke-static {v0,v1,v2,v3}, z/M0->ahdpsbxig(Lcom/wave/zero/flow/service/PlatformAssistDaemon;Landroid/accessibilityservice/GestureDescription;Ljava/util/concurrent/CountDownLatch;Lkotlin/jvm/internal/Ref$BooleanRef;)Lkotlin/Unit;
+0018: move-result-object v0
+0019: return-object v0
+001a: iget-object v0, v4, z/txkzmmyn->fgxivodr:Ljava/lang/Object;
+001c: check-cast v0, Lz/Z3;
+001e: iget-object v1, v4, z/txkzmmyn->fpekqu:Ljava/lang/Object;
+0020: check-cast v1, Ljava/lang/String;
+0022: iget-object v2, v4, z/txkzmmyn->fpistwzdj:Ljava/lang/Object;
+0024: check-cast v2, Lorg/json/JSONObject;
+0026: iget-object v3, v4, z/txkzmmyn->frw:Ljava/lang/Object;
+0028: check-cast v3, Lz/Wl;
+002a: invoke-static {v0,v1,v2,v3}, z/ty->aatfw(Lz/Z3;Ljava/lang/String;Lorg/json/JSONObject;Lz/Wl;)Lkotlin/Unit;
+002d: move-result-object v0
+002e: return-object v0
+002f: nop 
+0030: .payload type=1 len=6
+

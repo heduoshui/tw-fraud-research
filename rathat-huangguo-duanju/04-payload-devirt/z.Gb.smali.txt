@@ -1,0 +1,55 @@
+### z/Gb->toString()Ljava/lang/String;  [insns=0x55508 units=43 gap=43 bad=0]
+0000: new-instance v0, Ljava/lang/StringBuilder;
+0002: const-string v1, 'LocusIdCompat['
+0004: invoke-direct {v0,v1}, java/lang/StringBuilder-><init>(Ljava/lang/String;)V
+0007: iget-object v1, v3, z/Gb->aatfw:Ljava/lang/String;
+0009: invoke-virtual {v1}, java/lang/String->length()I
+000c: move-result v1
+000d: new-instance v2, Ljava/lang/StringBuilder;
+000f: invoke-direct {v2}, java/lang/StringBuilder-><init>()V
+0012: invoke-virtual {v2,v1}, java/lang/StringBuilder->append(I)Ljava/lang/StringBuilder;
+0015: const-string v1, '_chars'
+0017: invoke-virtual {v2,v1}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+001a: invoke-virtual {v2}, java/lang/StringBuilder->toString()Ljava/lang/String;
+001d: move-result-object v1
+001e: invoke-virtual {v0,v1}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0021: const-string v1, ']'
+0023: invoke-virtual {v0,v1}, java/lang/StringBuilder->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0026: invoke-virtual {v0}, java/lang/StringBuilder->toString()Ljava/lang/String;
+0029: move-result-object v0
+002a: return-object v0
+
+### z/Gb->equals(Ljava/lang/Object;)Z  [insns=0x5555e units=34 gap=34 bad=0]
+0000: const/4 v0, #1
+0001: if-ne v4, v5, ->0004
+0003: return v0
+0004: const/4 v1, #0
+0005: if-nez v5, ->0008
+0007: return v1
+0008: const-class v2, Lz/Gb;
+000a: invoke-virtual {v5}, java/lang/Object->getClass()Ljava/lang/Class;
+000d: move-result-object v3
+000e: if-eq v2, v3, ->0011
+0010: return v1
+0011: check-cast v5, Lz/Gb;
+0013: iget-object v5, v5, z/Gb->aatfw:Ljava/lang/String;
+0015: iget-object v2, v4, z/Gb->aatfw:Ljava/lang/String;
+0017: if-nez v2, ->001d
+0019: if-nez v5, ->001c
+001b: return v0
+001c: return v1
+001d: invoke-virtual {v2,v5}, java/lang/String->equals(Ljava/lang/Object;)Z
+0020: move-result v5
+0021: return v5
+
+### z/Gb->hashCode()I  [insns=0x555a2 units=14 gap=14 bad=0]
+0000: iget-object v0, v2, z/Gb->aatfw:Ljava/lang/String;
+0002: if-nez v0, ->0006
+0004: const/4 v0, #0
+0005: goto ->000a
+0006: invoke-virtual {v0}, java/lang/String->hashCode()I
+0009: move-result v0
+000a: const/16 v1, #31
+000c: add-int/2addr v1, v0
+000d: return v1
+
